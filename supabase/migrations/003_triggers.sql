@@ -47,10 +47,13 @@ SET search_path = public
 AS $$
 DECLARE
   v_invite public.invitations%ROWTYPE;
+  v_email  text;
 BEGIN
+  SELECT email INTO v_email FROM auth.users WHERE id = NEW.id;
+
   SELECT * INTO v_invite
   FROM public.invitations
-  WHERE email = NEW.email
+  WHERE email = v_email
     AND accepted_at IS NULL
     AND expires_at > now()
   LIMIT 1;
