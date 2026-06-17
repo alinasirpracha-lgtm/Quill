@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  ::selection{background:color-mix(in srgb,var(--accent) 28%,transparent);}
+  [data-app]{font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  [data-app] *::-webkit-scrollbar{width:10px;height:10px;}
+  [data-app] *::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:8px;border:3px solid transparent;background-clip:padding-box;}
+  [data-app] *::-webkit-scrollbar-thumb:hover{background:var(--text-3);background-clip:padding-box;}
+  [data-app] input,[data-app] textarea,[data-app] select,[data-app] button{font-family:inherit;}
+  [data-app] input:focus,[data-app] textarea:focus,[data-app] select:focus{outline:none;}
+  [data-mono]{font-family:'JetBrains Mono',monospace;font-feature-settings:"tnum";}
+  @keyframes ob-fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes ob-drawer{from{transform:translateX(24px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+  @keyframes ob-pop{from{opacity:0;transform:scale(.97) translateY(6px);}to{opacity:1;transform:scale(1) translateY(0);}}
+  @keyframes ob-overlay{from{opacity:0;}to{opacity:1;}}
+  [data-theme=light]{--bg:#f5f5f8;--panel:#ffffff;--panel-2:#fafafc;--raised:#ffffff;--text:#15171c;--text-2:#5a6072;--text-3:#969bab;--border:#ececf0;--border-2:#e0e2e8;--field:#ffffff;--field-2:#f4f5f7;--accent:#5e5ce6;--accent-fg:#ffffff;--green:#1a9e57;--amber:#c9810a;--red:#df484d;--blue:#3a7bf0;--violet:#8257f0;--shadow-sm:0 1px 2px rgba(20,23,33,.06);--shadow:0 6px 22px rgba(20,23,33,.09);--shadow-lg:0 24px 60px rgba(20,23,33,.18);--pad:16px;--row-h:48px;}
+  [data-theme=dark]{--bg:#0a0b0e;--panel:#131419;--panel-2:#16181f;--raised:#1b1e26;--text:#edeef2;--text-2:#9aa0b0;--text-3:#676d7e;--border:#212430;--border-2:#2a2e3a;--field:#181a21;--field-2:#1f222b;--accent:#7d7bf0;--accent-fg:#ffffff;--green:#28b366;--amber:#e0991a;--red:#ec5a5f;--blue:#5b93f5;--violet:#9a78f5;--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow:0 8px 28px rgba(0,0,0,.45);--shadow-lg:0 24px 64px rgba(0,0,0,.6);--pad:16px;--row-h:48px;}
+  [data-accent=iris]{--accent:#5e5ce6;--accent-fg:#fff;}
+  [data-theme=dark][data-accent=iris]{--accent:#7d7bf0;}
+  [data-accent=emerald]{--accent:#0f9d63;--accent-fg:#fff;}
+  [data-theme=dark][data-accent=emerald]{--accent:#17c47e;--accent-fg:#04130c;}
+  [data-accent=amber]{--accent:#e08c0a;--accent-fg:#1c1304;}
+  [data-theme=dark][data-accent=amber]{--accent:#f2a922;}
+  [data-accent=rose]{--accent:#e5446d;--accent-fg:#fff;}
+  [data-theme=dark][data-accent=rose]{--accent:#f56088;}
+  [data-accent=blue]{--accent:#2f7bf0;--accent-fg:#fff;}
+  [data-theme=dark][data-accent=blue]{--accent:#5b93f5;}
+  [data-density=compact]{--pad:11px;--row-h:40px;}
+  @media (max-width:980px){[data-el=side]{width:66px !important;}[data-collapse]{display:none !important;}}
+  @media (max-width:860px){[data-el=authbrand]{display:none !important;}}
+  @media (max-width:720px){[data-el=side]{display:none !important;}[data-el=topsearch]{display:none !important;}}
+</style>
+</helmet>
+<div data-app data-theme="{{ theme }}" data-accent="{{ accent }}" data-density="{{ density }}" style="height:100vh;width:100%;background:var(--bg);color:var(--text);font-size:14px;overflow:hidden;position:relative;">
+
+  <!-- ===== SIGN IN ===== -->
+  <sc-if value="{{ notAuthed }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;height:100vh;width:100%;animation:ob-fade .35s ease;">
+      <div data-el="authbrand" style="width:44%;max-width:540px;flex-shrink:0;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:48px;color:#fff;background:linear-gradient(158deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#6d28d9));">
+        <div style="position:absolute;width:520px;height:520px;border-radius:50%;border:1.5px solid rgba(255,255,255,.16);top:-160px;right:-180px;"></div>
+        <div style="position:absolute;width:360px;height:360px;border-radius:50%;border:1.5px solid rgba(255,255,255,.13);bottom:-120px;left:-140px;"></div>
+        <div style="position:absolute;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.85);top:64px;right:96px;box-shadow:0 0 24px rgba(255,255,255,.5);"></div>
+        <div style="position:relative;display:flex;align-items:center;gap:12px;">
+          <div style="width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(60 12 12)"/></svg>
+          </div>
+          <span style="font-weight:800;font-size:20px;letter-spacing:-.02em;">Orbit</span>
+        </div>
+        <div style="position:relative;">
+          <h1 style="margin:0 0 16px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15;">Run every project<br>from one place.</h1>
+          <div style="display:flex;flex-direction:column;gap:13px;margin-top:26px;">
+            <div style="display:flex;align-items:center;gap:11px;font-size:14.5px;opacity:.95;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg> Projects, tasks & milestones in one view</div>
+            <div style="display:flex;align-items:center;gap:11px;font-size:14.5px;opacity:.95;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg> Recurring tasks generated on autopilot</div>
+            <div style="display:flex;align-items:center;gap:11px;font-size:14.5px;opacity:.95;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg> Client portal, documents & invoicing</div>
+          </div>
+        </div>
+        <div style="position:relative;font-size:12.5px;opacity:.75;">© 2026 Orbit · Internal project management</div>
+      </div>
+
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px;overflow-y:auto;">
+        <div style="width:384px;max-width:100%;">
+
+          <sc-if value="{{ authSignin }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <h2 style="margin:0 0 6px;font-size:24px;font-weight:800;letter-spacing:-.02em;">Welcome back</h2>
+              <div style="font-size:14px;color:var(--text-2);margin-bottom:28px;">Sign in to your workspace.</div>
+              <div style="font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Work email</div>
+              <input value="{{ authEmail }}" onInput="{{ onAuthEmail }}" placeholder="you@company.com" style="width:100%;border:1px solid var(--border-2);background:var(--field);color:var(--text);border-radius:10px;padding:12px 13px;font-size:14px;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+                <span style="font-size:12.5px;font-weight:600;color:var(--text-2);">Password</span>
+                <button onClick="{{ goReset }}" style="background:none;border:none;color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer;padding:0;">Forgot?</button>
+              </div>
+              <div style="position:relative;margin-bottom:22px;">
+                <input value="{{ authPassword }}" onInput="{{ onAuthPassword }}" type="{{ authPwType }}" placeholder="••••••••" style="width:100%;border:1px solid var(--border-2);background:var(--field);color:var(--text);border-radius:10px;padding:12px 44px 12px 13px;font-size:14px;">
+                <button onClick="{{ toggleShowPw }}" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:none;color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <button onClick="{{ doSignIn }}" style="width:100%;background:var(--accent);color:var(--accent-fg);border:none;border-radius:10px;padding:13px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow-sm);margin-bottom:12px;">Sign in</button>
+              <button onClick="{{ sendMagic }}" style="width:100%;background:var(--field-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-weight:600;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg> Email me a magic link
+              </button>
+              <div style="display:flex;align-items:center;gap:12px;margin:26px 0 18px;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:11.5px;color:var(--text-3);font-weight:600;">QUICK DEMO ACCESS</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+                <sc-for list="{{ demoRoles }}" as="d" hint-placeholder-count="4">
+                  <button onClick="{{ d.onClick }}" style="display:flex;align-items:center;gap:9px;border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:9px 11px;cursor:pointer;color:var(--text);" style-hover="border-color:var(--accent)">
+                    <div style="width:26px;height:26px;border-radius:7px;background:{{ d.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;flex-shrink:0;">{{ d.initials }}</div>
+                    <span style="font-weight:600;font-size:13px;">{{ d.label }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ authMagicSent }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;animation:ob-pop .2s ease;">
+              <div style="width:60px;height:60px;border-radius:16px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+              </div>
+              <h2 style="margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em;">Check your inbox</h2>
+              <div style="font-size:14px;color:var(--text-2);line-height:1.55;margin-bottom:26px;">We sent a sign-in link to<br><span style="font-weight:600;color:var(--text);">{{ magicEmail }}</span>. It expires in 15 minutes.</div>
+              <button onClick="{{ doSignIn }}" style="width:100%;background:var(--accent);color:var(--accent-fg);border:none;border-radius:10px;padding:13px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:11px;">Open the link (demo)</button>
+              <button onClick="{{ backToSignin }}" style="background:none;border:none;color:var(--text-2);font-size:13px;font-weight:600;cursor:pointer;">Back to sign in</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ authReset }}" hint-placeholder-val="{{ false }}">
+            <div style="animation:ob-pop .2s ease;">
+              <h2 style="margin:0 0 6px;font-size:24px;font-weight:800;letter-spacing:-.02em;">Reset password</h2>
+              <div style="font-size:14px;color:var(--text-2);margin-bottom:24px;">Enter your email and we'll send a reset link.</div>
+              <div style="font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Work email</div>
+              <input value="{{ authEmail }}" onInput="{{ onAuthEmail }}" placeholder="you@company.com" style="width:100%;border:1px solid var(--border-2);background:var(--field);color:var(--text);border-radius:10px;padding:12px 13px;font-size:14px;margin-bottom:22px;">
+              <button onClick="{{ sendReset }}" style="width:100%;background:var(--accent);color:var(--accent-fg);border:none;border-radius:10px;padding:13px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:11px;">Send reset link</button>
+              <button onClick="{{ backToSignin }}" style="width:100%;background:none;border:none;color:var(--text-2);font-size:13px;font-weight:600;cursor:pointer;">Back to sign in</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ authResetSent }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;animation:ob-pop .2s ease;">
+              <div style="width:60px;height:60px;border-radius:16px;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>
+              </div>
+              <h2 style="margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em;">Reset link sent</h2>
+              <div style="font-size:14px;color:var(--text-2);line-height:1.55;margin-bottom:26px;">Check <span style="font-weight:600;color:var(--text);">{{ magicEmail }}</span> for instructions to set a new password.</div>
+              <button onClick="{{ backToSignin }}" style="width:100%;background:var(--field-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-weight:600;font-size:13.5px;cursor:pointer;">Back to sign in</button>
+            </div>
+          </sc-if>
+
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== APP ===== -->
+  <sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;height:100vh;width:100%;">
+  <aside data-el="side" style="width:248px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;">
+    <div style="height:60px;display:flex;align-items:center;gap:11px;padding:0 18px;border-bottom:1px solid var(--border);">
+      <div style="width:30px;height:30px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow-sm);">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-fg)" stroke-width="2.4"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(60 12 12)"/></svg>
+      </div>
+      <div data-collapse style="font-weight:800;font-size:16px;letter-spacing:-.02em;">Orbit</div>
+    </div>
+
+    <div style="padding:14px 12px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px;">
+      <div data-collapse style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;padding:6px 10px 8px;">{{ navSectionLabel }}</div>
+
+      <sc-if value="{{ nav.dashboard }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goDashboard }}" style="{{ navStyleDashboard }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span data-collapse>Dashboard</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ nav.projects }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goProjects }}" style="{{ navStyleProjects }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span data-collapse>Projects</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ nav.tasks }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goMyTasks }}" style="{{ navStyleTasks }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+          <span data-collapse style="flex:1;text-align:left;">My Tasks</span>
+          <span data-collapse style="background:var(--accent-soft,color-mix(in srgb,var(--accent) 16%,transparent));color:var(--accent);font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;" data-mono>{{ myTasksBadge }}</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ nav.team }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goTeam }}" style="{{ navStyleTeam }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M17.5 19a5.5 5.5 0 0 0-2-4.3"/></svg>
+          <span data-collapse>Team</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ nav.invoices }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goInvoices }}" style="{{ navStyleInvoices }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
+          <span data-collapse style="flex:1;text-align:left;">Invoices</span>
+          <span data-collapse style="background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red);font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;" data-mono>{{ invoiceBadge }}</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ nav.clientProjects }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goClientProjects }}" style="{{ navStyleClientProjects }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span data-collapse>My Projects</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ nav.clientInvoices }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goClientInvoices }}" style="{{ navStyleClientInvoices }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
+          <span data-collapse>My Invoices</span>
+        </button>
+      </sc-if>
+    </div>
+
+    <div style="padding:12px;border-top:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;">
+        <div style="width:32px;height:32px;border-radius:9px;background:{{ meColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;">{{ meInitials }}</div>
+        <div data-collapse style="flex:1;min-width:0;">
+          <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ meName }}</div>
+          <div style="font-size:11px;color:var(--text-3);">{{ meRoleLabel }}</div>
+        </div>
+        <button data-collapse onClick="{{ signOut }}" title="Sign out" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--field-2);color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;" style-hover="color:var(--red);border-color:var(--red)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <header style="height:60px;flex-shrink:0;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(12px);display:flex;align-items:center;gap:14px;padding:0 22px;z-index:5;">
+      <div style="min-width:0;">
+        <div style="font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap;">{{ pageTitle }}</div>
+        <div style="font-size:12px;color:var(--text-3);white-space:nowrap;">{{ pageSub }}</div>
+      </div>
+      <div style="flex:1;"></div>
+      <div data-el="topsearch" style="display:flex;align-items:center;gap:8px;background:var(--field-2);border:1px solid var(--border);border-radius:9px;padding:7px 11px;width:200px;color:var(--text-3);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <span style="font-size:13px;">Search…</span>
+        <span data-mono style="margin-left:auto;font-size:11px;border:1px solid var(--border-2);border-radius:5px;padding:0 5px;">⌘K</span>
+      </div>
+
+      <sc-if value="{{ primaryAction.show }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ primaryAction.onClick }}" style="display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;box-shadow:var(--shadow-sm);white-space:nowrap;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+          {{ primaryAction.label }}
+        </button>
+      </sc-if>
+
+      <button onClick="{{ togglePalette }}" title="Appearance" style="width:38px;height:38px;border-radius:9px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="13.5" cy="6.5" r="1.3" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1.3" fill="currentColor"/><circle cx="9.5" cy="6.5" r="1.3" fill="currentColor"/><path d="M12 3a9 9 0 1 0 0 18 2.5 2.5 0 0 0 2.2-3.7 2 2 0 0 1 1.8-3H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/></svg>
+      </button>
+
+      <div style="position:relative;">
+        <button onClick="{{ toggleRoleMenu }}" style="display:flex;align-items:center;gap:9px;border:1px solid var(--border);background:var(--field-2);border-radius:9px;padding:5px 9px 5px 6px;cursor:pointer;color:var(--text);">
+          <div style="width:28px;height:28px;border-radius:7px;background:{{ meColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;">{{ meInitials }}</div>
+          <div data-collapse style="text-align:left;line-height:1.15;">
+            <div style="font-size:11px;color:var(--text-3);">Viewing as</div>
+            <div style="font-weight:600;font-size:12.5px;">{{ meRoleLabel }}</div>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <sc-if value="{{ roleMenuOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:48px;right:0;width:236px;background:var(--raised);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow-lg);padding:6px;z-index:30;animation:ob-pop .14s ease;">
+            <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px 6px;">Switch perspective</div>
+            <sc-for list="{{ roleOptions }}" as="r" hint-placeholder-count="4">
+              <button onClick="{{ r.onClick }}" style="{{ r.style }}">
+                <div style="width:30px;height:30px;border-radius:8px;background:{{ r.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;">{{ r.initials }}</div>
+                <div style="flex:1;text-align:left;min-width:0;">
+                  <div style="font-weight:600;font-size:13px;">{{ r.label }}</div>
+                  <div style="font-size:11px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.desc }}</div>
+                </div>
+                <sc-if value="{{ r.active }}" hint-placeholder-val="{{ false }}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg>
+                </sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </header>
+
+    <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;top:60px;right:22px;width:268px;background:var(--raised);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:16px;z-index:40;animation:ob-pop .14s ease;">
+        <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px;">Theme</div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <button onClick="{{ setLight }}" style="{{ lightBtnStyle }}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg> Light
+          </button>
+          <button onClick="{{ setDark }}" style="{{ darkBtnStyle }}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Dark
+          </button>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">Accent</div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;">
+          <sc-for list="{{ accentSwatches }}" as="a" hint-placeholder-count="5">
+            <button onClick="{{ a.onClick }}" title="{{ a.name }}" style="{{ a.style }}"></button>
+          </sc-for>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px;">Density</div>
+        <div style="display:flex;gap:8px;">
+          <button onClick="{{ setComfortable }}" style="{{ comfortableBtnStyle }}">Comfortable</button>
+          <button onClick="{{ setCompact }}" style="{{ compactBtnStyle }}">Compact</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <div onClick="{{ closeMenus }}" style="flex:1;overflow-y:auto;position:relative;">
+      <div style="max-width:1180px;margin:0 auto;padding:26px 28px 60px;">
+
+        <!-- ===== DASHBOARD ===== -->
+        <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+          <div style="animation:ob-fade .3s ease;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px;">
+              <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow-sm);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                    <span style="font-size:12.5px;color:var(--text-2);font-weight:500;">{{ s.label }}</span>
+                    <span style="width:30px;height:30px;border-radius:8px;background:{{ s.iconBg }};color:{{ s.iconColor }};display:flex;align-items:center;justify-content:center;">{{ s.icon }}</span>
+                  </div>
+                  <div style="font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1;" data-mono>{{ s.value }}</div>
+                  <div style="font-size:12px;color:{{ s.deltaColor }};margin-top:8px;font-weight:500;">{{ s.delta }}</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start;">
+              <div style="display:flex;flex-direction:column;gap:18px;">
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);">
+                    <div style="font-weight:700;font-size:14.5px;">Projects needing attention</div>
+                    <button onClick="{{ goProjects }}" style="background:none;border:none;color:var(--accent);font-weight:600;font-size:12.5px;cursor:pointer;">View all</button>
+                  </div>
+                  <sc-for list="{{ attentionProjects }}" as="p" hint-placeholder-count="3">
+                    <div onClick="{{ p.onOpen }}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;" style-hover="background:var(--panel-2)">
+                      <div style="width:9px;height:9px;border-radius:50%;background:{{ p.statusColor }};flex-shrink:0;"></div>
+                      <div style="flex:1;min-width:0;">
+                        <div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.name }}</div>
+                        <div style="font-size:12px;color:var(--text-3);">{{ p.clientName }} · {{ p.statusLabel }}</div>
+                      </div>
+                      <div style="width:120px;flex-shrink:0;">
+                        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-bottom:5px;"><span>{{ p.progress }}%</span><span data-mono>{{ p.endLabel }}</span></div>
+                        <div style="height:6px;background:var(--field-2);border-radius:6px;overflow:hidden;"><div style="height:100%;width:{{ p.progressW }};background:{{ p.statusColor }};border-radius:6px;"></div></div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);">
+                    <div style="font-weight:700;font-size:14.5px;">Overdue tasks <span style="color:var(--red);">· {{ overdueCount }}</span></div>
+                    <button onClick="{{ goMyTasks }}" style="background:none;border:none;color:var(--accent);font-weight:600;font-size:12.5px;cursor:pointer;">My Tasks</button>
+                  </div>
+                  <sc-for list="{{ dashOverdue }}" as="t" hint-placeholder-count="3">
+                    <div onClick="{{ t.onOpen }}" style="display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border);cursor:pointer;" style-hover="background:var(--panel-2)">
+                      <span data-mono style="font-size:10.5px;color:var(--text-3);width:58px;flex-shrink:0;">{{ t.idLabel }}</span>
+                      <div style="flex:1;min-width:0;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ t.title }}</div>
+                      <div style="width:24px;height:24px;border-radius:6px;background:{{ t.assigneeColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">{{ t.assigneeInitials }}</div>
+                      <span style="font-size:11.5px;font-weight:600;color:var(--red);width:64px;text-align:right;flex-shrink:0;">{{ t.due }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:18px;">
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:16px 18px;">
+                  <div style="font-weight:700;font-size:14.5px;margin-bottom:15px;">Team workload</div>
+                  <sc-for list="{{ workload }}" as="w" hint-placeholder-count="4">
+                    <div style="margin-bottom:14px;">
+                      <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px;">
+                        <div style="width:24px;height:24px;border-radius:6px;background:{{ w.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;">{{ w.initials }}</div>
+                        <span style="font-size:12.5px;font-weight:500;flex:1;">{{ w.name }}</span>
+                        <span data-mono style="font-size:11.5px;color:var(--text-3);">{{ w.count }} tasks</span>
+                      </div>
+                      <div style="height:6px;background:var(--field-2);border-radius:6px;overflow:hidden;"><div style="height:100%;width:{{ w.barW }};background:{{ w.barColor }};border-radius:6px;"></div></div>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);">
+                    <div style="font-weight:700;font-size:14.5px;">Recent invoices</div>
+                    <button onClick="{{ goInvoices }}" style="background:none;border:none;color:var(--accent);font-weight:600;font-size:12.5px;cursor:pointer;">All</button>
+                  </div>
+                  <sc-for list="{{ recentInvoices }}" as="i" hint-placeholder-count="3">
+                    <div style="display:flex;align-items:center;gap:11px;padding:13px 18px;border-bottom:1px solid var(--border);">
+                      <span data-mono style="font-size:11px;color:var(--text-3);">{{ i.id }}</span>
+                      <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ i.clientName }}</div></div>
+                      <span data-mono style="font-weight:700;font-size:13px;">{{ i.amountLabel }}</span>
+                      <span style="font-size:11px;font-weight:600;color:{{ i.statusColor }};background:{{ i.statusBg }};padding:2px 9px;border-radius:20px;">{{ i.status }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <!-- ===== PROJECTS LIST ===== -->
+        <sc-if value="{{ isProjects }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:ob-fade .3s ease;">
+            <div style="display:flex;gap:9px;margin-bottom:20px;flex-wrap:wrap;">
+              <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="5">
+                <button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
+              </sc-for>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;">
+              <sc-for list="{{ projectCards }}" as="p" hint-placeholder-count="4">
+                <div onClick="{{ p.onOpen }}" style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm);cursor:pointer;" style-hover="border-color:var(--border-2);box-shadow:var(--shadow)">
+                  <div style="display:flex;align-items:flex-start;gap:11px;margin-bottom:16px;">
+                    <div style="width:38px;height:38px;border-radius:10px;background:{{ p.clientColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">{{ p.clientInitials }}</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.name }}</div>
+                      <div style="font-size:12.5px;color:var(--text-3);">{{ p.clientName }}</div>
+                    </div>
+                    <span style="font-size:11px;font-weight:600;color:{{ p.statusColor }};background:{{ p.statusBg }};padding:3px 10px;border-radius:20px;white-space:nowrap;">{{ p.statusLabel }}</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-2);margin-bottom:7px;"><span style="font-weight:600;">{{ p.progress }}% complete</span><span data-mono style="color:var(--text-3);">{{ p.dateLabel }}</span></div>
+                  <div style="height:7px;background:var(--field-2);border-radius:6px;overflow:hidden;margin-bottom:16px;"><div style="height:100%;width:{{ p.progressW }};background:{{ p.statusColor }};border-radius:6px;"></div></div>
+                  <div style="display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--border);">
+                    <div style="display:flex;">
+                      <sc-for list="{{ p.avatars }}" as="a" hint-placeholder-count="3">
+                        <div style="width:26px;height:26px;border-radius:7px;background:{{ a.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-left:-6px;border:2px solid var(--panel);">{{ a.initials }}</div>
+                      </sc-for>
+                      <span style="font-size:11px;color:var(--text-3);align-self:center;margin-left:6px;">{{ p.avatarsExtra }}</span>
+                    </div>
+                    <div style="flex:1;"></div>
+                    <span data-mono style="font-size:11.5px;color:var(--text-3);">{{ p.taskLabel }}</span>
+                    <span style="font-size:11.5px;color:var(--text-2);font-weight:600;">·</span>
+                    <span data-mono style="font-size:11.5px;color:var(--text-2);font-weight:600;">{{ p.budgetLabel }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== PROJECT DETAIL ===== -->
+        <sc-if value="{{ isProjectDetail }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:ob-fade .3s ease;">
+            <button onClick="{{ backToProjects }}" style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--text-2);font-size:13px;font-weight:500;cursor:pointer;margin-bottom:16px;padding:0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg> Back to projects
+            </button>
+            <div style="display:flex;align-items:flex-start;gap:16px;margin-bottom:24px;">
+              <div style="width:52px;height:52px;border-radius:13px;background:{{ pd.clientColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex-shrink:0;">{{ pd.clientInitials }}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;">{{ pd.name }}</h1>
+                  <span style="font-size:12px;font-weight:600;color:{{ pd.statusColor }};background:{{ pd.statusBg }};padding:3px 11px;border-radius:20px;">{{ pd.statusLabel }}</span>
+                </div>
+                <div style="font-size:13.5px;color:var(--text-2);margin-top:5px;">{{ pd.clientName }} · {{ pd.dateLabel }} · {{ pd.budgetLabel }} budget</div>
+              </div>
+            </div>
+
+            <sc-if value="{{ pdShowTabs }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;border-bottom:1px solid var(--border);margin-bottom:22px;overflow-x:auto;">
+                <sc-for list="{{ pdTabs }}" as="t" hint-placeholder-count="4">
+                  <button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ pdTabOverview }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start;">
+              <div style="display:flex;flex-direction:column;gap:20px;">
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:20px;">
+                  <div style="font-weight:700;font-size:15px;margin-bottom:20px;">Milestones</div>
+                  <div style="position:relative;">
+                    <sc-for list="{{ pdMilestones }}" as="m" hint-placeholder-count="4">
+                      <div style="display:flex;gap:15px;padding-bottom:22px;position:relative;">
+                        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+                          <div style="width:26px;height:26px;border-radius:50%;background:{{ m.bg }};border:2px solid {{ m.color }};display:flex;align-items:center;justify-content:center;z-index:1;">
+                            <sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{ m.color }}" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></sc-if>
+                          </div>
+                          <sc-if value="{{ m.last }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+                          <div style="width:2px;flex:1;background:var(--border-2);margin-top:2px;min-height:18px;"></div>
+                        </div>
+                        <div style="flex:1;padding-top:1px;">
+                          <div style="font-weight:600;font-size:14px;">{{ m.title }}</div>
+                          <div style="font-size:12.5px;color:{{ m.color }};margin-top:3px;font-weight:500;">{{ m.dateLabel }}</div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <sc-if value="{{ pdReadonly }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);">
+                    <div style="font-weight:700;font-size:15px;">Tasks</div>
+                    <sc-if value="{{ pdReadonly }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--text-3);">Read-only</span></sc-if>
+                  </div>
+                  <sc-for list="{{ pdTasks }}" as="t" hint-placeholder-count="4">
+                    <div onClick="{{ t.onOpen }}" style="display:flex;align-items:center;gap:13px;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer;" style-hover="background:var(--panel-2)">
+                      <button onClick="{{ t.onToggle }}" style="{{ t.checkStyle }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="m5 12 5 5L20 7"/></svg></button>
+                      <span data-mono style="font-size:10.5px;color:var(--text-3);width:60px;flex-shrink:0;">{{ t.idLabel }}</span>
+                      <span style="{{ t.titleStyle }}">{{ t.title }}</span>
+                      <span style="font-size:11px;font-weight:600;color:{{ t.prioColor }};background:{{ t.prioBg }};padding:2px 8px;border-radius:20px;flex-shrink:0;">{{ t.priority }}</span>
+                      <div style="width:24px;height:24px;border-radius:6px;background:{{ t.assigneeColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">{{ t.assigneeInitials }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:18px;">
+                  <div style="font-size:12px;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">Overview</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span style="font-size:13px;color:var(--text-2);">Progress</span><span data-mono style="font-weight:700;font-size:14px;">{{ pd.progress }}%</span></div>
+                  <div style="height:8px;background:var(--field-2);border-radius:6px;overflow:hidden;margin-bottom:18px;"><div style="height:100%;width:{{ pd.progressW }};background:{{ pd.statusColor }};border-radius:6px;"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid var(--border);"><span style="color:var(--text-2);">Manager</span><span style="font-weight:600;">{{ pd.managerName }}</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid var(--border);"><span style="color:var(--text-2);">Timeline</span><span data-mono style="font-weight:600;">{{ pd.dateLabel }}</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid var(--border);"><span style="color:var(--text-2);">Budget</span><span data-mono style="font-weight:600;">{{ pd.budgetLabel }}</span></div>
+                </div>
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:18px;">
+                  <div style="font-size:12px;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">Team</div>
+                  <sc-for list="{{ pd.teamFull }}" as="u" hint-placeholder-count="3">
+                    <div style="display:flex;align-items:center;gap:11px;padding:7px 0;">
+                      <div style="width:32px;height:32px;border-radius:9px;background:{{ u.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;">{{ u.initials }}</div>
+                      <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:13px;">{{ u.name }}</div><div style="font-size:11.5px;color:var(--text-3);">{{ u.title }}</div></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+            </sc-if>
+
+            <!-- DOCUMENTS TAB -->
+            <sc-if value="{{ pdTabDocuments }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start;">
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);">
+                    <div style="font-weight:700;font-size:15px;">Document repository</div>
+                    <button onClick="{{ openDoc }}" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:8px;padding:7px 11px;font-size:12.5px;font-weight:600;cursor:pointer;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg> Upload
+                    </button>
+                  </div>
+                  <sc-for list="{{ pdDocs }}" as="d" hint-placeholder-count="5">
+                    <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-bottom:1px solid var(--border);cursor:pointer;" style-hover="background:var(--panel-2)">
+                      <div style="width:36px;height:36px;border-radius:9px;background:{{ d.iconBg }};color:{{ d.iconColor }};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="{{ d.iconPath }}"/></svg>
+                      </div>
+                      <div style="flex:1;min-width:0;">
+                        <div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ d.name }}</div>
+                        <div style="font-size:11.5px;color:var(--text-3);">{{ d.size }} · updated {{ d.updated }} by {{ d.by }}</div>
+                      </div>
+                      <span style="font-size:11px;font-weight:600;color:{{ d.iconColor }};background:{{ d.iconBg }};padding:2px 9px;border-radius:20px;flex-shrink:0;">{{ d.type }}</span>
+                      <button style="width:30px;height:30px;border-radius:7px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 21h14"/></svg>
+                      </button>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:18px;">
+                  <div style="font-weight:700;font-size:15px;margin-bottom:16px;">Records & conversations</div>
+                  <sc-for list="{{ pdRecords }}" as="r" hint-placeholder-count="4">
+                    <div style="display:flex;gap:12px;padding-bottom:18px;">
+                      <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+                        <div style="width:10px;height:10px;border-radius:50%;background:{{ r.kindColor }};margin-top:4px;"></div>
+                        <div style="width:2px;flex:1;background:var(--border);margin-top:4px;"></div>
+                      </div>
+                      <div style="flex:1;min-width:0;">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                          <span style="font-size:10.5px;font-weight:700;color:{{ r.kindColor }};background:{{ r.kindBg }};padding:1px 8px;border-radius:20px;">{{ r.kindLabel }}</span>
+                          <span data-mono style="font-size:11px;color:var(--text-3);">{{ r.date }}</span>
+                        </div>
+                        <div style="font-size:13px;line-height:1.45;">{{ r.text }}</div>
+                        <div style="font-size:11.5px;color:var(--text-3);margin-top:3px;">{{ r.by }}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- CHANGE REQUESTS TAB -->
+            <sc-if value="{{ pdTabChanges }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+                  <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:13px 16px;box-shadow:var(--shadow-sm);">
+                    <div style="font-size:11.5px;color:var(--text-2);margin-bottom:4px;">Approved scope added</div>
+                    <div data-mono style="font-size:18px;font-weight:800;color:var(--green);">{{ crApprovedLabel }}</div>
+                  </div>
+                  <div style="flex:1;"></div>
+                  <button onClick="{{ openCR }}" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg> New change request
+                  </button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                  <sc-for list="{{ pdCRs }}" as="c" hint-placeholder-count="3">
+                    <div style="background:var(--panel);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow-sm);padding:18px;">
+                      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;">
+                        <span data-mono style="font-size:12px;color:var(--text-3);margin-top:2px;">{{ c.id }}</span>
+                        <div style="flex:1;min-width:0;">
+                          <div style="font-weight:700;font-size:15px;letter-spacing:-.01em;">{{ c.title }}</div>
+                          <div style="font-size:13px;color:var(--text-2);margin-top:4px;line-height:1.5;">{{ c.summary }}</div>
+                        </div>
+                        <span style="font-size:11px;font-weight:600;color:{{ c.statusColor }};background:{{ c.statusBg }};padding:3px 11px;border-radius:20px;flex-shrink:0;">{{ c.status }}</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:18px;padding-top:12px;border-top:1px solid var(--border);">
+                        <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:11.5px;color:var(--text-3);">Cost</span><span data-mono style="font-size:13px;font-weight:700;color:var(--amber);">{{ c.costLabel }}</span></div>
+                        <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:11.5px;color:var(--text-3);">Timeline</span><span data-mono style="font-size:13px;font-weight:700;color:var(--amber);">{{ c.daysLabel }}</span></div>
+                        <div style="flex:1;"></div>
+                        <span style="font-size:12px;color:var(--text-3);">{{ c.requestedBy }} · {{ c.date }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- AGREEMENTS TAB -->
+            <sc-if value="{{ pdTabAgreements }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+                  <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:13px 16px;box-shadow:var(--shadow-sm);">
+                    <div style="font-size:11.5px;color:var(--text-2);margin-bottom:4px;">Total contracted value</div>
+                    <div data-mono style="font-size:18px;font-weight:800;">{{ agTotalLabel }}</div>
+                  </div>
+                  <div style="flex:1;"></div>
+                  <button onClick="{{ openAg }}" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg> New agreement
+                  </button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                  <sc-for list="{{ pdAgreements }}" as="a" hint-placeholder-count="3">
+                    <div style="background:var(--panel);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow-sm);padding:18px;display:flex;align-items:center;gap:15px;">
+                      <div style="width:42px;height:42px;border-radius:11px;background:{{ a.typeBg }};color:{{ a.typeColor }};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 13h6M9 17h3"/></svg>
+                      </div>
+                      <div style="flex:1;min-width:0;">
+                        <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+                          <span style="font-weight:700;font-size:14.5px;">{{ a.title }}</span>
+                          <span style="font-size:10.5px;font-weight:600;color:{{ a.typeColor }};background:{{ a.typeBg }};padding:2px 9px;border-radius:20px;">{{ a.type }}</span>
+                        </div>
+                        <div style="font-size:12.5px;color:var(--text-2);margin-top:4px;">{{ a.summary }}</div>
+                        <div style="font-size:11.5px;color:var(--text-3);margin-top:3px;" data-mono>{{ a.id }} · {{ a.date }}</div>
+                      </div>
+                      <div style="text-align:right;flex-shrink:0;">
+                        <div data-mono style="font-weight:800;font-size:15px;">{{ a.valueLabel }}</div>
+                        <span style="font-size:11px;font-weight:600;color:{{ a.statusColor }};background:{{ a.statusBg }};padding:2px 10px;border-radius:20px;display:inline-block;margin-top:6px;">{{ a.status }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ===== MY TASKS ===== -->
+        <sc-if value="{{ isMyTasks }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:ob-fade .3s ease;">
+            <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:18px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px;">
+              <div style="flex:1;">
+                <div style="font-size:17px;font-weight:700;letter-spacing:-.01em;">{{ myMeName }}, you have {{ todayCount }} tasks due today</div>
+                <div style="font-size:13px;color:var(--text-3);margin-top:3px;">{{ doneTodayCount }} completed · keep the streak going</div>
+              </div>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>
+            </div>
+
+            <sc-if value="{{ hasOverdue }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;padding:0 2px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--red);"></span><span style="font-weight:700;font-size:13px;color:var(--red);">Overdue</span></div>
+              <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:22px;">
+                <sc-for list="{{ overdueTasks }}" as="t" hint-placeholder-count="2">
+                  <div onClick="{{ t.onOpen }}" style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-bottom:1px solid var(--border);cursor:pointer;" style-hover="background:var(--panel-2)">
+                    <button onClick="{{ t.onToggle }}" style="{{ t.checkStyle }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="m5 12 5 5L20 7"/></svg></button>
+                    <span style="{{ t.titleStyle }}">{{ t.title }}</span>
+                    <span style="font-size:12px;color:var(--text-3);">{{ t.projectName }}</span>
+                    <span style="font-size:11px;font-weight:600;color:{{ t.prioColor }};background:{{ t.prioBg }};padding:2px 8px;border-radius:20px;">{{ t.priority }}</span>
+                    <span style="font-size:12px;font-weight:700;color:var(--red);width:96px;text-align:right;">{{ t.due }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;padding:0 2px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></span><span style="font-weight:700;font-size:13px;">Today</span></div>
+            <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:22px;">
+              <sc-for list="{{ todayTasks }}" as="t" hint-placeholder-count="4">
+                <div onClick="{{ t.onOpen }}" style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-bottom:1px solid var(--border);cursor:pointer;" style-hover="background:var(--panel-2)">
+                  <button onClick="{{ t.onToggle }}" style="{{ t.checkStyle }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="m5 12 5 5L20 7"/></svg></button>
+                  <span style="{{ t.titleStyle }}">{{ t.title }}</span>
+                  <sc-if value="{{ t.recurring }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></sc-if>
+                  <span style="font-size:12px;color:var(--text-3);">{{ t.projectName }}</span>
+                  <span style="font-size:11px;font-weight:600;color:{{ t.prioColor }};background:{{ t.prioBg }};padding:2px 8px;border-radius:20px;">{{ t.priority }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ hasUpcoming }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;padding:0 2px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--text-3);"></span><span style="font-weight:700;font-size:13px;color:var(--text-2);">Upcoming</span></div>
+              <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:22px;">
+                <sc-for list="{{ upcomingTasks }}" as="t" hint-placeholder-count="3">
+                  <div onClick="{{ t.onOpen }}" style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-bottom:1px solid var(--border);cursor:pointer;" style-hover="background:var(--panel-2)">
+                    <button onClick="{{ t.onToggle }}" style="{{ t.checkStyle }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="m5 12 5 5L20 7"/></svg></button>
+                    <span style="{{ t.titleStyle }}">{{ t.title }}</span>
+                    <span style="font-size:12px;color:var(--text-3);">{{ t.projectName }}</span>
+                    <span data-mono style="font-size:12px;color:var(--text-3);width:60px;text-align:right;">{{ t.due }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ===== TEAM ===== -->
+        <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:ob-fade .3s ease;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px;">
+              <sc-for list="{{ teamMembers }}" as="m" hint-placeholder-count="4">
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm);">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                    <div style="width:44px;height:44px;border-radius:12px;background:{{ m.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;">{{ m.initials }}</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-weight:700;font-size:15px;">{{ m.name }}</div>
+                      <div style="font-size:12.5px;color:var(--text-3);">{{ m.title }}</div>
+                    </div>
+                    <span style="font-size:11px;font-weight:600;color:{{ m.roleColor }};background:{{ m.roleBg }};padding:3px 10px;border-radius:20px;">{{ m.role }}</span>
+                  </div>
+                  <div style="display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--border);">
+                    <div><div data-mono style="font-weight:700;font-size:16px;">{{ m.taskCount }}</div><div style="font-size:11.5px;color:var(--text-3);">open tasks</div></div>
+                    <div><div data-mono style="font-weight:700;font-size:16px;">{{ m.projCount }}</div><div style="font-size:11.5px;color:var(--text-3);">projects</div></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ hasInvites }}" hint-placeholder-val="{{ false }}">
+              <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;">
+                <div style="padding:16px 18px;border-bottom:1px solid var(--border);font-weight:700;font-size:14.5px;">Pending invitations</div>
+                <sc-for list="{{ pendingInvites }}" as="v" hint-placeholder-count="1">
+                  <div style="display:flex;align-items:center;gap:13px;padding:14px 18px;border-bottom:1px solid var(--border);">
+                    <div style="width:36px;height:36px;border-radius:9px;background:var(--field-2);border:1px dashed var(--border-2);display:flex;align-items:center;justify-content:center;color:var(--text-3);flex-shrink:0;">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                    </div>
+                    <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:13.5px;">{{ v.email }}</div><div style="font-size:12px;color:var(--text-3);">Invited as {{ v.role }} · {{ v.sent }}</div></div>
+                    <span style="font-size:11px;font-weight:600;color:var(--amber);background:color-mix(in srgb,var(--amber) 15%,transparent);padding:3px 11px;border-radius:20px;">Pending</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ===== INVOICES ===== -->
+        <sc-if value="{{ isInvoices }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:ob-fade .3s ease;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;">
+              <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow-sm);">
+                <div style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;">Outstanding</div>
+                <div data-mono style="font-size:24px;font-weight:800;letter-spacing:-.02em;">{{ outstandingLabel }}</div>
+              </div>
+              <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow-sm);">
+                <div style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;">Overdue</div>
+                <div data-mono style="font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--red);">{{ overdueTotalLabel }}</div>
+              </div>
+              <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow-sm);">
+                <div style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;">Paid this year</div>
+                <div data-mono style="font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--green);">{{ paidLabel }}</div>
+              </div>
+            </div>
+            <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;">
+              <div style="display:grid;grid-template-columns:90px 1.4fr 1fr 110px 100px 96px;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;">
+                <span>Invoice</span><span>Project</span><span>Client</span><span>Amount</span><span>Status</span><span></span>
+              </div>
+              <sc-for list="{{ invRows }}" as="i" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:90px 1.4fr 1fr 110px 100px 96px;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:center;">
+                  <span data-mono style="font-size:12px;color:var(--text-2);">{{ i.id }}</span>
+                  <span style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ i.projectName }}</span>
+                  <span style="font-size:13px;color:var(--text-2);">{{ i.clientName }}</span>
+                  <span data-mono style="font-weight:700;font-size:13px;">{{ i.amountLabel }}</span>
+                  <span style="font-size:11px;font-weight:600;color:{{ i.statusColor }};background:{{ i.statusBg }};padding:3px 10px;border-radius:20px;justify-self:start;">{{ i.status }}</span>
+                  <sc-if value="{{ i.canPay }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ i.onPay }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:7px;padding:6px 10px;font-size:11.5px;font-weight:600;cursor:pointer;">Mark paid</button>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== CLIENT PROJECTS ===== -->
+        <sc-if value="{{ isClientProjects }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:ob-fade .3s ease;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;">
+            <sc-for list="{{ myProjects }}" as="p" hint-placeholder-count="2">
+              <div onClick="{{ p.onOpen }}" style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);cursor:pointer;" style-hover="border-color:var(--border-2);box-shadow:var(--shadow)">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                  <div style="font-weight:700;font-size:16px;letter-spacing:-.01em;">{{ p.name }}</div>
+                  <span style="font-size:11px;font-weight:600;color:{{ p.statusColor }};background:{{ p.statusBg }};padding:3px 11px;border-radius:20px;">{{ p.statusLabel }}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-2);margin-bottom:7px;"><span style="font-weight:600;">{{ p.progress }}% complete</span><span data-mono style="color:var(--text-3);">Due {{ p.end }}</span></div>
+                <div style="height:8px;background:var(--field-2);border-radius:6px;overflow:hidden;margin-bottom:16px;"><div style="height:100%;width:{{ p.progressW }};background:{{ p.statusColor }};border-radius:6px;"></div></div>
+                <div style="padding-top:14px;border-top:1px solid var(--border);font-size:13px;"><span style="color:var(--text-3);">Up next: </span><span style="font-weight:600;">{{ p.nextMile }}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- ===== CLIENT INVOICES ===== -->
+        <sc-if value="{{ isClientInvoices }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:ob-fade .3s ease;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;">
+            <div style="display:grid;grid-template-columns:90px 1.6fr 120px 110px 110px;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;">
+              <span>Invoice</span><span>Project</span><span>Amount</span><span>Status</span><span></span>
+            </div>
+            <sc-for list="{{ myInvoices }}" as="i" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:90px 1.6fr 120px 110px 110px;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);align-items:center;">
+                <span data-mono style="font-size:12px;color:var(--text-2);">{{ i.id }}</span>
+                <div><div style="font-weight:600;font-size:13.5px;">{{ i.projectName }}</div><div style="font-size:11.5px;color:var(--text-3);">{{ i.dateLabel }}</div></div>
+                <span data-mono style="font-weight:700;font-size:14px;">{{ i.amountLabel }}</span>
+                <span style="font-size:11px;font-weight:600;color:{{ i.statusColor }};background:{{ i.statusBg }};padding:3px 10px;border-radius:20px;justify-self:start;">{{ i.status }}</span>
+                <button style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer;justify-self:start;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 21h14"/></svg> PDF
+                </button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <!--/SCREENS-->
+
+      </div>
+    </div>
+  </div>
+  <!-- ===== TASK DRAWER ===== -->
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0;background:rgba(8,9,12,.42);z-index:50;animation:ob-overlay .18s ease;"></div>
+    <aside style="position:absolute;top:0;right:0;bottom:0;width:440px;max-width:92vw;background:var(--panel);border-left:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:51;display:flex;flex-direction:column;animation:ob-drawer .22s cubic-bezier(.2,.8,.2,1);">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);">
+        <span data-mono style="font-size:12px;color:var(--text-3);">{{ drawer.idLabel }}</span>
+        <div style="flex:1;"></div>
+        <button onClick="{{ closeDrawer }}" style="width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:22px 20px;">
+        <h2 style="margin:0 0 16px;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.3;">{{ drawer.title }}</h2>
+        <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px;">Status</div>
+        <div style="display:flex;gap:8px;margin-bottom:22px;">
+          <sc-for list="{{ drawer.statusButtons }}" as="b" hint-placeholder-count="4">
+            <button onClick="{{ b.onClick }}" style="{{ b.style }}">{{ b.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;">
+          <div><div style="font-size:11px;color:var(--text-3);font-weight:600;margin-bottom:6px;">Project</div><div style="font-weight:600;font-size:13.5px;">{{ drawer.projectName }}</div></div>
+          <div><div style="font-size:11px;color:var(--text-3);font-weight:600;margin-bottom:6px;">Priority</div><span style="font-size:12px;font-weight:600;color:{{ drawer.prioColor }};background:{{ drawer.prioBg }};padding:3px 11px;border-radius:20px;">{{ drawer.priority }}</span></div>
+          <div><div style="font-size:11px;color:var(--text-3);font-weight:600;margin-bottom:6px;">Assignee</div><div style="display:flex;align-items:center;gap:8px;"><div style="width:24px;height:24px;border-radius:6px;background:{{ drawer.assigneeColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;">{{ drawer.assigneeInitials }}</div><span style="font-weight:600;font-size:13px;">{{ drawer.assigneeName }}</span></div></div>
+          <div><div style="font-size:11px;color:var(--text-3);font-weight:600;margin-bottom:6px;">Due</div><div style="font-weight:600;font-size:13.5px;color:{{ drawer.dueColor }};">{{ drawer.due }}</div></div>
+        </div>
+
+        <sc-if value="{{ drawer.recurring }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:20px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span style="font-weight:700;font-size:13.5px;">Recurs {{ drawer.recurrence }}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--green);font-weight:600;margin-bottom:14px;">🔥 {{ drawer.streakLabel }}</div>
+            <div style="font-size:11px;color:var(--text-3);font-weight:600;margin-bottom:8px;">Next instances</div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;">
+              <sc-for list="{{ drawer.recurInstances }}" as="x" hint-placeholder-count="4">
+                <span data-mono style="font-size:11.5px;background:var(--field-2);border:1px solid var(--border);border-radius:7px;padding:4px 9px;color:var(--text-2);">{{ x.label }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px;">Notes</div>
+        <textarea placeholder="Add a note…" style="width:100%;min-height:70px;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:10px;padding:11px 12px;font-size:13px;resize:vertical;"></textarea>
+      </div>
+      <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;">
+        <button onClick="{{ drawer.onToggle }}" style="flex:1;background:var(--green);color:#fff;border:none;border-radius:9px;padding:11px;font-weight:600;font-size:13px;cursor:pointer;">Mark complete</button>
+        <button onClick="{{ closeDrawer }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:11px 16px;font-weight:600;font-size:13px;cursor:pointer;">Close</button>
+      </div>
+    </aside>
+  </sc-if>
+
+  <!-- ===== NEW TASK MODAL ===== -->
+  <sc-if value="{{ showNewTask }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:520px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;font-size:16px;">New task</div>
+          <button onClick="{{ closeModals }}" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div style="padding:22px;">
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Title</div>
+            <input value="{{ ntTitle }}" onInput="{{ onNtTitle }}" placeholder="What needs doing?" style="{{ inStyle }}"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Project</div>
+              <select value="{{ ntProject }}" onChange="{{ onNtProject }}" style="{{ selStyle }}"><sc-for list="{{ projectOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div>
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Assignee</div>
+              <select value="{{ ntAssignee }}" onChange="{{ onNtAssignee }}" style="{{ selStyle }}"><sc-for list="{{ memberOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div>
+          </div>
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Priority</div>
+            <div style="display:flex;gap:8px;"><sc-for list="{{ prioOptions }}" as="p" hint-placeholder-count="4"><button onClick="{{ p.onClick }}" style="{{ p.style }}">{{ p.label }}</button></sc-for></div></div>
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:12px;font-weight:600;color:var(--text-2);">Deadline</span><span style="font-size:11px;color:var(--text-3);background:var(--field-2);border:1px solid var(--border);padding:1px 7px;border-radius:20px;">Optional</span></div>
+            <div style="display:flex;gap:10px;">
+              <input type="date" value="{{ ntDeadlineDate }}" onInput="{{ onNtDeadlineDate }}" style="flex:1;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;color-scheme:{{ theme }};">
+              <input type="time" value="{{ ntDeadlineTime }}" onInput="{{ onNtDeadlineTime }}" style="width:132px;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;color-scheme:{{ theme }};">
+            </div>
+            <sc-if value="{{ hasNtDeadline }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--accent);font-weight:600;margin-top:8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Due {{ ntDeadlinePreview }}
+              </div>
+            </sc-if>
+          </div>
+          <div style="margin-bottom:6px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Recurrence</div>
+            <div style="display:flex;gap:8px;"><sc-for list="{{ recOptions }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.onClick }}" style="{{ r.style }}">{{ r.label }}</button></sc-for></div></div>
+          <sc-if value="{{ showRecEnd }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--panel-2);border:1px solid var(--border);border-radius:11px;padding:14px;margin-top:14px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                <div style="flex:1;"><div style="font-size:11.5px;font-weight:600;color:var(--text-2);margin-bottom:6px;">End date (blank = never)</div>
+                  <input value="{{ ntRecEnd }}" onInput="{{ onNtRecEnd }}" placeholder="e.g. Dec 31" style="{{ inStyle }}"></div>
+              </div>
+              <sc-if value="{{ showSkip }}" hint-placeholder-val="{{ false }}">
+                <label onClick="{{ onToggleSkip }}" style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13px;">
+                  <span style="width:38px;height:22px;border-radius:20px;background:{{ skipBg }};position:relative;transition:.15s;flex-shrink:0;"><span style="position:absolute;top:2px;left:{{ skipX }};width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.3);"></span></span>
+                  Skip weekends
+                </label>
+              </sc-if>
+              <sc-if value="{{ hasNtInstances }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:11px;color:var(--text-3);font-weight:600;margin:12px 0 8px;">Auto-generates next 7 days</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;"><sc-for list="{{ ntInstances }}" as="x" hint-placeholder-count="4"><span data-mono style="font-size:11px;background:var(--field);border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--text-2);">{{ x.label }}</span></sc-for></div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ addTask }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Create task</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== INVITE MODAL ===== -->
+  <sc-if value="{{ showInvite }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:80px 20px;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:440px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="padding:22px 22px 8px;">
+          <div style="font-weight:700;font-size:17px;margin-bottom:5px;">Invite a team member</div>
+          <div style="font-size:13px;color:var(--text-3);">They'll get a magic link to set their profile and password.</div>
+        </div>
+        <div style="padding:14px 22px;">
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Email address</div>
+            <input value="{{ invEmail }}" onInput="{{ onInvEmail }}" placeholder="name@company.com" style="{{ inStyle }}"></div>
+          <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Role</div>
+            <select value="{{ invRole }}" onChange="{{ onInvRole }}" style="{{ selStyle }}"><option value="Manager">Manager</option><option value="Member">Team Member</option></select></div>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ addInvite }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Send invite</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== UPLOAD INVOICE MODAL ===== -->
+  <sc-if value="{{ showUpload }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:70px 20px;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:460px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="padding:22px 22px 8px;"><div style="font-weight:700;font-size:17px;">Upload invoice</div></div>
+        <div style="padding:14px 22px;">
+          <div style="border:1.6px dashed var(--border-2);border-radius:12px;padding:24px;text-align:center;margin-bottom:18px;background:var(--field-2);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.7" style="margin-bottom:8px;"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+            <div style="font-size:13px;font-weight:600;">Drop PDF here or click to browse</div>
+            <div style="font-size:11.5px;color:var(--text-3);margin-top:3px;">invoice-acme-jul.pdf</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Project</div>
+              <select value="{{ upProject }}" onChange="{{ onUpProject }}" style="{{ selStyle }}"><sc-for list="{{ projectOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div>
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Amount ($)</div>
+              <input value="{{ upAmount }}" onInput="{{ onUpAmount }}" placeholder="18000" style="{{ inStyle }}"></div>
+          </div>
+          <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Due date</div>
+            <input value="{{ upDue }}" onInput="{{ onUpDue }}" placeholder="Jul 30" style="{{ inStyle }}"></div>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ addInvoice }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Upload & send</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <!-- ===== NEW CHANGE REQUEST MODAL ===== -->
+  <sc-if value="{{ showCR }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:520px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);">
+          <div><div style="font-weight:700;font-size:16px;">New change request</div><div style="font-size:12.5px;color:var(--text-3);margin-top:2px;">{{ pd.name }}</div></div>
+          <button onClick="{{ closeModals }}" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div style="padding:22px;">
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Title</div>
+            <input value="{{ crTitle }}" onInput="{{ onCrTitle }}" placeholder="What's changing?" style="{{ inStyle }}"></div>
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Summary</div>
+            <textarea value="{{ crSummary }}" onInput="{{ onCrSummary }}" placeholder="Describe the requested change and its rationale…" style="{{ inStyle }};min-height:72px;resize:vertical;"></textarea></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Cost impact ($)</div>
+              <input value="{{ crCost }}" onInput="{{ onCrCost }}" placeholder="6500" style="{{ inStyle }}"></div>
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Timeline impact (days)</div>
+              <input value="{{ crDays }}" onInput="{{ onCrDays }}" placeholder="7" style="{{ inStyle }}"></div>
+          </div>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ addCR }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Create CR (Draft)</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== NEW AGREEMENT MODAL ===== -->
+  <sc-if value="{{ showAgreement }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:70px 20px;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:480px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="padding:20px 22px 8px;"><div style="font-weight:700;font-size:16px;">New agreement</div><div style="font-size:12.5px;color:var(--text-3);margin-top:2px;">Contract amendment or new work agreement for {{ pd.name }}</div></div>
+        <div style="padding:14px 22px;">
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Type</div>
+            <select value="{{ agType }}" onChange="{{ onAgType }}" style="{{ selStyle }}"><sc-for list="{{ agTypeOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div>
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Title</div>
+            <input value="{{ agTitle }}" onInput="{{ onAgTitle }}" placeholder="e.g. Amendment 2 — Analytics dashboard" style="{{ inStyle }}"></div>
+          <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Value ($)</div>
+            <input value="{{ agValue }}" onInput="{{ onAgValue }}" placeholder="9000" style="{{ inStyle }}"></div>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ addAgreement }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Add &amp; send for signature</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== UPLOAD DOCUMENT MODAL ===== -->
+  <sc-if value="{{ showDoc }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:70px 20px;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:460px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="padding:20px 22px 8px;"><div style="font-weight:700;font-size:16px;">Upload document</div></div>
+        <div style="padding:14px 22px;">
+          <div style="border:1.6px dashed var(--border-2);border-radius:12px;padding:24px;text-align:center;margin-bottom:18px;background:var(--field-2);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.7" style="margin-bottom:8px;"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+            <div style="font-size:13px;font-weight:600;">Drop file here or click to browse</div>
+            <div style="font-size:11.5px;color:var(--text-3);margin-top:3px;">PDF, DOCX, PNG up to 25 MB</div>
+          </div>
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Document name</div>
+            <input value="{{ docName }}" onInput="{{ onDocName }}" placeholder="e.g. Statement of Work v3" style="{{ inStyle }}"></div>
+          <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Type</div>
+            <select value="{{ docType }}" onChange="{{ onDocType }}" style="{{ selStyle }}"><sc-for list="{{ docTypeOptions }}" as="o" hint-placeholder-count="6"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ addDoc }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Upload</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <!--/MODALS-->
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;iris&quot;,&quot;emerald&quot;,&quot;amber&quot;,&quot;rose&quot;,&quot;blue&quot;],&quot;default&quot;:&quot;iris&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;default&quot;:&quot;comfortable&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = {
+    authed: false,
+    authView: 'signin',
+    role: 'Admin',
+    screen: 'dashboard',
+    theme: null, accent: null, density: null,
+    roleMenuOpen: false, paletteOpen: false,
+    selProject: 'p1',
+    pdTab: 'overview',
+    openTaskId: null,
+    showNewTask: false, showInvite: false, showUpload: false,
+    showCR: false, showAgreement: false, showDoc: false,
+    projFilter: 'All',
+    taskFilter: 'All',
+    forms: {
+      nt: { title:'', projectId:'p1', assigneeId:'u3', due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
+      inv: { email:'', role:'Member' },
+      up: { projectId:'p1', amount:'', due:'' },
+      cr: { title:'', summary:'', costDelta:'', daysDelta:'' },
+      ag: { type:'Amendment', title:'', value:'' },
+      doc: { name:'', type:'Spec' },
+      auth: { email:'', password:'', showPw:false }
+    },
+    members: [
+      { id:'u1', name:'Alex Rivera', role:'Admin', title:'Founder', initials:'AR', color:'#5e5ce6' },
+      { id:'u2', name:'Sam Chen', role:'Manager', title:'Project Lead', initials:'SC', color:'#1a9e57' },
+      { id:'u3', name:'Priya Patel', role:'Member', title:'Senior Engineer', initials:'PP', color:'#df484d' },
+      { id:'u4', name:'Marcus Lee', role:'Member', title:'Engineer', initials:'ML', color:'#c9810a' },
+      { id:'u5', name:'Lena Vogt', role:'Member', title:'Product Designer', initials:'LV', color:'#3a7bf0' },
+      { id:'u6', name:'Jordan Kim', role:'Member', title:'Engineer', initials:'JK', color:'#8257f0' }
+    ],
+    invites: [ { email:'dana.okafor@studio.dev', role:'Member', sent:'2 days ago' } ],
+    clients: [
+      { id:'c1', name:'Acme Co', contact:'Robert Hayes', initials:'AC', color:'#5e5ce6' },
+      { id:'c2', name:'Northwind', contact:'Mei Tanaka', initials:'NW', color:'#1a9e57' },
+      { id:'c3', name:'Globex', contact:'Priscilla Vance', initials:'GX', color:'#c9810a' },
+      { id:'c4', name:'Initech', contact:'Bill Lumbergh', initials:'IN', color:'#df484d' }
+    ],
+    projects: [
+      { id:'p1', name:'Acme Storefront Redesign', clientId:'c1', managerId:'u2', status:'Active', start:'May 1', end:'Aug 15', budget:48000, progress:62, team:['u2','u3','u5'] },
+      { id:'p2', name:'Northwind Mobile App', clientId:'c2', managerId:'u2', status:'Active', start:'Apr 12', end:'Sep 30', budget:72000, progress:38, team:['u2','u4','u6'] },
+      { id:'p3', name:'Globex Analytics Dashboard', clientId:'c3', managerId:'u1', status:'On Hold', start:'Mar 1', end:'Jul 20', budget:35000, progress:45, team:['u1','u3'] },
+      { id:'p4', name:'Initech Billing Portal', clientId:'c4', managerId:'u2', status:'Active', start:'Jun 1', end:'Oct 1', budget:56000, progress:18, team:['u2','u4','u5','u6'] },
+      { id:'p5', name:'Umbrella CMS Migration', clientId:'c2', managerId:'u1', status:'Completed', start:'Jan 10', end:'Apr 5', budget:28000, progress:100, team:['u1','u3'] }
+    ],
+    milestones: [
+      { id:'m1', projectId:'p1', title:'Discovery & Audit', due:'May 12', status:'Completed', completedAt:'May 11' },
+      { id:'m2', projectId:'p1', title:'Design System & Components', due:'Jun 6', status:'Completed', completedAt:'Jun 4' },
+      { id:'m3', projectId:'p1', title:'Core Pages Build', due:'Jul 10', status:'In Progress' },
+      { id:'m4', projectId:'p1', title:'Checkout & Payments Flow', due:'Jul 28', status:'Pending' },
+      { id:'m5', projectId:'p1', title:'Launch & Handoff', due:'Aug 15', status:'Pending' },
+      { id:'m6', projectId:'p2', title:'API Contract', due:'May 20', status:'Completed', completedAt:'May 18' },
+      { id:'m7', projectId:'p2', title:'Auth & Onboarding', due:'Jul 5', status:'In Progress' },
+      { id:'m8', projectId:'p4', title:'Schema & Infra', due:'Jun 25', status:'In Progress' },
+      { id:'m9', projectId:'p4', title:'Billing Engine', due:'Aug 10', status:'Pending' }
+    ],
+    tasks: [
+      { id:'TASK-31', projectId:'p1', title:'Build product grid component', assignee:'u3', due:'Today', dueRank:1, status:'In Progress', priority:'High', recurrence:'None', deadlineDate:'2026-06-17', deadlineTime:'17:00' },
+      { id:'TASK-32', projectId:'p1', title:'Fix cart drawer slide animation', assignee:'u3', due:'Today', dueRank:1, status:'Todo', priority:'Medium', recurrence:'None' },
+      { id:'TASK-28', projectId:'p1', title:'Review checkout API contract', assignee:'u3', due:'1 day overdue', dueRank:-1, status:'Todo', priority:'Urgent', recurrence:'None', deadlineDate:'2026-06-16', deadlineTime:'12:00' },
+      { id:'TASK-35', projectId:'p4', title:'Set up auth scaffolding (Supabase)', assignee:'u3', due:'Tomorrow', dueRank:2, status:'Todo', priority:'High', recurrence:'None' },
+      { id:'TASK-40', projectId:'p1', title:'Deploy to staging', assignee:'u3', due:'Today', dueRank:1, status:'Todo', priority:'Medium', recurrence:'Weekly' },
+      { id:'TASK-41', projectId:'p4', title:'Post daily standup notes', assignee:'u3', due:'Today', dueRank:1, status:'Done', priority:'Low', recurrence:'Daily' },
+      { id:'TASK-22', projectId:'p1', title:'QA product detail page', assignee:'u3', due:'Jul 3', dueRank:5, status:'Review', priority:'Low', recurrence:'None' },
+      { id:'TASK-38', projectId:'p2', title:'Implement push notifications', assignee:'u4', due:'Today', dueRank:1, status:'In Progress', priority:'Medium', recurrence:'None' },
+      { id:'TASK-39', projectId:'p2', title:'Design onboarding screens', assignee:'u5', due:'Jul 2', dueRank:5, status:'Todo', priority:'Medium', recurrence:'None' },
+      { id:'TASK-30', projectId:'p4', title:'Database schema review', assignee:'u6', due:'3 days overdue', dueRank:-1, status:'In Progress', priority:'High', recurrence:'None' },
+      { id:'TASK-19', projectId:'p3', title:'Wire up chart data layer', assignee:'u3', due:'On hold', dueRank:9, status:'Todo', priority:'Low', recurrence:'None' },
+      { id:'TASK-42', projectId:'p4', title:'Weekly client progress email', assignee:'u2', due:'Fri', dueRank:4, status:'Todo', priority:'Low', recurrence:'Weekly' }
+    ],
+    invoices: [
+      { id:'INV-014', projectId:'p1', amount:18000, status:'Sent', due:'Jul 15', issued:'Jun 15' },
+      { id:'INV-013', projectId:'p2', amount:24000, status:'Paid', due:'Jun 30', paidAt:'Jun 28' },
+      { id:'INV-012', projectId:'p3', amount:12000, status:'Overdue', due:'Jun 5', issued:'May 6' },
+      { id:'INV-011', projectId:'p4', amount:21000, status:'Draft', due:'Jul 30' },
+      { id:'INV-010', projectId:'p5', amount:28000, status:'Paid', due:'Apr 20', paidAt:'Apr 18' }
+    ],
+    documents: [
+      { id:'d1', projectId:'p1', name:'Master Services Agreement', type:'Contract', size:'1.2 MB', updated:'May 1', by:'Alex Rivera' },
+      { id:'d2', projectId:'p1', name:'Statement of Work v2', type:'SOW', size:'840 KB', updated:'May 3', by:'Sam Chen' },
+      { id:'d3', projectId:'p1', name:'Brand & Design Guidelines', type:'Design', size:'6.4 MB', updated:'Jun 4', by:'Lena Vogt' },
+      { id:'d4', projectId:'p1', name:'Technical Spec — Checkout', type:'Spec', size:'420 KB', updated:'Jun 12', by:'Priya Patel' },
+      { id:'d5', projectId:'p1', name:'Kickoff Meeting Notes', type:'Notes', size:'96 KB', updated:'May 2', by:'Sam Chen' },
+      { id:'d6', projectId:'p2', name:'Northwind App — SOW', type:'SOW', size:'710 KB', updated:'Apr 12', by:'Sam Chen' },
+      { id:'d7', projectId:'p4', name:'Initech Contract', type:'Contract', size:'1.1 MB', updated:'Jun 1', by:'Alex Rivera' }
+    ],
+    records: [
+      { id:'r1', projectId:'p1', kind:'signoff', text:'Client signed off on the Design System milestone.', by:'Robert Hayes (Acme)', date:'Jun 5' },
+      { id:'r2', projectId:'p1', kind:'decision', text:'Decided to defer gift-card support to a Phase 2 CR.', by:'Sam Chen', date:'Jun 10' },
+      { id:'r3', projectId:'p1', kind:'message', text:'Acme requested an additional analytics dashboard — logged as CR-04.', by:'Robert Hayes (Acme)', date:'Jun 14' },
+      { id:'r4', projectId:'p1', kind:'note', text:'Staging environment shared with client for weekly review.', by:'Priya Patel', date:'Jun 16' }
+    ],
+    changeRequests: [
+      { id:'CR-02', projectId:'p1', title:'Add multi-currency pricing display', status:'Approved', costDelta:6500, daysDelta:7, requestedBy:'Acme Co', date:'May 28', summary:'Show prices in USD, EUR and GBP based on visitor region.' },
+      { id:'CR-03', projectId:'p1', title:'Replace hero with video background', status:'Implemented', costDelta:2000, daysDelta:3, requestedBy:'Acme Co', date:'Jun 2', summary:'Autoplaying muted product video on the homepage hero.' },
+      { id:'CR-04', projectId:'p1', title:'Add customer analytics dashboard', status:'Submitted', costDelta:9000, daysDelta:12, requestedBy:'Acme Co', date:'Jun 14', summary:'Self-serve sales & traffic dashboard for the Acme team.' },
+      { id:'CR-01', projectId:'p4', title:'Support ACH payment method', status:'Draft', costDelta:4500, daysDelta:6, requestedBy:'Initech', date:'Jun 12', summary:'Add bank-transfer payments alongside cards.' }
+    ],
+    agreements: [
+      { id:'AG-01', projectId:'p1', type:'Contract', title:'Master Services Agreement', status:'Signed', value:48000, date:'May 1', summary:'Original engagement — storefront redesign, fixed scope.' },
+      { id:'AG-02', projectId:'p1', type:'Amendment', title:'Amendment 1 — Multi-currency (CR-02)', status:'Signed', value:6500, date:'May 30', summary:'Scope & budget increase for approved CR-02.' },
+      { id:'AG-03', projectId:'p1', type:'Work Agreement', title:'Ongoing maintenance retainer', status:'Pending', value:2500, date:'Jun 15', summary:'Monthly post-launch support — awaiting client signature.' },
+      { id:'AG-04', projectId:'p4', type:'Contract', title:'Initech Billing Portal MSA', status:'Active', value:56000, date:'Jun 1', summary:'Fixed-scope billing portal build.' }
+    ]
+  };
+
+  // ---- lookups ----
+  mem(id){ return this.state.members.find(m=>m.id===id) || {name:'—',initials:'?',color:'#888',title:''}; }
+  cli(id){ return this.state.clients.find(c=>c.id===id) || {name:'—',initials:'?',color:'#888',contact:''}; }
+  proj(id){ return this.state.projects.find(p=>p.id===id) || {name:'—'}; }
+  get meId(){ const r=this.state.role; if(r==='Admin')return 'u1'; if(r==='Manager')return 'u2'; if(r==='Member')return 'u3'; return null; }
+  get meClientId(){ return 'c1'; }
+  fmt(n){ return '$'+Number(n).toLocaleString('en-US'); }
+  fmtDeadline(date,time){ if(!date&&!time) return ''; const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    let out=''; if(date){ const p=date.split('-'); if(p.length===3) out=mo[(+p[1])-1]+' '+(+p[2])+', '+p[0]; else out=date; }
+    if(time){ let[h,m]=time.split(':').map(Number); const ap=h>=12?'PM':'AM'; h=h%12||12; out+=(out?' at ':'')+h+':'+String(m).padStart(2,'0')+' '+ap; }
+    return out; }
+
+  // ---- status meta ----
+  taskStatus(s){ const m={
+    'Todo':{c:'var(--text-2)',label:'Todo'},
+    'In Progress':{c:'var(--amber)',label:'In Progress'},
+    'Review':{c:'var(--violet)',label:'Review'},
+    'Done':{c:'var(--green)',label:'Done'} }; return m[s]||m['Todo']; }
+  prio(p){ const m={
+    'Low':'var(--text-3)','Medium':'var(--blue)','High':'var(--amber)','Urgent':'var(--red)' }; return m[p]||m['Low']; }
+  projStatus(s){ const m={
+    'Active':'var(--green)','On Hold':'var(--amber)','Completed':'var(--blue)','Cancelled':'var(--red)' }; return m[s]||'var(--text-2)'; }
+  invStatus(s){ const m={
+    'Draft':'var(--text-2)','Sent':'var(--blue)','Paid':'var(--green)','Overdue':'var(--red)' }; return m[s]||'var(--text-2)'; }
+  mileStatus(s){ const m={
+    'Pending':'var(--text-3)','In Progress':'var(--amber)','Completed':'var(--green)' }; return m[s]||'var(--text-3)'; }
+  soft(c){ return 'color-mix(in srgb,'+c+' 15%,transparent)'; }
+
+  decorTask(t){
+    const a=this.mem(t.assignee), p=this.proj(t.projectId), st=this.taskStatus(t.status);
+    return { ...t, idLabel:t.id, assigneeName:a.name, assigneeInitials:a.initials, assigneeColor:a.color,
+      projectName:p.name, statusColor:st.c, statusLabel:st.label, statusBg:this.soft(st.c),
+      prioColor:this.prio(t.priority), prioBg:this.soft(this.prio(t.priority)),
+      done:t.status==='Done', isOverdue:t.dueRank===-1, recurring:t.recurrence!=='None',
+      checkStyle:'width:20px;height:20px;border-radius:6px;flex-shrink:0;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;border:1.8px solid '+(t.status==='Done'?'var(--green)':'var(--border-2)')+';background:'+(t.status==='Done'?'var(--green)':'transparent')+';',
+      titleStyle:'flex:1;min-width:0;font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'+(t.status==='Done'?'text-decoration:line-through;color:var(--text-3);':''),
+      dueColor: t.dueRank===-1?'var(--red)':'var(--text-3)',
+      deadlineLabel:this.fmtDeadline(t.deadlineDate,t.deadlineTime), hasDeadline:!!(t.deadlineDate||t.deadlineTime),
+      onOpen:()=>this.openTask(t.id), onToggle:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); this.toggleTask(t.id); } };
+  }
+
+  // ---- auth ----
+  signIn(){ const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[this.state.role]; this.setState({authed:true, screen:def}); }
+  signInAs(r){ const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[r]; this.setState({authed:true, role:r, screen:def}); }
+  signOut(){ this.setState({authed:false, authView:'signin', roleMenuOpen:false, paletteOpen:false, openTaskId:null}); }
+  setAuthView(v){ this.setState({authView:v}); }
+
+  // ---- actions ----
+  nav(s){ this.setState({screen:s, paletteOpen:false, roleMenuOpen:false}); }
+  goProjects(){ this.nav('projects'); }
+  openProject(id){ this.setState({selProject:id, screen:'projectDetail', pdTab:'overview', roleMenuOpen:false, paletteOpen:false}); }
+  setPdTab(t){ this.setState({pdTab:t}); }
+  crStatus(s){ const m={'Draft':'var(--text-2)','Submitted':'var(--amber)','Approved':'var(--green)','Rejected':'var(--red)','Implemented':'var(--blue)'}; return m[s]||'var(--text-2)'; }
+  agStatus(s){ const m={'Signed':'var(--green)','Active':'var(--blue)','Pending':'var(--amber)','Expired':'var(--text-3)'}; return m[s]||'var(--text-2)'; }
+  docMeta(t){ const m={ Contract:{c:'var(--violet)',i:'M9 12h6M9 16h6M9 8h2'}, SOW:{c:'var(--blue)',i:'M9 12h6M9 16h4'}, Spec:{c:'var(--green)',i:'M8 13l2 2 4-4'}, Design:{c:'var(--amber)',i:'M12 8v8M8 12h8'}, Notes:{c:'var(--text-2)',i:'M9 12h6M9 16h6'}, Brief:{c:'var(--red)',i:'M9 12h6'} }; return m[t]||m.Notes; }
+  addCR(){ const f=this.state.forms.cr; if(!f.title.trim())return; const n=5+this.state.changeRequests.length; const id='CR-0'+n;
+    const cr={ id, projectId:this.state.selProject, title:f.title, status:'Draft', costDelta:Number(f.costDelta)||0, daysDelta:Number(f.daysDelta)||0, requestedBy:this.cli(this.proj(this.state.selProject).clientId).name, date:'Today', summary:f.summary };
+    this.setState(s=>({ changeRequests:[cr,...s.changeRequests], showCR:false, forms:{...s.forms, cr:{title:'',summary:'',costDelta:'',daysDelta:''}} })); }
+  addAgreement(){ const f=this.state.forms.ag; if(!f.title.trim())return; const n=5+this.state.agreements.length; const id='AG-0'+n;
+    const ag={ id, projectId:this.state.selProject, type:f.type, title:f.title, status:'Pending', value:Number(f.value)||0, date:'Today', summary:'Awaiting signature.' };
+    this.setState(s=>({ agreements:[ag,...s.agreements], showAgreement:false, forms:{...s.forms, ag:{type:'Amendment',title:'',value:''}} })); }
+  addDoc(){ const f=this.state.forms.doc; if(!f.name.trim())return; const id='d'+(this.state.documents.length+1);
+    const d={ id, projectId:this.state.selProject, name:f.name, type:f.type, size:'— KB', updated:'Today', by:this.mem(this.meId).name };
+    this.setState(s=>({ documents:[d,...s.documents], showDoc:false, forms:{...s.forms, doc:{name:'',type:'Spec'}} })); }
+  setRole(r){ const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[r];
+    this.setState({role:r, screen:def, roleMenuOpen:false, paletteOpen:false, openTaskId:null}); }
+  openTask(id){ this.setState({openTaskId:id, roleMenuOpen:false, paletteOpen:false}); }
+  toggleTask(id){ this.setState(s=>({tasks:s.tasks.map(t=>t.id===id?{...t,status:t.status==='Done'?'Todo':'Done'}:t)})); }
+  setTaskStatus(id,st){ this.setState(s=>({tasks:s.tasks.map(t=>t.id===id?{...t,status:st}:t)})); }
+  markPaid(id){ this.setState(s=>({invoices:s.invoices.map(i=>i.id===id?{...i,status:'Paid',paidAt:'Today'}:i)})); }
+  setField(form,key,val){ this.setState(s=>({forms:{...s.forms,[form]:{...s.forms[form],[key]:val}}})); }
+
+  addTask(){ const f=this.state.forms.nt; if(!f.title.trim())return;
+    const n=Math.floor(Math.random()*900+100); const id='TASK-'+n;
+    const t={ id, projectId:f.projectId, title:f.title, assignee:f.assigneeId, due:f.due, dueRank:f.due==='Today'?1:(f.due==='Tomorrow'?2:5), status:'Todo', priority:f.priority, recurrence:f.recurrence, deadlineDate:f.deadlineDate, deadlineTime:f.deadlineTime };
+    this.setState(s=>({ tasks:[t,...s.tasks], showNewTask:false, forms:{...s.forms, nt:{...s.forms.nt, title:'', deadlineDate:'', deadlineTime:''}} })); }
+  addInvite(){ const f=this.state.forms.inv; if(!f.email.trim())return;
+    this.setState(s=>({ invites:[{email:f.email, role:f.role, sent:'just now'},...s.invites], showInvite:false, forms:{...s.forms, inv:{email:'',role:'Member'}} })); }
+  addInvoice(){ const f=this.state.forms.up; if(!f.amount)return;
+    const n=15+this.state.invoices.length; const id='INV-0'+n;
+    this.setState(s=>({ invoices:[{id, projectId:f.projectId, amount:Number(f.amount), status:'Sent', due:f.due||'Jul 30', issued:'Today'},...s.invoices], showUpload:false, forms:{...s.forms, up:{projectId:'p1',amount:'',due:''}} })); }
+
+  navBtn(active){ return 'display:flex;align-items:center;gap:11px;width:100%;border:none;border-radius:9px;padding:0 11px;height:38px;cursor:pointer;font-size:13.5px;font-weight:'+(active?'600':'500')+';text-align:left;'+(active?'background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);':'background:transparent;color:var(--text-2);'); }
+
+  renderVals(){
+    const S=this.state, R=S.role;
+    const isAdmin=R==='Admin'||R==='Manager', isClient=R==='Client';
+    const me = isClient ? this.cli(this.meClientId) : this.mem(this.meId);
+    const meName = me.name;
+
+    // nav
+    const nav = { dashboard:isAdmin, projects:isAdmin||R==='Member', tasks:isAdmin||R==='Member', team:isAdmin, invoices:isAdmin, clientProjects:isClient, clientInvoices:isClient };
+    const navSty = (sc)=>this.navBtn(S.screen===sc);
+
+    // my tasks counts (for current member)
+    const myId=this.meId;
+    const myTasks = S.tasks.filter(t=>t.assignee===myId);
+    const myTasksBadge = String(myTasks.filter(t=>t.dueRank<=1 && t.status!=='Done').length);
+    const invoiceBadge = String(S.invoices.filter(i=>i.status==='Overdue'||i.status==='Sent').length);
+
+    // role menu
+    const roleDefs=[
+      {r:'Admin', label:'Admin', desc:'Full access · Alex Rivera', initials:'AR', color:'#5e5ce6'},
+      {r:'Manager', label:'Manager', desc:'Project lead · Sam Chen', initials:'SC', color:'#1a9e57'},
+      {r:'Member', label:'Team Member', desc:'Engineer · Priya Patel', initials:'PP', color:'#df484d'},
+      {r:'Client', label:'Client', desc:'External · Acme Co', initials:'AC', color:'#0ea5e9'}
+    ];
+    const roleOptions=roleDefs.map(d=>({ ...d, active:R===d.r,
+      onClick:()=>this.setRole(d.r),
+      style:'display:flex;align-items:center;gap:11px;width:100%;border:none;background:'+(R===d.r?'color-mix(in srgb,var(--accent) 10%,transparent)':'transparent')+';border-radius:9px;padding:9px 10px;cursor:pointer;color:var(--text);' }));
+
+    // titles
+    const titles={ dashboard:['Dashboard','Overview of everything in flight'], projects:['Projects','All active and past engagements'],
+      projectDetail:[this.proj(S.selProject).name,'Project timeline, milestones & tasks'], myTasks:['My Tasks',"What's due today and coming up"],
+      team:['Team','Members, roles & invitations'], invoices:['Invoices','Billing across all projects'],
+      clientProjects:['My Projects','Progress on your engagements'], clientInvoices:['My Invoices','Your billing & payments'] };
+    const [pageTitle,pageSub]=titles[S.screen]||['',''];
+
+    // primary action
+    let primaryAction={show:false};
+    if(S.screen==='projectDetail' && isAdmin){
+      const pa={ overview:['New task',()=>this.setState({showNewTask:true})], documents:['Upload document',()=>this.setState({showDoc:true})],
+        changes:['New change request',()=>this.setState({showCR:true})], agreements:['New agreement',()=>this.setState({showAgreement:true})] }[S.pdTab]||['New task',()=>this.setState({showNewTask:true})];
+      primaryAction={show:true,label:pa[0],onClick:pa[1]};
+    }
+    else if(S.screen==='myTasks'||(isAdmin&&S.screen==='dashboard')) primaryAction={show:true,label:'New task',onClick:()=>this.setState({showNewTask:true})};
+    else if(S.screen==='projects') primaryAction={show:true,label:'New project',onClick:()=>this.setState({showNewTask:true})};
+    else if(S.screen==='team') primaryAction={show:true,label:'Invite member',onClick:()=>this.setState({showInvite:true})};
+    else if(S.screen==='invoices') primaryAction={show:true,label:'Upload invoice',onClick:()=>this.setState({showUpload:true})};
+
+    // ----- dashboard data -----
+    const overdueAll=S.tasks.filter(t=>t.dueRank===-1 && t.status!=='Done');
+    const pendingInv=S.invoices.filter(i=>i.status==='Sent'||i.status==='Overdue');
+    const pendingTotal=pendingInv.reduce((a,i)=>a+i.amount,0);
+    const ic=(p)=>'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+p+'</svg>';
+    const stats=[
+      {label:'Active projects', value:String(S.projects.filter(p=>p.status==='Active').length), delta:'2 due this month', deltaColor:'var(--text-3)', iconBg:this.soft('var(--accent)'), iconColor:'var(--accent)', icon:React.createElement('span',{dangerouslySetInnerHTML:{__html:ic('<path d=\'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\'/>')}})},
+      {label:'Overdue tasks', value:String(overdueAll.length), delta:'Needs attention', deltaColor:'var(--red)', iconBg:this.soft('var(--red)'), iconColor:'var(--red)', icon:React.createElement('span',{dangerouslySetInnerHTML:{__html:ic('<circle cx=\'12\' cy=\'12\' r=\'9\'/><path d=\'M12 7v5l3 2\'/>')}})},
+      {label:'Pending invoices', value:this.fmt(pendingTotal), delta:pendingInv.length+' awaiting payment', deltaColor:'var(--text-3)', iconBg:this.soft('var(--amber)'), iconColor:'var(--amber)', icon:React.createElement('span',{dangerouslySetInnerHTML:{__html:ic('<path d=\'M6 3h9l4 4v14H6z\'/><path d=\'M9 13h6M9 17h4\'/>')}})},
+      {label:'Team members', value:String(S.members.length), delta:S.invites.length+' invite pending', deltaColor:'var(--text-3)', iconBg:this.soft('var(--green)'), iconColor:'var(--green)', icon:React.createElement('span',{dangerouslySetInnerHTML:{__html:ic('<circle cx=\'9\' cy=\'8\' r=\'3\'/><path d=\'M3.5 19a5.5 5.5 0 0 1 11 0\'/>')}})}
+    ];
+    const attentionProjects=S.projects.filter(p=>p.status==='Active'||p.status==='On Hold').slice(0,4).map(p=>({
+      ...p, clientName:this.cli(p.clientId).name, statusColor:this.projStatus(p.status), statusLabel:p.status,
+      progressW:p.progress+'%', endLabel:'Due '+p.end, onOpen:()=>this.openProject(p.id) }));
+    const dashOverdue=overdueAll.map(t=>this.decorTask(t));
+    const workloadAll=S.members.filter(m=>m.role!=='Admin').map(m=>({ ...m, count:S.tasks.filter(t=>t.assignee===m.id&&t.status!=='Done').length }));
+    const maxW=Math.max(1,...workloadAll.map(w=>w.count));
+    const workload=workloadAll.map(w=>({ ...w, barW:Math.round(w.count/maxW*100)+'%', barColor: w.count>=4?'var(--red)':(w.count>=3?'var(--amber)':'var(--accent)') }));
+    const recentInvoices=S.invoices.slice(0,4).map(i=>({ ...i, clientName:this.cli(this.proj(i.projectId).clientId).name, amountLabel:this.fmt(i.amount), statusColor:this.invStatus(i.status), statusBg:this.soft(this.invStatus(i.status)) }));
+
+    // accent swatches
+    const accents=[{k:'iris',c:'#5e5ce6'},{k:'emerald',c:'#10b981'},{k:'amber',c:'#e08c0a'},{k:'rose',c:'#e5446d'},{k:'blue',c:'#2f7bf0'}];
+    const curAccent=S.accent||(this.props.accent||'iris');
+    const accentSwatches=accents.map(a=>({ name:a.k, onClick:()=>this.setState({accent:a.k}),
+      style:'width:30px;height:30px;border-radius:50%;background:'+a.c+';cursor:pointer;border:2px solid '+(curAccent===a.k?'var(--text)':'transparent')+';box-shadow:0 0 0 2px var(--raised) inset;' }));
+    const curTheme=S.theme||(this.props.theme||'light');
+    const curDensity=S.density||(this.props.density||'comfortable');
+    const segBtn=(on)=>'flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid '+(on?'var(--accent)':'var(--border)')+';background:'+(on?'color-mix(in srgb,var(--accent) 12%,transparent)':'var(--field-2)')+';color:'+(on?'var(--accent)':'var(--text-2)')+';border-radius:9px;padding:9px;font-size:12.5px;font-weight:600;cursor:pointer;';
+
+    const af=S.forms.auth;
+    const demoRoles=[
+      {r:'Admin', label:'Admin', initials:'AR', color:'#5e5ce6'},
+      {r:'Manager', label:'Manager', initials:'SC', color:'#1a9e57'},
+      {r:'Member', label:'Member', initials:'PP', color:'#df484d'},
+      {r:'Client', label:'Client', initials:'AC', color:'#0ea5e9'}
+    ].map(d=>({ ...d, onClick:()=>this.signInAs(d.r) }));
+
+    const base={
+      authed:S.authed, notAuthed:!S.authed,
+      authSignin:S.authView==='signin', authMagicSent:S.authView==='magic',
+      authReset:S.authView==='reset', authResetSent:S.authView==='resetSent',
+      authEmail:af.email, onAuthEmail:(e)=>this.setField('auth','email',e.target.value),
+      authPassword:af.password, onAuthPassword:(e)=>this.setField('auth','password',e.target.value),
+      authPwType:af.showPw?'text':'password', toggleShowPw:()=>this.setField('auth','showPw',!af.showPw),
+      doSignIn:()=>this.signIn(), sendMagic:()=>this.setAuthView('magic'),
+      goReset:()=>this.setAuthView('reset'), sendReset:()=>this.setAuthView('resetSent'),
+      backToSignin:()=>this.setAuthView('signin'), signOut:()=>this.signOut(),
+      demoRoles, magicEmail:af.email||'your email',
+      theme:curTheme, accent:curAccent, density:curDensity,
+      navSectionLabel: isClient?'Portal':(R==='Member'?'Workspace':'Workspace'),
+      nav,
+      navStyleDashboard:navSty('dashboard'), navStyleProjects:navSty('projects'), navStyleTasks:navSty('myTasks'),
+      navStyleTeam:navSty('team'), navStyleInvoices:navSty('invoices'),
+      navStyleClientProjects:navSty('clientProjects'), navStyleClientInvoices:navSty('clientInvoices'),
+      myTasksBadge, invoiceBadge,
+      meName, meInitials:me.initials, meColor:me.color, meRoleLabel:isClient?'Client · Acme Co':R,
+      goDashboard:()=>this.nav('dashboard'), goProjects:()=>this.nav('projects'), goMyTasks:()=>this.nav('myTasks'),
+      goTeam:()=>this.nav('team'), goInvoices:()=>this.nav('invoices'),
+      goClientProjects:()=>this.nav('clientProjects'), goClientInvoices:()=>this.nav('clientInvoices'),
+      pageTitle, pageSub, primaryAction,
+      togglePalette:()=>this.setState(s=>({paletteOpen:!s.paletteOpen, roleMenuOpen:false})),
+      toggleRoleMenu:()=>this.setState(s=>({roleMenuOpen:!s.roleMenuOpen, paletteOpen:false})),
+      closeMenus:()=>{ if(S.roleMenuOpen||S.paletteOpen) this.setState({roleMenuOpen:false,paletteOpen:false}); },
+      roleMenuOpen:S.roleMenuOpen, paletteOpen:S.paletteOpen, roleOptions,
+      setLight:()=>this.setState({theme:'light'}), setDark:()=>this.setState({theme:'dark'}),
+      lightBtnStyle:segBtn(curTheme==='light'), darkBtnStyle:segBtn(curTheme==='dark'),
+      accentSwatches,
+      setComfortable:()=>this.setState({density:'comfortable'}), setCompact:()=>this.setState({density:'compact'}),
+      comfortableBtnStyle:segBtn(curDensity==='comfortable'), compactBtnStyle:segBtn(curDensity==='compact'),
+      isDashboard:S.screen==='dashboard', isProjects:S.screen==='projects', isProjectDetail:S.screen==='projectDetail',
+      isMyTasks:S.screen==='myTasks', isTeam:S.screen==='team', isInvoices:S.screen==='invoices',
+      isClientProjects:S.screen==='clientProjects', isClientInvoices:S.screen==='clientInvoices',
+      stats, attentionProjects, dashOverdue, overdueCount:overdueAll.length, workload, recentInvoices
+    };
+    return { ...base, ...this.screenVals() };
+  }
+
+  chip(active){ return 'border:1px solid '+(active?'var(--accent)':'var(--border)')+';background:'+(active?'color-mix(in srgb,var(--accent) 12%,transparent)':'var(--panel)')+';color:'+(active?'var(--accent)':'var(--text-2)')+';border-radius:8px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;'; }
+  avatarsFor(ids){ const a=ids.slice(0,4).map(id=>{ const m=this.mem(id); return {initials:m.initials,color:m.color}; }); return {list:a, extra:ids.length>4?('+'+(ids.length-4)):''}; }
+
+  decProject(p){ const c=this.cli(p.clientId), mgr=this.mem(p.managerId);
+    const ms=this.state.milestones.filter(m=>m.projectId===p.id);
+    const tk=this.state.tasks.filter(t=>t.projectId===p.id);
+    const av=this.avatarsFor(p.team);
+    return { ...p, clientName:c.name, clientColor:c.color, clientInitials:c.initials,
+      managerName:mgr.name, managerInitials:mgr.initials, managerColor:mgr.color,
+      statusColor:this.projStatus(p.status), statusBg:this.soft(this.projStatus(p.status)), statusLabel:p.status,
+      progressW:p.progress+'%', budgetLabel:this.fmt(p.budget),
+      mileLabel:ms.filter(m=>m.status==='Completed').length+'/'+ms.length+' milestones',
+      taskLabel:tk.length+' tasks', dateLabel:p.start+' – '+p.end,
+      avatars:av.list, avatarsExtra:av.extra, onOpen:()=>this.openProject(p.id) };
+  }
+
+  nextInstances(rec){
+    const today=new Date(2026,5,17); const out=[]; const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const fmtD=(d)=>days[d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate();
+    if(rec==='Daily'){ let c=0,i=0; while(c<5){ const d=new Date(today); d.setDate(d.getDate()+i); i++; if(d.getDay()===0||d.getDay()===6) continue; out.push(fmtD(d)); c++; } }
+    else if(rec==='Weekly'){ for(let i=0;i<4;i++){ const d=new Date(today); d.setDate(d.getDate()+i*7); out.push(fmtD(d)); } }
+    else if(rec==='Monthly'){ for(let i=0;i<3;i++){ const d=new Date(today); d.setMonth(d.getMonth()+i); out.push((d.getMonth()+1)+'/'+d.getDate()); } }
+    return out;
+  }
+
+  screenVals(){
+    const S=this.state, R=S.role, isClient=R==='Client', isAdmin=R==='Admin'||R==='Manager';
+
+    // ---- projects list ----
+    const projFilters=['All','Active','On Hold','Completed','Cancelled'];
+    const filterChips=projFilters.map(f=>({ label:f, style:this.chip(S.projFilter===f), onClick:()=>this.setState({projFilter:f}) }));
+    let plist=S.projects.slice();
+    if(S.projFilter!=='All') plist=plist.filter(p=>p.status===S.projFilter);
+    const projectCards=plist.map(p=>this.decProject(p));
+
+    // ---- project detail ----
+    const pd=this.decProject(this.proj(S.selProject));
+    pd.teamFull=this.proj(S.selProject).team.map(id=>{ const m=this.mem(id); return {...m}; });
+    const pdMilestones=S.milestones.filter(m=>m.projectId===S.selProject).map((m,i,arr)=>({
+      ...m, color:this.mileStatus(m.status), bg:this.soft(this.mileStatus(m.status)),
+      done:m.status==='Completed', last:i===arr.length-1,
+      dateLabel:m.status==='Completed'?('Completed '+m.completedAt):('Due '+m.due) }));
+    const pdTasks=S.tasks.filter(t=>t.projectId===S.selProject).map(t=>this.decorTask(t));
+    const pdReadonly=isClient;
+
+    // ---- project repository (documents, records, CRs, agreements) ----
+    const pdDocs=S.documents.filter(d=>d.projectId===S.selProject).map(d=>{ const m=this.docMeta(d.type);
+      return { ...d, iconColor:m.c, iconBg:this.soft(m.c), iconPath:m.i }; });
+    const pdRecords=S.records.filter(r=>r.projectId===S.selProject).map(r=>{
+      const km={ signoff:{c:'var(--green)',label:'Sign-off'}, decision:{c:'var(--violet)',label:'Decision'}, message:{c:'var(--blue)',label:'Message'}, note:{c:'var(--text-2)',label:'Note'} }[r.kind]||{c:'var(--text-2)',label:'Note'};
+      return { ...r, kindColor:km.c, kindBg:this.soft(km.c), kindLabel:km.label }; });
+    const pdCRs=S.changeRequests.filter(c=>c.projectId===S.selProject).map(c=>({ ...c,
+      statusColor:this.crStatus(c.status), statusBg:this.soft(this.crStatus(c.status)),
+      costLabel:(c.costDelta>=0?'+':'')+this.fmt(c.costDelta), daysLabel:(c.daysDelta>=0?'+':'')+c.daysDelta+'d' }));
+    const pdAgreements=S.agreements.filter(a=>a.projectId===S.selProject).map(a=>{
+      const tc={ Contract:'var(--violet)', Amendment:'var(--blue)', 'Work Agreement':'var(--green)' }[a.type]||'var(--text-2)';
+      return { ...a, statusColor:this.agStatus(a.status), statusBg:this.soft(this.agStatus(a.status)),
+        typeColor:tc, typeBg:this.soft(tc), valueLabel:this.fmt(a.value) }; });
+    const crApprovedValue=pdCRs.filter(c=>c.status==='Approved'||c.status==='Implemented').reduce((a,c)=>a+c.costDelta,0);
+    const agTotal=pdAgreements.reduce((a,x)=>a+x.value,0);
+    const pdTabs=[
+      {k:'overview',label:'Overview'},{k:'documents',label:'Documents',count:pdDocs.length},
+      {k:'changes',label:'Change Requests',count:pdCRs.length},{k:'agreements',label:'Agreements',count:pdAgreements.length}
+    ].map(t=>({ ...t, active:S.pdTab===t.k, onClick:()=>this.setPdTab(t.k),
+      style:'position:relative;background:none;border:none;padding:12px 2px;margin-right:24px;font-size:13.5px;font-weight:'+(S.pdTab===t.k?'700':'500')+';color:'+(S.pdTab===t.k?'var(--text)':'var(--text-2)')+';cursor:pointer;border-bottom:2px solid '+(S.pdTab===t.k?'var(--accent)':'transparent')+';' }));
+
+    // ---- my tasks ----
+    const myId=this.meId;
+    const mine=S.tasks.filter(t=>t.assignee===myId);
+    const dec=(t)=>this.decorTask(t);
+    const overdueTasks=mine.filter(t=>t.dueRank===-1 && t.status!=='Done').map(dec);
+    const todayTasks=mine.filter(t=>t.dueRank===1).map(dec);
+    const upcomingTasks=mine.filter(t=>t.dueRank>1).map(dec);
+    const doneTodayCount=mine.filter(t=>t.dueRank===1 && t.status==='Done').length;
+    const recurringMine=mine.filter(t=>t.recurrence!=='None').map(t=>({ ...this.decorTask(t),
+      recurLabel:t.recurrence, streak: t.recurrence==='Daily'?'12-day streak':'4 weeks running' }));
+
+    // ---- team ----
+    const teamMembers=S.members.map(m=>{ const cnt=S.tasks.filter(t=>t.assignee===m.id&&t.status!=='Done').length;
+      const projs=S.projects.filter(p=>p.team.includes(m.id)||p.managerId===m.id).length;
+      const rc={Admin:'var(--accent)',Manager:'var(--green)',Member:'var(--text-2)'}[m.role]||'var(--text-2)';
+      return { ...m, taskCount:cnt, projCount:projs, roleColor:rc, roleBg:this.soft(rc) }; });
+    const pendingInvites=S.invites.map(v=>({ ...v }));
+
+    // ---- invoices ----
+    const invRows=S.invoices.map(i=>({ ...i, clientName:this.cli(this.proj(i.projectId).clientId).name,
+      projectName:this.proj(i.projectId).name, amountLabel:this.fmt(i.amount),
+      statusColor:this.invStatus(i.status), statusBg:this.soft(this.invStatus(i.status)),
+      canPay:i.status!=='Paid'&&i.status!=='Draft', onPay:()=>this.markPaid(i.id),
+      dateLabel:i.status==='Paid'?('Paid '+(i.paidAt||'')):('Due '+i.due) }));
+    const outstanding=S.invoices.filter(i=>i.status==='Sent'||i.status==='Overdue').reduce((a,i)=>a+i.amount,0);
+    const paidTotal=S.invoices.filter(i=>i.status==='Paid').reduce((a,i)=>a+i.amount,0);
+    const overdueTotal=S.invoices.filter(i=>i.status==='Overdue').reduce((a,i)=>a+i.amount,0);
+
+    // ---- client ----
+    const myProjects=S.projects.filter(p=>p.clientId===this.meClientId).map(p=>{ const d=this.decProject(p);
+      const ms=S.milestones.filter(m=>m.projectId===p.id);
+      d.nextMile=(ms.find(m=>m.status!=='Completed')||{}).title||'Wrapping up'; return d; });
+    const myInvoices=S.invoices.filter(i=>this.proj(i.projectId).clientId===this.meClientId).map(i=>({
+      ...i, projectName:this.proj(i.projectId).name, amountLabel:this.fmt(i.amount),
+      statusColor:this.invStatus(i.status), statusBg:this.soft(this.invStatus(i.status)),
+      dateLabel:i.status==='Paid'?('Paid '+(i.paidAt||'')):('Due '+i.due) }));
+
+    // ---- task drawer ----
+    let drawer=null;
+    if(S.openTaskId){ const t=S.tasks.find(x=>x.id===S.openTaskId);
+      if(t){ const d=this.decorTask(t);
+        d.statusButtons=['Todo','In Progress','Review','Done'].map(st=>({ label:st, active:t.status===st,
+          onClick:()=>this.setTaskStatus(t.id,st),
+          style:'border:1px solid '+(t.status===st?this.taskStatus(st).c:'var(--border)')+';background:'+(t.status===st?this.soft(this.taskStatus(st).c):'var(--field-2)')+';color:'+(t.status===st?this.taskStatus(st).c:'var(--text-2)')+';border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;flex:1;' }));
+        d.recurInstances=t.recurrence!=='None'?this.nextInstances(t.recurrence).map(x=>({label:x})):[];
+        d.streakLabel=t.recurrence==='Daily'?'12-day streak · 94% completion':(t.recurrence==='Weekly'?'4 weeks running · 100%':'');
+        d.clientName=this.cli(this.proj(t.projectId).clientId).name;
+        drawer=d; } }
+
+    // ---- form options & bindings ----
+    const projectOptions=S.projects.map(p=>({value:p.id,label:p.name}));
+    const memberOptions=S.members.map(m=>({value:m.id,label:m.name}));
+    const f=S.forms;
+    const selStyle='width:100%;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;cursor:pointer;';
+    const inStyle='width:100%;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;';
+    const recOptions=['None','Daily','Weekly','Monthly'].map(r=>({ label:r, active:f.nt.recurrence===r,
+      onClick:()=>this.setField('nt','recurrence',r),
+      style:'border:1px solid '+(f.nt.recurrence===r?'var(--accent)':'var(--border)')+';background:'+(f.nt.recurrence===r?'color-mix(in srgb,var(--accent) 12%,transparent)':'var(--field-2)')+';color:'+(f.nt.recurrence===r?'var(--accent)':'var(--text-2)')+';border-radius:8px;padding:8px;font-size:12.5px;font-weight:600;cursor:pointer;flex:1;' }));
+    const ntInstances=f.nt.recurrence!=='None'?this.nextInstances(f.nt.recurrence).map(x=>({label:x})):[];
+    const prioOptions=['Low','Medium','High','Urgent'].map(p=>({ label:p, active:f.nt.priority===p,
+      onClick:()=>this.setField('nt','priority',p),
+      style:'border:1px solid '+(f.nt.priority===p?this.prio(p):'var(--border)')+';background:'+(f.nt.priority===p?this.soft(this.prio(p)):'var(--field-2)')+';color:'+(f.nt.priority===p?this.prio(p):'var(--text-2)')+';border-radius:8px;padding:8px;font-size:12px;font-weight:600;cursor:pointer;flex:1;' }));
+
+    return {
+      filterChips, projectCards, projectsEmpty:projectCards.length===0,
+      pd, pdMilestones, pdTasks, pdReadonly, pdHasTeam:pd.teamFull.length>0,
+      backToProjects:()=>this.nav(isClient?'clientProjects':'projects'),
+      pdTabs, pdShowTabs:!pdReadonly,
+      pdTabOverview:S.pdTab==='overview', pdTabDocuments:S.pdTab==='documents', pdTabChanges:S.pdTab==='changes', pdTabAgreements:S.pdTab==='agreements',
+      pdDocs, pdRecords, pdCRs, pdAgreements,
+      pdDocsEmpty:pdDocs.length===0, pdCRsEmpty:pdCRs.length===0, pdAgreementsEmpty:pdAgreements.length===0,
+      crApprovedLabel:(crApprovedValue>=0?'+':'')+this.fmt(crApprovedValue), agTotalLabel:this.fmt(agTotal),
+      openDoc:()=>this.setState({showDoc:true}), openCR:()=>this.setState({showCR:true}), openAg:()=>this.setState({showAgreement:true}),
+      myMeName:this.mem(myId).name, overdueTasks, todayTasks, upcomingTasks,
+      hasOverdue:overdueTasks.length>0, hasToday:todayTasks.length>0, hasUpcoming:upcomingTasks.length>0,
+      doneTodayCount, todayCount:todayTasks.length, recurringMine, hasRecurring:recurringMine.length>0,
+      teamMembers, pendingInvites, hasInvites:pendingInvites.length>0,
+      invRows, outstandingLabel:this.fmt(outstanding), paidLabel:this.fmt(paidTotal), overdueTotalLabel:this.fmt(overdueTotal),
+      myProjects, myInvoices,
+      drawer, drawerOpen:!!drawer, closeDrawer:()=>this.setState({openTaskId:null}),
+      // modals
+      showNewTask:S.showNewTask, showInvite:S.showInvite, showUpload:S.showUpload,
+      showCR:S.showCR, showAgreement:S.showAgreement, showDoc:S.showDoc,
+      closeModals:()=>this.setState({showNewTask:false,showInvite:false,showUpload:false,showCR:false,showAgreement:false,showDoc:false}),
+      crTitle:f.cr.title, onCrTitle:(e)=>this.setField('cr','title',e.target.value),
+      crSummary:f.cr.summary, onCrSummary:(e)=>this.setField('cr','summary',e.target.value),
+      crCost:f.cr.costDelta, onCrCost:(e)=>this.setField('cr','costDelta',e.target.value),
+      crDays:f.cr.daysDelta, onCrDays:(e)=>this.setField('cr','daysDelta',e.target.value), addCR:()=>this.addCR(),
+      agType:f.ag.type, onAgType:(e)=>this.setField('ag','type',e.target.value),
+      agTitle:f.ag.title, onAgTitle:(e)=>this.setField('ag','title',e.target.value),
+      agValue:f.ag.value, onAgValue:(e)=>this.setField('ag','value',e.target.value), addAgreement:()=>this.addAgreement(),
+      docName:f.doc.name, onDocName:(e)=>this.setField('doc','name',e.target.value),
+      docType:f.doc.type, onDocType:(e)=>this.setField('doc','type',e.target.value), addDoc:()=>this.addDoc(),
+      docTypeOptions:['Contract','SOW','Spec','Design','Notes','Brief'].map(t=>({value:t,label:t})),
+      agTypeOptions:['Contract','Amendment','Work Agreement'].map(t=>({value:t,label:t})),
+      selStyle, inStyle, projectOptions, memberOptions, recOptions, ntInstances, hasNtInstances:ntInstances.length>0, prioOptions,
+      ntTitle:f.nt.title, onNtTitle:(e)=>this.setField('nt','title',e.target.value),
+      ntProject:f.nt.projectId, onNtProject:(e)=>this.setField('nt','projectId',e.target.value),
+      ntAssignee:f.nt.assigneeId, onNtAssignee:(e)=>this.setField('nt','assigneeId',e.target.value),
+      ntDue:f.nt.due, onNtDue:(e)=>this.setField('nt','due',e.target.value),
+      ntDeadlineDate:f.nt.deadlineDate, onNtDeadlineDate:(e)=>this.setField('nt','deadlineDate',e.target.value),
+      ntDeadlineTime:f.nt.deadlineTime, onNtDeadlineTime:(e)=>this.setField('nt','deadlineTime',e.target.value),
+      ntDeadlinePreview:this.fmtDeadline(f.nt.deadlineDate,f.nt.deadlineTime), hasNtDeadline:!!(f.nt.deadlineDate||f.nt.deadlineTime),
+      ntRecurrence:f.nt.recurrence, showRecEnd:f.nt.recurrence!=='None',
+      ntRecEnd:f.nt.recurEnd, onNtRecEnd:(e)=>this.setField('nt','recurEnd',e.target.value),
+      ntSkipWeekends:f.nt.skipWeekends, showSkip:f.nt.recurrence==='Daily',
+      onToggleSkip:()=>this.setField('nt','skipWeekends',!f.nt.skipWeekends),
+      skipBg:f.nt.skipWeekends?'var(--accent)':'var(--border-2)', skipX:f.nt.skipWeekends?'18px':'2px',
+      stop:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); },
+      addTask:()=>this.addTask(),
+      invEmail:f.inv.email, onInvEmail:(e)=>this.setField('inv','email',e.target.value),
+      invRole:f.inv.role, onInvRole:(e)=>this.setField('inv','role',e.target.value), addInvite:()=>this.addInvite(),
+      upProject:f.up.projectId, onUpProject:(e)=>this.setField('up','projectId',e.target.value),
+      upAmount:f.up.amount, onUpAmount:(e)=>this.setField('up','amount',e.target.value),
+      upDue:f.up.due, onUpDue:(e)=>this.setField('up','due',e.target.value), addInvoice:()=>this.addInvoice()
+    };
+  }
+}
+</script>
+</body>
+</html>
