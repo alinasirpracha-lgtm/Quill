@@ -1316,7 +1316,7 @@ class Component extends DCLogic {
 
     // titles
     const titles={ dashboard:['Dashboard','Overview of everything in flight'], projects:['Projects','All active and past engagements'],
-      projectDetail:[this.proj(S.selProject).name,'Project timeline, milestones & tasks'], myTasks:['My Tasks',"What's due today and coming up"],
+      projectDetail:[(this.proj(S.selProject)||{name:''}).name,'Project timeline, milestones & tasks'], myTasks:['My Tasks',"What's due today and coming up"],
       team:['Team','Members, roles & invitations'], invoices:['Invoices','Billing across all projects'],
       clientProjects:['My Projects','Progress on your engagements'], clientInvoices:['My Invoices','Your billing & payments'] };
     const [pageTitle,pageSub]=titles[S.screen]||['',''];
@@ -1411,12 +1411,12 @@ class Component extends DCLogic {
   }
 
   chip(active){ return 'border:1px solid '+(active?'var(--accent)':'var(--border)')+';background:'+(active?'color-mix(in srgb,var(--accent) 12%,transparent)':'var(--panel)')+';color:'+(active?'var(--accent)':'var(--text-2)')+';border-radius:8px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;'; }
-  avatarsFor(ids){ const a=ids.slice(0,4).map(id=>{ const m=this.mem(id); return {initials:m.initials,color:m.color}; }); return {list:a, extra:ids.length>4?('+'+(ids.length-4)):''}; }
+  avatarsFor(ids){ if(!ids||!ids.length) return {list:[],extra:''}; const a=ids.slice(0,4).map(id=>{ const m=this.mem(id); return {initials:m?.initials||'?',color:m?.color||'#6366f1'}; }); return {list:a, extra:ids.length>4?('+'+(ids.length-4)):''}; }
 
   decProject(p){ const c=this.cli(p.clientId), mgr=this.mem(p.managerId);
     const ms=this.state.milestones.filter(m=>m.projectId===p.id);
     const tk=this.state.tasks.filter(t=>t.projectId===p.id);
-    const av=this.avatarsFor(p.team);
+    const av=this.avatarsFor(p.team||[]);
     return { ...p, clientName:c.name, clientColor:c.color, clientInitials:c.initials,
       managerName:mgr.name, managerInitials:mgr.initials, managerColor:mgr.color,
       statusColor:this.projStatus(p.status), statusBg:this.soft(this.projStatus(p.status)), statusLabel:p.status,
@@ -1446,8 +1446,9 @@ class Component extends DCLogic {
     const projectCards=plist.map(p=>this.decProject(p));
 
     // ---- project detail ----
-    const pd=this.decProject(this.proj(S.selProject));
-    pd.teamFull=this.proj(S.selProject).team.map(id=>{ const m=this.mem(id); return {...m}; });
+    const _selProj=this.proj(S.selProject)||{id:null,team:[],clientId:null,managerId:null,name:'',status:'Active',progress:0,budget:0};
+    const pd=this.decProject(_selProj);
+    pd.teamFull=(_selProj.team||[]).map(id=>{ const m=this.mem(id); return m?{...m}:{initials:'?',color:'#6366f1'}; });
     const pdMilestones=S.milestones.filter(m=>m.projectId===S.selProject).map((m,i,arr)=>({
       ...m, color:this.mileStatus(m.status), bg:this.soft(this.mileStatus(m.status)),
       done:m.status==='Completed', last:i===arr.length-1,
