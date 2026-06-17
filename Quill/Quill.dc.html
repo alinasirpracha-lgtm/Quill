@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="./config.js"></script>
 </head>
 <body>
 <x-dc>
@@ -76,44 +78,15 @@
           <sc-if value="{{ authSignin }}" hint-placeholder-val="{{ true }}">
             <div>
               <h2 style="margin:0 0 6px;font-size:24px;font-weight:800;letter-spacing:-.02em;">Welcome back</h2>
-              <div style="font-size:14px;color:var(--text-2);margin-bottom:28px;">Sign in to your workspace.</div>
-              <div style="font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Work email</div>
-              <input value="{{ authEmail }}" onInput="{{ onAuthEmail }}" placeholder="you@company.com" style="width:100%;border:1px solid var(--border-2);background:var(--field);color:var(--text);border-radius:10px;padding:12px 13px;font-size:14px;margin-bottom:16px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
-                <span style="font-size:12.5px;font-weight:600;color:var(--text-2);">Password</span>
-                <button onClick="{{ goReset }}" style="background:none;border:none;color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer;padding:0;">Forgot?</button>
-              </div>
-              <div style="position:relative;margin-bottom:22px;">
-                <input value="{{ authPassword }}" onInput="{{ onAuthPassword }}" type="{{ authPwType }}" placeholder="••••••••" style="width:100%;border:1px solid var(--border-2);background:var(--field);color:var(--text);border-radius:10px;padding:12px 44px 12px 13px;font-size:14px;">
-                <button onClick="{{ toggleShowPw }}" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:none;color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-              </div>
-              <button onClick="{{ doSignIn }}" style="width:100%;background:var(--accent);color:var(--accent-fg);border:none;border-radius:10px;padding:13px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow-sm);margin-bottom:12px;">Sign in</button>
-              <button onClick="{{ sendMagic }}" style="width:100%;background:var(--field-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-weight:600;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg> Email me a magic link
+              <div style="font-size:14px;color:var(--text-2);margin-bottom:32px;">Sign in to your workspace.</div>
+              <sc-if value="{{ authError }}" hint-placeholder-val="{{ false }}"><div style="background:color-mix(in srgb,var(--red) 12%,transparent);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);color:var(--red);border-radius:9px;padding:10px 13px;font-size:13px;font-weight:500;margin-bottom:16px;">{{ authError }}</div></sc-if>
+              <button onClick="{{ doSignInGoogle }}" style="width:100%;background:var(--panel);color:var(--text);border:1px solid var(--border-2);border-radius:10px;padding:13px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:var(--shadow-sm);">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Continue with Google
               </button>
-              <div style="display:flex;align-items:center;gap:12px;margin:26px 0 18px;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:11.5px;color:var(--text-3);font-weight:600;">QUICK DEMO ACCESS</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
-                <sc-for list="{{ demoRoles }}" as="d" hint-placeholder-count="4">
-                  <button onClick="{{ d.onClick }}" style="display:flex;align-items:center;gap:9px;border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:9px 11px;cursor:pointer;color:var(--text);" style-hover="border-color:var(--accent)">
-                    <div style="width:26px;height:26px;border-radius:7px;background:{{ d.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;flex-shrink:0;">{{ d.initials }}</div>
-                    <span style="font-weight:600;font-size:13px;">{{ d.label }}</span>
-                  </button>
-                </sc-for>
+              <div style="text-align:center;margin-top:20px;">
+                <button onClick="{{ goReset }}" style="background:none;border:none;color:var(--text-3);font-size:13px;font-weight:500;cursor:pointer;">Forgot password?</button>
               </div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ authMagicSent }}" hint-placeholder-val="{{ false }}">
-            <div style="text-align:center;animation:ob-pop .2s ease;">
-              <div style="width:60px;height:60px;border-radius:16px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-              </div>
-              <h2 style="margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em;">Check your inbox</h2>
-              <div style="font-size:14px;color:var(--text-2);line-height:1.55;margin-bottom:26px;">We sent a sign-in link to<br><span style="font-weight:600;color:var(--text);">{{ magicEmail }}</span>. It expires in 15 minutes.</div>
-              <button onClick="{{ doSignIn }}" style="width:100%;background:var(--accent);color:var(--accent-fg);border:none;border-radius:10px;padding:13px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:11px;">Open the link (demo)</button>
-              <button onClick="{{ backToSignin }}" style="background:none;border:none;color:var(--text-2);font-size:13px;font-weight:600;cursor:pointer;">Back to sign in</button>
             </div>
           </sc-if>
 
@@ -1050,13 +1023,13 @@
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;iris&quot;,&quot;emerald&quot;,&quot;amber&quot;,&quot;rose&quot;,&quot;blue&quot;],&quot;default&quot;:&quot;iris&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;default&quot;:&quot;comfortable&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = {
-    authed: false,
+    authed: false, authError: null, loading: true, userId: null,
     authView: 'signin',
     role: 'Admin',
     screen: 'dashboard',
     theme: null, accent: null, density: null,
     roleMenuOpen: false, paletteOpen: false,
-    selProject: 'p1',
+    selProject: null,
     pdTab: 'overview',
     openTaskId: null,
     showNewTask: false, showInvite: false, showUpload: false,
@@ -1064,103 +1037,33 @@ class Component extends DCLogic {
     projFilter: 'All',
     taskFilter: 'All',
     forms: {
-      nt: { title:'', projectId:'p1', assigneeId:'u3', due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
+      nt: { title:'', projectId:null, assigneeId:null, due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
       inv: { email:'', role:'Member' },
-      up: { projectId:'p1', amount:'', due:'' },
+      up: { projectId:null, amount:'', due:'' },
       cr: { title:'', summary:'', costDelta:'', daysDelta:'' },
       ag: { type:'Amendment', title:'', value:'' },
       doc: { name:'', type:'Spec' },
       auth: { email:'', password:'', showPw:false }
     },
-    members: [
-      { id:'u1', name:'Alex Rivera', role:'Admin', title:'Founder', initials:'AR', color:'#5e5ce6' },
-      { id:'u2', name:'Sam Chen', role:'Manager', title:'Project Lead', initials:'SC', color:'#1a9e57' },
-      { id:'u3', name:'Priya Patel', role:'Member', title:'Senior Engineer', initials:'PP', color:'#df484d' },
-      { id:'u4', name:'Marcus Lee', role:'Member', title:'Engineer', initials:'ML', color:'#c9810a' },
-      { id:'u5', name:'Lena Vogt', role:'Member', title:'Product Designer', initials:'LV', color:'#3a7bf0' },
-      { id:'u6', name:'Jordan Kim', role:'Member', title:'Engineer', initials:'JK', color:'#8257f0' }
-    ],
-    invites: [ { email:'dana.okafor@studio.dev', role:'Member', sent:'2 days ago' } ],
-    clients: [
-      { id:'c1', name:'Acme Co', contact:'Robert Hayes', initials:'AC', color:'#5e5ce6' },
-      { id:'c2', name:'Northwind', contact:'Mei Tanaka', initials:'NW', color:'#1a9e57' },
-      { id:'c3', name:'Globex', contact:'Priscilla Vance', initials:'GX', color:'#c9810a' },
-      { id:'c4', name:'Initech', contact:'Bill Lumbergh', initials:'IN', color:'#df484d' }
-    ],
-    projects: [
-      { id:'p1', name:'Acme Storefront Redesign', clientId:'c1', managerId:'u2', status:'Active', start:'May 1', end:'Aug 15', budget:48000, progress:62, team:['u2','u3','u5'] },
-      { id:'p2', name:'Northwind Mobile App', clientId:'c2', managerId:'u2', status:'Active', start:'Apr 12', end:'Sep 30', budget:72000, progress:38, team:['u2','u4','u6'] },
-      { id:'p3', name:'Globex Analytics Dashboard', clientId:'c3', managerId:'u1', status:'On Hold', start:'Mar 1', end:'Jul 20', budget:35000, progress:45, team:['u1','u3'] },
-      { id:'p4', name:'Initech Billing Portal', clientId:'c4', managerId:'u2', status:'Active', start:'Jun 1', end:'Oct 1', budget:56000, progress:18, team:['u2','u4','u5','u6'] },
-      { id:'p5', name:'Umbrella CMS Migration', clientId:'c2', managerId:'u1', status:'Completed', start:'Jan 10', end:'Apr 5', budget:28000, progress:100, team:['u1','u3'] }
-    ],
-    milestones: [
-      { id:'m1', projectId:'p1', title:'Discovery & Audit', due:'May 12', status:'Completed', completedAt:'May 11' },
-      { id:'m2', projectId:'p1', title:'Design System & Components', due:'Jun 6', status:'Completed', completedAt:'Jun 4' },
-      { id:'m3', projectId:'p1', title:'Core Pages Build', due:'Jul 10', status:'In Progress' },
-      { id:'m4', projectId:'p1', title:'Checkout & Payments Flow', due:'Jul 28', status:'Pending' },
-      { id:'m5', projectId:'p1', title:'Launch & Handoff', due:'Aug 15', status:'Pending' },
-      { id:'m6', projectId:'p2', title:'API Contract', due:'May 20', status:'Completed', completedAt:'May 18' },
-      { id:'m7', projectId:'p2', title:'Auth & Onboarding', due:'Jul 5', status:'In Progress' },
-      { id:'m8', projectId:'p4', title:'Schema & Infra', due:'Jun 25', status:'In Progress' },
-      { id:'m9', projectId:'p4', title:'Billing Engine', due:'Aug 10', status:'Pending' }
-    ],
-    tasks: [
-      { id:'TASK-31', projectId:'p1', title:'Build product grid component', assignee:'u3', due:'Today', dueRank:1, status:'In Progress', priority:'High', recurrence:'None', deadlineDate:'2026-06-17', deadlineTime:'17:00' },
-      { id:'TASK-32', projectId:'p1', title:'Fix cart drawer slide animation', assignee:'u3', due:'Today', dueRank:1, status:'Todo', priority:'Medium', recurrence:'None' },
-      { id:'TASK-28', projectId:'p1', title:'Review checkout API contract', assignee:'u3', due:'1 day overdue', dueRank:-1, status:'Todo', priority:'Urgent', recurrence:'None', deadlineDate:'2026-06-16', deadlineTime:'12:00' },
-      { id:'TASK-35', projectId:'p4', title:'Set up auth scaffolding (Supabase)', assignee:'u3', due:'Tomorrow', dueRank:2, status:'Todo', priority:'High', recurrence:'None' },
-      { id:'TASK-40', projectId:'p1', title:'Deploy to staging', assignee:'u3', due:'Today', dueRank:1, status:'Todo', priority:'Medium', recurrence:'Weekly' },
-      { id:'TASK-41', projectId:'p4', title:'Post daily standup notes', assignee:'u3', due:'Today', dueRank:1, status:'Done', priority:'Low', recurrence:'Daily' },
-      { id:'TASK-22', projectId:'p1', title:'QA product detail page', assignee:'u3', due:'Jul 3', dueRank:5, status:'Review', priority:'Low', recurrence:'None' },
-      { id:'TASK-38', projectId:'p2', title:'Implement push notifications', assignee:'u4', due:'Today', dueRank:1, status:'In Progress', priority:'Medium', recurrence:'None' },
-      { id:'TASK-39', projectId:'p2', title:'Design onboarding screens', assignee:'u5', due:'Jul 2', dueRank:5, status:'Todo', priority:'Medium', recurrence:'None' },
-      { id:'TASK-30', projectId:'p4', title:'Database schema review', assignee:'u6', due:'3 days overdue', dueRank:-1, status:'In Progress', priority:'High', recurrence:'None' },
-      { id:'TASK-19', projectId:'p3', title:'Wire up chart data layer', assignee:'u3', due:'On hold', dueRank:9, status:'Todo', priority:'Low', recurrence:'None' },
-      { id:'TASK-42', projectId:'p4', title:'Weekly client progress email', assignee:'u2', due:'Fri', dueRank:4, status:'Todo', priority:'Low', recurrence:'Weekly' }
-    ],
-    invoices: [
-      { id:'INV-014', projectId:'p1', amount:18000, status:'Sent', due:'Jul 15', issued:'Jun 15' },
-      { id:'INV-013', projectId:'p2', amount:24000, status:'Paid', due:'Jun 30', paidAt:'Jun 28' },
-      { id:'INV-012', projectId:'p3', amount:12000, status:'Overdue', due:'Jun 5', issued:'May 6' },
-      { id:'INV-011', projectId:'p4', amount:21000, status:'Draft', due:'Jul 30' },
-      { id:'INV-010', projectId:'p5', amount:28000, status:'Paid', due:'Apr 20', paidAt:'Apr 18' }
-    ],
-    documents: [
-      { id:'d1', projectId:'p1', name:'Master Services Agreement', type:'Contract', size:'1.2 MB', updated:'May 1', by:'Alex Rivera' },
-      { id:'d2', projectId:'p1', name:'Statement of Work v2', type:'SOW', size:'840 KB', updated:'May 3', by:'Sam Chen' },
-      { id:'d3', projectId:'p1', name:'Brand & Design Guidelines', type:'Design', size:'6.4 MB', updated:'Jun 4', by:'Lena Vogt' },
-      { id:'d4', projectId:'p1', name:'Technical Spec — Checkout', type:'Spec', size:'420 KB', updated:'Jun 12', by:'Priya Patel' },
-      { id:'d5', projectId:'p1', name:'Kickoff Meeting Notes', type:'Notes', size:'96 KB', updated:'May 2', by:'Sam Chen' },
-      { id:'d6', projectId:'p2', name:'Northwind App — SOW', type:'SOW', size:'710 KB', updated:'Apr 12', by:'Sam Chen' },
-      { id:'d7', projectId:'p4', name:'Initech Contract', type:'Contract', size:'1.1 MB', updated:'Jun 1', by:'Alex Rivera' }
-    ],
-    records: [
-      { id:'r1', projectId:'p1', kind:'signoff', text:'Client signed off on the Design System milestone.', by:'Robert Hayes (Acme)', date:'Jun 5' },
-      { id:'r2', projectId:'p1', kind:'decision', text:'Decided to defer gift-card support to a Phase 2 CR.', by:'Sam Chen', date:'Jun 10' },
-      { id:'r3', projectId:'p1', kind:'message', text:'Acme requested an additional analytics dashboard — logged as CR-04.', by:'Robert Hayes (Acme)', date:'Jun 14' },
-      { id:'r4', projectId:'p1', kind:'note', text:'Staging environment shared with client for weekly review.', by:'Priya Patel', date:'Jun 16' }
-    ],
-    changeRequests: [
-      { id:'CR-02', projectId:'p1', title:'Add multi-currency pricing display', status:'Approved', costDelta:6500, daysDelta:7, requestedBy:'Acme Co', date:'May 28', summary:'Show prices in USD, EUR and GBP based on visitor region.' },
-      { id:'CR-03', projectId:'p1', title:'Replace hero with video background', status:'Implemented', costDelta:2000, daysDelta:3, requestedBy:'Acme Co', date:'Jun 2', summary:'Autoplaying muted product video on the homepage hero.' },
-      { id:'CR-04', projectId:'p1', title:'Add customer analytics dashboard', status:'Submitted', costDelta:9000, daysDelta:12, requestedBy:'Acme Co', date:'Jun 14', summary:'Self-serve sales & traffic dashboard for the Acme team.' },
-      { id:'CR-01', projectId:'p4', title:'Support ACH payment method', status:'Draft', costDelta:4500, daysDelta:6, requestedBy:'Initech', date:'Jun 12', summary:'Add bank-transfer payments alongside cards.' }
-    ],
-    agreements: [
-      { id:'AG-01', projectId:'p1', type:'Contract', title:'Master Services Agreement', status:'Signed', value:48000, date:'May 1', summary:'Original engagement — storefront redesign, fixed scope.' },
-      { id:'AG-02', projectId:'p1', type:'Amendment', title:'Amendment 1 — Multi-currency (CR-02)', status:'Signed', value:6500, date:'May 30', summary:'Scope & budget increase for approved CR-02.' },
-      { id:'AG-03', projectId:'p1', type:'Work Agreement', title:'Ongoing maintenance retainer', status:'Pending', value:2500, date:'Jun 15', summary:'Monthly post-launch support — awaiting client signature.' },
-      { id:'AG-04', projectId:'p4', type:'Contract', title:'Initech Billing Portal MSA', status:'Active', value:56000, date:'Jun 1', summary:'Fixed-scope billing portal build.' }
-    ]
+    members: [],
+    invites: [],
+    clients: [],
+    projects: [],
+    milestones: [],
+    tasks: [],
+    invoices: [],
+    documents: [],
+    records: [],
+    changeRequests: [],
+    agreements: []
   };
 
   // ---- lookups ----
   mem(id){ return this.state.members.find(m=>m.id===id) || {name:'—',initials:'?',color:'#888',title:''}; }
   cli(id){ return this.state.clients.find(c=>c.id===id) || {name:'—',initials:'?',color:'#888',contact:''}; }
   proj(id){ return this.state.projects.find(p=>p.id===id) || {name:'—'}; }
-  get meId(){ const r=this.state.role; if(r==='Admin')return 'u1'; if(r==='Manager')return 'u2'; if(r==='Member')return 'u3'; return null; }
-  get meClientId(){ return 'c1'; }
+  get meId(){ return this.state.userId; }
+  get meClientId(){ return this.state.clients.find(c=>c.email===this.state.userEmail)?.id || this.state.clients[0]?.id || null; }
   fmt(n){ return '$'+Number(n).toLocaleString('en-US'); }
   fmtDeadline(date,time){ if(!date&&!time) return ''; const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     let out=''; if(date){ const p=date.split('-'); if(p.length===3) out=mo[(+p[1])-1]+' '+(+p[2])+', '+p[0]; else out=date; }
@@ -1196,11 +1099,139 @@ class Component extends DCLogic {
       onOpen:()=>this.openTask(t.id), onToggle:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); this.toggleTask(t.id); } };
   }
 
+  // ---- supabase helpers ----
+  get sbReady(){ return !!(window._sb); }
+  relativeDate(iso){ if(!iso) return 'No due date'; const d=new Date(iso); const today=new Date(); today.setHours(0,0,0,0); const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()); const diff=Math.round((t-today)/86400000); if(diff===0)return 'Today'; if(diff===1)return 'Tomorrow'; if(diff===-1)return '1 day overdue'; if(diff<0)return Math.abs(diff)+' days overdue'; const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; if(diff<=6){ const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; return days[d.getDay()]; } return mo[d.getMonth()]+' '+d.getDate(); }
+  dueRank(iso){ if(!iso) return 99; const d=new Date(iso); const today=new Date(); today.setHours(0,0,0,0); const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()); const diff=Math.round((t-today)/86400000); return diff<0?-1:diff; }
+  fmtDate(iso){ if(!iso) return ''; const d=new Date(iso); const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return mo[d.getMonth()]+' '+d.getDate(); }
+
+  async checkSession(){
+    if(!this.sbReady){ this.setState({loading:false}); return; }
+    const { data:{ session } } = await window._sb.auth.getSession();
+    if(session){
+      const { data:profile } = await window._sb.from('profiles').select('*').eq('id',session.user.id).single();
+      const role=profile?.role||'Member';
+      const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[role];
+      this.setState({authed:true, role, screen:def, userId:session.user.id, loading:false});
+      this.loadData();
+    } else {
+      this.setState({authed:false, loading:false});
+    }
+    window._sb.auth.onAuthStateChange(async (event, session)=>{
+      if(event==='SIGNED_IN' && session){
+        const { data:profile } = await window._sb.from('profiles').select('*').eq('id',session.user.id).single();
+        const role=profile?.role||'Member';
+        const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[role];
+        this.setState({authed:true, role, screen:def, userId:session.user.id, loading:false});
+        this.loadData();
+      } else if(event==='SIGNED_OUT'){
+        this.setState({authed:false, authView:'signin', userId:null, loading:false});
+      }
+    });
+  }
+
+  async loadData(){
+    if(!this.sbReady) return;
+    const sb=window._sb;
+    const [rProfiles, rClients, rProjects, rPM, rTasks, rMilestones, rInvoices, rDocs, rCR, rAg, rInvites] = await Promise.all([
+      sb.from('profiles').select('*'),
+      sb.from('clients').select('*'),
+      sb.from('projects').select('*'),
+      sb.from('project_members').select('*'),
+      sb.from('tasks').select('*').is('parent_task_id', null),
+      sb.from('milestones').select('*'),
+      sb.from('invoices').select('*'),
+      sb.from('documents').select('*'),
+      sb.from('change_requests').select('*'),
+      sb.from('agreements').select('*'),
+      sb.from('invitations').select('*').is('accepted_at', null)
+    ]);
+    const profiles=rProfiles.data||[], clients=rClients.data||[], projects=rProjects.data||[];
+    const pm=rPM.data||[], tasks=rTasks.data||[], milestones=rMilestones.data||[];
+    const invoices=rInvoices.data||[], docs=rDocs.data||[], crs=rCR.data||[];
+    const ags=rAg.data||[], invites=rInvites.data||[];
+
+    const members=profiles.map(p=>({ id:p.id, name:p.full_name, role:p.role, title:p.title, initials:p.initials, color:p.color }));
+    const mappedClients=clients.map(c=>({ id:c.id, name:c.name, contact:c.contact_name, initials:c.initials, color:c.color }));
+    const mappedProjects=projects.map(p=>({ id:p.id, name:p.name, clientId:p.client_id, managerId:p.manager_id, status:p.status,
+      start:this.fmtDate(p.start_date), end:this.fmtDate(p.end_date), budget:p.budget, progress:p.progress,
+      team:pm.filter(m=>m.project_id===p.id).map(m=>m.user_id) }));
+    const mappedTasks=tasks.map(t=>({ id:t.id, projectId:t.project_id, title:t.title, assignee:t.assignee_id,
+      status:t.status, priority:t.priority, due:this.relativeDate(t.due_date), dueRank:this.dueRank(t.due_date),
+      recurrence:t.recurrence, deadlineDate:t.due_date||'', deadlineTime:'', notes:t.notes||'' }));
+    const mappedMilestones=milestones.map(m=>({ id:m.id, projectId:m.project_id, title:m.title,
+      due:this.fmtDate(m.due_date), status:m.status, completedAt:m.completed_at?this.fmtDate(m.completed_at):undefined }));
+    const mappedInvoices=invoices.map(i=>({ id:i.id, projectId:i.project_id, amount:i.amount, status:i.status,
+      due:this.fmtDate(i.due_date), issued:this.fmtDate(i.issued_date), paidAt:i.paid_at?this.fmtDate(i.paid_at):undefined }));
+    const mappedDocs=docs.map(d=>({ id:d.id, projectId:d.project_id, name:d.name, type:d.type,
+      size:d.size>1048576?(d.size/1048576).toFixed(1)+' MB':(d.size/1024).toFixed(0)+' KB',
+      updated:this.fmtDate(d.created_at), by:profiles.find(p=>p.id===d.uploaded_by)?.full_name||'—' }));
+    const mappedCRs=crs.map(cr=>({ id:cr.id, projectId:cr.project_id, title:cr.title, summary:cr.summary||'',
+      costDelta:cr.cost_delta, daysDelta:cr.days_delta, status:cr.status, date:this.fmtDate(cr.created_at), requestedBy:'' }));
+    const mappedAgs=ags.map(ag=>({ id:ag.id, projectId:ag.project_id, type:ag.type, title:ag.title,
+      status:ag.status, value:ag.value, date:this.fmtDate(ag.created_at), summary:'' }));
+    const mappedInvites=invites.map(i=>({ email:i.email, role:i.role, sent:this.relativeDate(i.created_at)||'recently' }));
+
+    const firstProjectId = mappedProjects[0]?.id || null;
+    this.setState(s => ({ members, clients:mappedClients, projects:mappedProjects, tasks:mappedTasks,
+      milestones:mappedMilestones, invoices:mappedInvoices, documents:mappedDocs,
+      changeRequests:mappedCRs, agreements:mappedAgs, invites:mappedInvites,
+      selProject: s.selProject || firstProjectId,
+      forms: { ...s.forms,
+        nt: { ...s.forms.nt, projectId: s.forms.nt.projectId || firstProjectId, assigneeId: s.forms.nt.assigneeId || this.state.userId },
+        up: { ...s.forms.up, projectId: s.forms.up.projectId || firstProjectId }
+      }
+    }));
+  }
+
   // ---- auth ----
-  signIn(){ const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[this.state.role]; this.setState({authed:true, screen:def}); }
+  async signIn(){
+    const f=this.state.forms.auth;
+    if(!this.sbReady){
+      const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[this.state.role];
+      this.setState({authed:true, screen:def, authError:null}); return;
+    }
+    this.setState({authError:null});
+    const { data, error } = await window._sb.auth.signInWithPassword({ email:f.email, password:f.password });
+    if(error){ this.setState({authError:error.message}); return; }
+    const { data:profile } = await window._sb.from('profiles').select('*').eq('id',data.user.id).single();
+    const role=profile?.role||'Member';
+    const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[role];
+    this.setState({authed:true, role, screen:def, userId:data.user.id, authError:null, loading:false});
+    this.loadData();
+  }
   signInAs(r){ const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[r]; this.setState({authed:true, role:r, screen:def}); }
-  signOut(){ this.setState({authed:false, authView:'signin', roleMenuOpen:false, paletteOpen:false, openTaskId:null}); }
+  async signOut(){
+    if(this.sbReady) await window._sb.auth.signOut();
+    this.setState({authed:false, authView:'signin', roleMenuOpen:false, paletteOpen:false, openTaskId:null, userId:null, authError:null});
+  }
   setAuthView(v){ this.setState({authView:v}); }
+  async signInWithGoogle(){
+    this.setState({authError:null});
+    const { error } = await window._sb.auth.signInWithOAuth({
+      provider:'google',
+      options:{ redirectTo: window.location.origin }
+    });
+    if(error) this.setState({authError:error.message});
+  }
+  async sendMagic(){
+    const f=this.state.forms.auth;
+    if(!f.email.trim()){ this.setState({authError:'Enter your email first.'}); return; }
+    if(!this.sbReady){ this.setState({authView:'magic', authError:null}); return; }
+    this.setState({authError:null});
+    const { error } = await window._sb.auth.signInWithOtp({ email:f.email, options:{ emailRedirectTo:window.location.origin } });
+    if(error){ this.setState({authError:error.message}); return; }
+    this.setState({authView:'magic'});
+  }
+  async sendReset(){
+    const f=this.state.forms.auth;
+    if(!f.email.trim()){ this.setState({authError:'Enter your email first.'}); return; }
+    if(!this.sbReady){ this.setState({authView:'resetSent', authError:null}); return; }
+    this.setState({authError:null});
+    const { error } = await window._sb.auth.resetPasswordForEmail(f.email, { redirectTo:window.location.origin+'/reset-password' });
+    if(error){ this.setState({authError:error.message}); return; }
+    this.setState({authView:'resetSent'});
+  }
 
   // ---- actions ----
   nav(s){ this.setState({screen:s, paletteOpen:false, roleMenuOpen:false}); }
@@ -1210,36 +1241,53 @@ class Component extends DCLogic {
   crStatus(s){ const m={'Draft':'var(--text-2)','Submitted':'var(--amber)','Approved':'var(--green)','Rejected':'var(--red)','Implemented':'var(--blue)'}; return m[s]||'var(--text-2)'; }
   agStatus(s){ const m={'Signed':'var(--green)','Active':'var(--blue)','Pending':'var(--amber)','Expired':'var(--text-3)'}; return m[s]||'var(--text-2)'; }
   docMeta(t){ const m={ Contract:{c:'var(--violet)',i:'M9 12h6M9 16h6M9 8h2'}, SOW:{c:'var(--blue)',i:'M9 12h6M9 16h4'}, Spec:{c:'var(--green)',i:'M8 13l2 2 4-4'}, Design:{c:'var(--amber)',i:'M12 8v8M8 12h8'}, Notes:{c:'var(--text-2)',i:'M9 12h6M9 16h6'}, Brief:{c:'var(--red)',i:'M9 12h6'} }; return m[t]||m.Notes; }
-  addCR(){ const f=this.state.forms.cr; if(!f.title.trim())return; const n=5+this.state.changeRequests.length; const id='CR-0'+n;
-    const cr={ id, projectId:this.state.selProject, title:f.title, status:'Draft', costDelta:Number(f.costDelta)||0, daysDelta:Number(f.daysDelta)||0, requestedBy:this.cli(this.proj(this.state.selProject).clientId).name, date:'Today', summary:f.summary };
-    this.setState(s=>({ changeRequests:[cr,...s.changeRequests], showCR:false, forms:{...s.forms, cr:{title:'',summary:'',costDelta:'',daysDelta:''}} })); }
-  addAgreement(){ const f=this.state.forms.ag; if(!f.title.trim())return; const n=5+this.state.agreements.length; const id='AG-0'+n;
-    const ag={ id, projectId:this.state.selProject, type:f.type, title:f.title, status:'Pending', value:Number(f.value)||0, date:'Today', summary:'Awaiting signature.' };
-    this.setState(s=>({ agreements:[ag,...s.agreements], showAgreement:false, forms:{...s.forms, ag:{type:'Amendment',title:'',value:''}} })); }
-  addDoc(){ const f=this.state.forms.doc; if(!f.name.trim())return; const id='d'+(this.state.documents.length+1);
-    const d={ id, projectId:this.state.selProject, name:f.name, type:f.type, size:'— KB', updated:'Today', by:this.mem(this.meId).name };
-    this.setState(s=>({ documents:[d,...s.documents], showDoc:false, forms:{...s.forms, doc:{name:'',type:'Spec'}} })); }
+  async addCR(){ const f=this.state.forms.cr; if(!f.title.trim())return;
+    const cr={ projectId:this.state.selProject, title:f.title, status:'Draft', costDelta:Number(f.costDelta)||0, daysDelta:Number(f.daysDelta)||0, requestedBy:this.cli(this.proj(this.state.selProject).clientId).name, date:'Today', summary:f.summary, id:'cr-'+Date.now() };
+    this.setState(s=>({ changeRequests:[cr,...s.changeRequests], showCR:false, forms:{...s.forms, cr:{title:'',summary:'',costDelta:'',daysDelta:''}} }));
+    if(this.sbReady){ const { data } = await window._sb.from('change_requests').insert({ project_id:cr.projectId, title:cr.title, summary:cr.summary, cost_delta:cr.costDelta, days_delta:cr.daysDelta, status:'Draft' }).select().single();
+      if(data) this.setState(s=>({changeRequests:s.changeRequests.map(c=>c.id===cr.id?{...c,id:data.id}:c)})); } }
+  async addAgreement(){ const f=this.state.forms.ag; if(!f.title.trim())return;
+    const ag={ id:'ag-'+Date.now(), projectId:this.state.selProject, type:f.type, title:f.title, status:'Pending', value:Number(f.value)||0, date:'Today', summary:'Awaiting signature.' };
+    this.setState(s=>({ agreements:[ag,...s.agreements], showAgreement:false, forms:{...s.forms, ag:{type:'Amendment',title:'',value:''}} }));
+    if(this.sbReady){ const { data } = await window._sb.from('agreements').insert({ project_id:ag.projectId, type:ag.type, title:ag.title, status:'Pending', value:ag.value }).select().single();
+      if(data) this.setState(s=>({agreements:s.agreements.map(a=>a.id===ag.id?{...a,id:data.id}:a)})); } }
+  async addDoc(){ const f=this.state.forms.doc; if(!f.name.trim())return;
+    const d={ id:'doc-'+Date.now(), projectId:this.state.selProject, name:f.name, type:f.type, size:'— KB', updated:'Today', by:this.mem(this.state.userId||this.meId).name };
+    this.setState(s=>({ documents:[d,...s.documents], showDoc:false, forms:{...s.forms, doc:{name:'',type:'Spec'}} }));
+    if(this.sbReady){ const { data } = await window._sb.from('documents').insert({ project_id:d.projectId, name:d.name, type:d.type, size:0, uploaded_by:this.state.userId, storage_path:'pending-upload' }).select().single();
+      if(data) this.setState(s=>({documents:s.documents.map(doc=>doc.id===d.id?{...doc,id:data.id}:doc)})); } }
   setRole(r){ const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[r];
     this.setState({role:r, screen:def, roleMenuOpen:false, paletteOpen:false, openTaskId:null}); }
   openTask(id){ this.setState({openTaskId:id, roleMenuOpen:false, paletteOpen:false}); }
-  toggleTask(id){ this.setState(s=>({tasks:s.tasks.map(t=>t.id===id?{...t,status:t.status==='Done'?'Todo':'Done'}:t)})); }
-  setTaskStatus(id,st){ this.setState(s=>({tasks:s.tasks.map(t=>t.id===id?{...t,status:st}:t)})); }
-  markPaid(id){ this.setState(s=>({invoices:s.invoices.map(i=>i.id===id?{...i,status:'Paid',paidAt:'Today'}:i)})); }
+  async toggleTask(id){ const t=this.state.tasks.find(t=>t.id===id); if(!t)return; const ns=t.status==='Done'?'Todo':'Done';
+    this.setState(s=>({tasks:s.tasks.map(t=>t.id===id?{...t,status:ns}:t)}));
+    if(this.sbReady) await window._sb.from('tasks').update({status:ns, completed_at:ns==='Done'?new Date().toISOString():null}).eq('id',id); }
+  async setTaskStatus(id,st){ this.setState(s=>({tasks:s.tasks.map(t=>t.id===id?{...t,status:st}:t)}));
+    if(this.sbReady) await window._sb.from('tasks').update({status:st}).eq('id',id); }
+  async markPaid(id){ this.setState(s=>({invoices:s.invoices.map(i=>i.id===id?{...i,status:'Paid',paidAt:'Today'}:i)}));
+    if(this.sbReady) await window._sb.from('invoices').update({status:'Paid', paid_at:new Date().toISOString()}).eq('id',id); }
   setField(form,key,val){ this.setState(s=>({forms:{...s.forms,[form]:{...s.forms[form],[key]:val}}})); }
 
-  addTask(){ const f=this.state.forms.nt; if(!f.title.trim())return;
-    const n=Math.floor(Math.random()*900+100); const id='TASK-'+n;
-    const t={ id, projectId:f.projectId, title:f.title, assignee:f.assigneeId, due:f.due, dueRank:f.due==='Today'?1:(f.due==='Tomorrow'?2:5), status:'Todo', priority:f.priority, recurrence:f.recurrence, deadlineDate:f.deadlineDate, deadlineTime:f.deadlineTime };
-    this.setState(s=>({ tasks:[t,...s.tasks], showNewTask:false, forms:{...s.forms, nt:{...s.forms.nt, title:'', deadlineDate:'', deadlineTime:''}} })); }
-  addInvite(){ const f=this.state.forms.inv; if(!f.email.trim())return;
-    this.setState(s=>({ invites:[{email:f.email, role:f.role, sent:'just now'},...s.invites], showInvite:false, forms:{...s.forms, inv:{email:'',role:'Member'}} })); }
-  addInvoice(){ const f=this.state.forms.up; if(!f.amount)return;
-    const n=15+this.state.invoices.length; const id='INV-0'+n;
-    this.setState(s=>({ invoices:[{id, projectId:f.projectId, amount:Number(f.amount), status:'Sent', due:f.due||'Jul 30', issued:'Today'},...s.invoices], showUpload:false, forms:{...s.forms, up:{projectId:'p1',amount:'',due:''}} })); }
+  async addTask(){ const f=this.state.forms.nt; if(!f.title.trim())return;
+    const tempId='TASK-'+Math.floor(Math.random()*9000+1000);
+    const t={ id:tempId, projectId:f.projectId, title:f.title, assignee:f.assigneeId, due:f.deadlineDate?this.relativeDate(f.deadlineDate):f.due, dueRank:f.deadlineDate?this.dueRank(f.deadlineDate):(f.due==='Today'?1:f.due==='Tomorrow'?2:5), status:'Todo', priority:f.priority, recurrence:f.recurrence, deadlineDate:f.deadlineDate, deadlineTime:f.deadlineTime, notes:'' };
+    this.setState(s=>({ tasks:[t,...s.tasks], showNewTask:false, forms:{...s.forms, nt:{...s.forms.nt, title:'', deadlineDate:'', deadlineTime:''}} }));
+    if(this.sbReady){ const { data } = await window._sb.from('tasks').insert({ project_id:f.projectId, title:f.title, assignee_id:f.assigneeId, status:'Todo', priority:f.priority, due_date:f.deadlineDate||null, recurrence:f.recurrence, recurrence_end_date:f.recurEnd||null, skip_weekends:f.skipWeekends }).select().single();
+      if(data) this.setState(s=>({tasks:s.tasks.map(tk=>tk.id===tempId?{...tk,id:data.id}:tk)})); } }
+  async addInvite(){ const f=this.state.forms.inv; if(!f.email.trim())return;
+    this.setState(s=>({ invites:[{email:f.email, role:f.role, sent:'just now'},...s.invites], showInvite:false, forms:{...s.forms, inv:{email:'',role:'Member'}} }));
+    if(this.sbReady){ try{ const { data:{ session } }=await window._sb.auth.getSession(); const res=await fetch(window.QUILL_CONFIG.supabaseUrl+'/functions/v1/send-invitation',{ method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token}, body:JSON.stringify({email:f.email,role:f.role}) }); if(!res.ok){ const j=await res.json(); console.error('Invite failed:',j.error); } }catch(e){ console.error('Invite error:',e); } } }
+  async addInvoice(){ const f=this.state.forms.up; if(!f.amount)return;
+    const tempId='INV-'+Date.now();
+    const inv={ id:tempId, projectId:f.projectId, amount:Number(f.amount), status:'Sent', due:f.due||'', issued:'Today' };
+    this.setState(s=>({ invoices:[inv,...s.invoices], showUpload:false, forms:{...s.forms, up:{projectId:s.forms.up.projectId,amount:'',due:''}} }));
+    if(this.sbReady){ const { data } = await window._sb.from('invoices').insert({ project_id:f.projectId, amount:Number(f.amount), status:'Sent', due_date:f.due||null, issued_date:new Date().toISOString().split('T')[0] }).select().single();
+      if(data) this.setState(s=>({invoices:s.invoices.map(i=>i.id===tempId?{...i,id:data.id}:i)})); } }
 
   navBtn(active){ return 'display:flex;align-items:center;gap:11px;width:100%;border:none;border-radius:9px;padding:0 11px;height:38px;cursor:pointer;font-size:13.5px;font-weight:'+(active?'600':'500')+';text-align:left;'+(active?'background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);':'background:transparent;color:var(--text-2);'); }
 
   renderVals(){
+    if(!this._initDone){ this._initDone=true; this.checkSession(); }
     const S=this.state, R=S.role;
     const isAdmin=R==='Admin'||R==='Manager', isClient=R==='Client';
     const me = isClient ? this.cli(this.meClientId) : this.mem(this.meId);
@@ -1329,10 +1377,10 @@ class Component extends DCLogic {
       authEmail:af.email, onAuthEmail:(e)=>this.setField('auth','email',e.target.value),
       authPassword:af.password, onAuthPassword:(e)=>this.setField('auth','password',e.target.value),
       authPwType:af.showPw?'text':'password', toggleShowPw:()=>this.setField('auth','showPw',!af.showPw),
-      doSignIn:()=>this.signIn(), sendMagic:()=>this.setAuthView('magic'),
-      goReset:()=>this.setAuthView('reset'), sendReset:()=>this.setAuthView('resetSent'),
+      doSignIn:()=>this.signIn(), doSignInGoogle:()=>this.signInWithGoogle(), sendMagic:()=>this.sendMagic(),
+      goReset:()=>this.setAuthView('reset'), sendReset:()=>this.sendReset(),
       backToSignin:()=>this.setAuthView('signin'), signOut:()=>this.signOut(),
-      demoRoles, magicEmail:af.email||'your email',
+      demoRoles, magicEmail:af.email||'your email', authError:S.authError, appLoading:S.loading,
       theme:curTheme, accent:curAccent, density:curDensity,
       navSectionLabel: isClient?'Portal':(R==='Member'?'Workspace':'Workspace'),
       nav,
