@@ -183,16 +183,16 @@
           <span data-collapse style="background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red);font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;" data-mono>{{ invoiceBadge }}</span>
         </button>
       </sc-if>
+      <sc-if value="{{ nav.clients }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goClients }}" style="{{ navStyleClients }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-collapse>Clients</span>
+        </button>
+      </sc-if>
       <sc-if value="{{ nav.clientProjects }}" hint-placeholder-val="{{ true }}">
         <button onClick="{{ goClientProjects }}" style="{{ navStyleClientProjects }}">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
           <span data-collapse>My Projects</span>
-        </button>
-      </sc-if>
-      <sc-if value="{{ nav.clientInvoices }}" hint-placeholder-val="{{ true }}">
-        <button onClick="{{ goClientInvoices }}" style="{{ navStyleClientInvoices }}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
-          <span data-collapse>My Invoices</span>
         </button>
       </sc-if>
     </div>
@@ -741,6 +741,34 @@
           </div>
         </sc-if>
 
+        <!-- ===== CLIENTS ===== -->
+        <sc-if value="{{ isClients }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:ob-fade .3s ease;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px;">
+              <sc-for list="{{ clientCards }}" as="c" hint-placeholder-count="4">
+                <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm);">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                    <div style="width:44px;height:44px;border-radius:12px;background:{{ c.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;">{{ c.initials }}</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ c.name }}</div>
+                      <div style="font-size:12.5px;color:var(--text-3);">{{ c.contact }}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--border);">
+                    <div><div data-mono style="font-weight:700;font-size:16px;">{{ c.projectCount }}</div><div style="font-size:11.5px;color:var(--text-3);">projects</div></div>
+                    <div><div data-mono style="font-weight:700;font-size:16px;">{{ c.invoiceCount }}</div><div style="font-size:11.5px;color:var(--text-3);">invoices</div></div>
+                    <div><div data-mono style="font-weight:700;font-size:16px;">{{ c.openTaskCount }}</div><div style="font-size:11.5px;color:var(--text-3);">open tasks</div></div>
+                  </div>
+                  <div style="display:flex;gap:8px;margin-top:14px;">
+                    <button onClick="{{ c.onViewProjects }}" style="flex:1;border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;">View projects</button>
+                    <button onClick="{{ c.onEdit }}" style="flex:1;border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;">Edit</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
         <!-- ===== CLIENT PROJECTS ===== -->
         <sc-if value="{{ isClientProjects }}" hint-placeholder-val="{{ false }}">
           <div style="animation:ob-fade .3s ease;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;">
@@ -983,6 +1011,36 @@
       </div>
     </div>
   </sc-if>
+  <!-- ===== NEW CLIENT MODAL ===== -->
+  <sc-if value="{{ showNewClient }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:520px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;font-size:16px;">New client</div>
+          <button onClick="{{ closeModals }}" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div style="padding:22px;">
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Client name</div>
+            <input value="{{ ncName }}" onInput="{{ onNcName }}" placeholder="e.g. Acme Corporation" style="{{ inStyle }}">
+            <sc-if value="{{ clientError }}" hint-placeholder-val="{{ false }}"><div style="color:var(--red);font-size:12px;font-weight:500;margin-top:6px;">{{ clientError }}</div></sc-if>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Contact person</div>
+              <input value="{{ ncContact }}" onInput="{{ onNcContact }}" placeholder="Jane Smith" style="{{ inStyle }}"></div>
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Email</div>
+              <input value="{{ ncEmail }}" onInput="{{ onNcEmail }}" type="email" placeholder="jane@acme.com" style="{{ inStyle }}"></div>
+          </div>
+          <div style="margin-bottom:6px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Phone</div>
+            <input value="{{ ncPhone }}" onInput="{{ onNcPhone }}" placeholder="+1 (555) 123-4567" style="{{ inStyle }}"></div>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ addClient }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Create client</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
   <!-- ===== NEW CHANGE REQUEST MODAL ===== -->
   <sc-if value="{{ showCR }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;animation:ob-overlay .18s ease;">
@@ -1072,13 +1130,14 @@ class Component extends DCLogic {
     selProject: null,
     pdTab: 'overview',
     openTaskId: null,
-    showNewTask: false, showNewProject: false, showInvite: false, showUpload: false, taskError: '', projectError: '',
+    showNewTask: false, showNewProject: false, showInvite: false, showUpload: false, showNewClient: false, taskError: '', projectError: '', clientError: '',
     showCR: false, showAgreement: false, showDoc: false,
     projFilter: 'All',
     taskFilter: 'All',
     forms: {
       nt: { title:'', projectId:null, assigneeId:null, due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
       np: { name:'', clientId:null, managerId:null, budget:'', startDate:'', endDate:'', status:'Active' },
+      nc: { name:'', contact:'', email:'', phone:'' },
       inv: { email:'', role:'Member' },
       up: { projectId:null, amount:'', due:'' },
       cr: { title:'', summary:'', costDelta:'', daysDelta:'' },
@@ -1101,7 +1160,7 @@ class Component extends DCLogic {
 
   // ---- lookups ----
   mem(id){ return this.state.members.find(m=>m.id===id) || {name:'—',initials:'?',color:'#888',title:''}; }
-  cli(id){ return this.state.clients.find(c=>c.id===id) || {name:'—',initials:'?',color:'#888',contact:''}; }
+  cli(id){ return this.state.clients.find(c=>c.id===id) || {name:'—',initials:'?',color:'#888',contact:'',email:'',phone:''}; }
   proj(id){ return this.state.projects.find(p=>p.id===id) || {name:'—'}; }
   get meId(){ return this.state.userId; }
   get meClientId(){ return this.state.clients.find(c=>c.email===this.state.userEmail)?.id || this.state.clients[0]?.id || null; }
@@ -1193,7 +1252,7 @@ class Component extends DCLogic {
     const ags=rAg.data||[], invites=rInvites.data||[];
 
     const members=profiles.map(p=>({ id:p.id, name:p.full_name, role:p.role, title:p.title, initials:p.initials, color:p.color }));
-    const mappedClients=clients.map(c=>({ id:c.id, name:c.name, contact:c.contact_name, initials:c.initials, color:c.color }));
+    const mappedClients=clients.map(c=>({ id:c.id, name:c.name, contact:c.contact_name, initials:c.initials, color:c.color, email:c.email||'', phone:c.phone||'' }));
     const mappedProjects=projects.map(p=>({ id:p.id, name:p.name, clientId:p.client_id, managerId:p.manager_id, status:p.status,
       start:this.fmtDate(p.start_date), end:this.fmtDate(p.end_date), budget:p.budget, progress:p.progress,
       team:pm.filter(m=>m.project_id===p.id).map(m=>m.user_id) }));
@@ -1276,6 +1335,7 @@ class Component extends DCLogic {
 
   // ---- actions ----
   nav(s){ this.setState({screen:s, paletteOpen:false, roleMenuOpen:false}); }
+  goClients(){ this.nav('clients'); }
   goProjects(){ this.nav('projects'); }
   openProject(id){ this.setState({selProject:id, screen:'projectDetail', pdTab:'overview', roleMenuOpen:false, paletteOpen:false}); }
   setPdTab(t){ this.setState({pdTab:t}); }
@@ -1307,6 +1367,12 @@ class Component extends DCLogic {
     if(this.sbReady) await window._sb.from('tasks').update({status:st}).eq('id',id); }
   async markPaid(id){ this.setState(s=>({invoices:s.invoices.map(i=>i.id===id?{...i,status:'Paid',paidAt:'Today'}:i)}));
     if(this.sbReady) await window._sb.from('invoices').update({status:'Paid', paid_at:new Date().toISOString()}).eq('id',id); }
+  async addClient(){ const f=this.state.forms.nc; if(!f.name.trim()){ this.setState({clientError:'Client name is required'}); return; } this.setState({clientError:''});
+    const tempId='CLI-'+Math.floor(Math.random()*9000+1000);
+    const c={ id:tempId, name:f.name, contact:f.contact, initials:f.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(), color:'#5e5ce6', email:f.email, phone:f.phone };
+    this.setState(s=>({ clients:[c,...s.clients], showNewClient:false, forms:{...s.forms, nc:{name:'',contact:'',email:'',phone:''}} }));
+    if(this.sbReady){ const { data } = await window._sb.from('clients').insert({ name:c.name, contact_name:c.contact, initials:c.initials, color:c.color, email:f.email, phone:f.phone }).select().single();
+      if(data) this.setState(s=>({clients:s.clients.map(cl=>cl.id===tempId?{...cl,id:data.id}:cl)})); } }
   setField(form,key,val){ this.setState(s=>({forms:{...s.forms,[form]:{...s.forms[form],[key]:val}}})); }
 
   async addTask(){ const f=this.state.forms.nt; if(!f.title.trim()){ this.setState({taskError:'Title is required'}); return; } this.setState({taskError:''});
@@ -1342,7 +1408,7 @@ class Component extends DCLogic {
     const meName = me.name;
 
     // nav
-    const nav = { dashboard:isAdmin, projects:isAdmin||R==='Member', tasks:isAdmin||R==='Member', team:isAdmin, invoices:isAdmin, clientProjects:isClient, clientInvoices:isClient };
+    const nav = { dashboard:isAdmin, projects:isAdmin||R==='Member', tasks:isAdmin||R==='Member', team:isAdmin, invoices:isAdmin, clients:isAdmin, clientProjects:isClient, clientInvoices:isClient };
     const navSty = (sc)=>this.navBtn(S.screen===sc);
 
     // my tasks counts (for current member)
@@ -1365,7 +1431,7 @@ class Component extends DCLogic {
     // titles
     const titles={ dashboard:['Dashboard','Overview of everything in flight'], projects:['Projects','All active and past engagements'],
       projectDetail:[(this.proj(S.selProject)||{name:''}).name,'Project timeline, milestones & tasks'], myTasks:['My Tasks',"What's due today and coming up"],
-      team:['Team','Members, roles & invitations'], invoices:['Invoices','Billing across all projects'],
+      team:['Team','Members, roles & invitations'], invoices:['Invoices','Billing across all projects'], clients:['Clients','All clients and their projects'],
       clientProjects:['My Projects','Progress on your engagements'], clientInvoices:['My Invoices','Your billing & payments'] };
     const [pageTitle,pageSub]=titles[S.screen]||['',''];
 
@@ -1380,6 +1446,7 @@ class Component extends DCLogic {
     else if(S.screen==='projects') primaryAction={show:true,label:'New project',onClick:()=>this.setState({showNewProject:true})};
     else if(S.screen==='team') primaryAction={show:true,label:'Invite member',onClick:()=>this.setState({showInvite:true})};
     else if(S.screen==='invoices') primaryAction={show:true,label:'Upload invoice',onClick:()=>this.setState({showUpload:true})};
+    else if(S.screen==='clients') primaryAction={show:true,label:'New client',onClick:()=>this.setState({showNewClient:true})};
 
     // ----- dashboard data -----
     const overdueAll=S.tasks.filter(t=>t.dueRank===-1 && t.status!=='Done');
@@ -1433,12 +1500,12 @@ class Component extends DCLogic {
       navSectionLabel: isClient?'Portal':(R==='Member'?'Workspace':'Workspace'),
       nav,
       navStyleDashboard:navSty('dashboard'), navStyleProjects:navSty('projects'), navStyleTasks:navSty('myTasks'),
-      navStyleTeam:navSty('team'), navStyleInvoices:navSty('invoices'),
+      navStyleTeam:navSty('team'), navStyleInvoices:navSty('invoices'), navStyleClients:navSty('clients'),
       navStyleClientProjects:navSty('clientProjects'), navStyleClientInvoices:navSty('clientInvoices'),
       myTasksBadge, invoiceBadge,
       meName, meInitials:me.initials, meColor:me.color, meRoleLabel:isClient?'Client · Acme Co':R,
       goDashboard:()=>this.nav('dashboard'), goProjects:()=>this.nav('projects'), goMyTasks:()=>this.nav('myTasks'),
-      goTeam:()=>this.nav('team'), goInvoices:()=>this.nav('invoices'),
+      goTeam:()=>this.nav('team'), goInvoices:()=>this.nav('invoices'), goClients:()=>this.nav('clients'),
       goClientProjects:()=>this.nav('clientProjects'), goClientInvoices:()=>this.nav('clientInvoices'),
       pageTitle, pageSub, primaryAction,
       togglePalette:()=>this.setState(s=>({paletteOpen:!s.paletteOpen, roleMenuOpen:false})),
@@ -1451,7 +1518,7 @@ class Component extends DCLogic {
       setComfortable:()=>this.setState({density:'comfortable'}), setCompact:()=>this.setState({density:'compact'}),
       comfortableBtnStyle:segBtn(curDensity==='comfortable'), compactBtnStyle:segBtn(curDensity==='compact'),
       isDashboard:S.screen==='dashboard', isProjects:S.screen==='projects', isProjectDetail:S.screen==='projectDetail',
-      isMyTasks:S.screen==='myTasks', isTeam:S.screen==='team', isInvoices:S.screen==='invoices',
+      isMyTasks:S.screen==='myTasks', isTeam:S.screen==='team', isInvoices:S.screen==='invoices', isClients:S.screen==='clients',
       isClientProjects:S.screen==='clientProjects', isClientInvoices:S.screen==='clientInvoices',
       stats, attentionProjects, dashOverdue, overdueCount:overdueAll.length, workload, recentInvoices
     };
@@ -1553,7 +1620,16 @@ class Component extends DCLogic {
     const paidTotal=S.invoices.filter(i=>i.status==='Paid').reduce((a,i)=>a+i.amount,0);
     const overdueTotal=S.invoices.filter(i=>i.status==='Overdue').reduce((a,i)=>a+i.amount,0);
 
-    // ---- client ----
+    // ---- clients ----
+    const clientCards=S.clients.map(c=>{
+      const projs=S.projects.filter(p=>p.clientId===c.id);
+      const invs=S.invoices.filter(i=>this.proj(i.projectId).clientId===c.id);
+      const openTasks=S.tasks.filter(t=>projs.some(p=>p.id===t.projectId)&&t.status!=='Done').length;
+      return { ...c, projectCount:projs.length, invoiceCount:invs.length, openTaskCount:openTasks,
+        onViewProjects:()=>{ this.setState({projFilter:'All'}); this.nav('projects'); },
+        onEdit:()=>{} }; });
+
+    // ---- client portal ----
     const myProjects=S.projects.filter(p=>p.clientId===this.meClientId).map(p=>{ const d=this.decProject(p);
       const ms=S.milestones.filter(m=>m.projectId===p.id);
       d.nextMile=(ms.find(m=>m.status!=='Completed')||{}).title||'Wrapping up'; return d; });
@@ -1609,9 +1685,9 @@ class Component extends DCLogic {
       myProjects, myInvoices,
       drawer, drawerOpen:!!drawer, closeDrawer:()=>this.setState({openTaskId:null}),
       // modals
-      showNewTask:S.showNewTask, showNewProject:S.showNewProject, showInvite:S.showInvite, showUpload:S.showUpload,
+      showNewTask:S.showNewTask, showNewProject:S.showNewProject, showInvite:S.showInvite, showUpload:S.showUpload, showNewClient:S.showNewClient,
       showCR:S.showCR, showAgreement:S.showAgreement, showDoc:S.showDoc,
-      closeModals:()=>this.setState({showNewTask:false,showNewProject:false,showInvite:false,showUpload:false,showCR:false,showAgreement:false,showDoc:false,taskError:'',projectError:''}),
+      closeModals:()=>this.setState({showNewTask:false,showNewProject:false,showInvite:false,showUpload:false,showNewClient:false,showCR:false,showAgreement:false,showDoc:false,taskError:'',projectError:'',clientError:''}),
       crTitle:f.cr.title, onCrTitle:(e)=>this.setField('cr','title',e.target.value),
       crSummary:f.cr.summary, onCrSummary:(e)=>this.setField('cr','summary',e.target.value),
       crCost:f.cr.costDelta, onCrCost:(e)=>this.setField('cr','costDelta',e.target.value),
@@ -1645,7 +1721,13 @@ class Component extends DCLogic {
       npStartDate:f.np.startDate, onNpStartDate:(e)=>this.setField('np','startDate',e.target.value),
       npEndDate:f.np.endDate, onNpEndDate:(e)=>this.setField('np','endDate',e.target.value),
       projectError:S.projectError, addProject:()=>this.addProject(),
-      invEmail:f.inv.email, onInvEmail:(e)=>this.setField('inv','email',e.target.value),
+      clientCards,
+      // new client modal
+      ncName:f.nc.name, onNcName:(e)=>this.setField('nc','name',e.target.value),
+      ncContact:f.nc.contact, onNcContact:(e)=>this.setField('nc','contact',e.target.value),
+      ncEmail:f.nc.email, onNcEmail:(e)=>this.setField('nc','email',e.target.value),
+      ncPhone:f.nc.phone, onNcPhone:(e)=>this.setField('nc','phone',e.target.value),
+      clientError:S.clientError, addClient:()=>this.addClient(),
       invRole:f.inv.role, onInvRole:(e)=>this.setField('inv','role',e.target.value), addInvite:()=>this.addInvite(),
       upProject:f.up.projectId, onUpProject:(e)=>this.setField('up','projectId',e.target.value),
       upAmount:f.up.amount, onUpAmount:(e)=>this.setField('up','amount',e.target.value),
