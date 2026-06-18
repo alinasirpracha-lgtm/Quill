@@ -86,7 +86,7 @@
                 <div style="font-size:12.5px;font-weight:600;color:var(--text-2);">Password</div>
                 <button onClick="{{ goReset }}" style="background:none;border:none;color:var(--accent);font-size:12.5px;font-weight:500;cursor:pointer;padding:0;">Forgot password?</button>
               </div>
-              <input value="{{ authPassword }}" onInput="{{ onAuthPassword }}" type="password" placeholder="••••••••" style="width:100%;border:1px solid var(--border-2);background:var(--field);color:var(--text);border-radius:10px;padding:12px 13px;font-size:14px;margin-bottom:18px;box-sizing:border-box;">
+              <input value="{{ authPassword }}" onInput="{{ onAuthPassword }}" type="password" placeholder="••••••••" autoComplete="new-password" style="width:100%;border:1px solid var(--border-2);background:var(--field);color:var(--text);border-radius:10px;padding:12px 13px;font-size:14px;margin-bottom:18px;box-sizing:border-box;">
               <button onClick="{{ doSignIn }}" style="width:100%;background:var(--accent);color:var(--accent-fg);border:none;border-radius:10px;padding:13px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:16px;">Sign in</button>
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
                 <div style="flex:1;height:1px;background:var(--border);"></div>
@@ -854,7 +854,9 @@
         </div>
         <div style="padding:22px;">
           <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Title</div>
-            <input value="{{ ntTitle }}" onInput="{{ onNtTitle }}" placeholder="What needs doing?" style="{{ inStyle }}"></div>
+            <input value="{{ ntTitle }}" onInput="{{ onNtTitle }}" placeholder="What needs doing?" style="{{ inStyle }}">
+            <sc-if value="{{ taskError }}" hint-placeholder-val="{{ false }}"><div style="color:var(--red);font-size:12px;font-weight:500;margin-top:6px;">{{ taskError }}</div></sc-if>
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
             <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Project</div>
               <select value="{{ ntProject }}" onChange="{{ onNtProject }}" style="{{ selStyle }}"><sc-for list="{{ projectOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div>
@@ -1042,7 +1044,7 @@ class Component extends DCLogic {
     selProject: null,
     pdTab: 'overview',
     openTaskId: null,
-    showNewTask: false, showInvite: false, showUpload: false,
+    showNewTask: false, showInvite: false, showUpload: false, taskError: '',
     showCR: false, showAgreement: false, showDoc: false,
     projFilter: 'All',
     taskFilter: 'All',
@@ -1278,7 +1280,7 @@ class Component extends DCLogic {
     if(this.sbReady) await window._sb.from('invoices').update({status:'Paid', paid_at:new Date().toISOString()}).eq('id',id); }
   setField(form,key,val){ this.setState(s=>({forms:{...s.forms,[form]:{...s.forms[form],[key]:val}}})); }
 
-  async addTask(){ const f=this.state.forms.nt; if(!f.title.trim())return;
+  async addTask(){ const f=this.state.forms.nt; if(!f.title.trim()){ this.setState({taskError:'Title is required'}); return; } this.setState({taskError:''});
     const tempId='TASK-'+Math.floor(Math.random()*9000+1000);
     const t={ id:tempId, projectId:f.projectId, title:f.title, assignee:f.assigneeId, due:f.deadlineDate?this.relativeDate(f.deadlineDate):f.due, dueRank:f.deadlineDate?this.dueRank(f.deadlineDate):(f.due==='Today'?1:f.due==='Tomorrow'?2:5), status:'Todo', priority:f.priority, recurrence:f.recurrence, deadlineDate:f.deadlineDate, deadlineTime:f.deadlineTime, notes:'' };
     this.setState(s=>({ tasks:[t,...s.tasks], showNewTask:false, forms:{...s.forms, nt:{...s.forms.nt, title:'', deadlineDate:'', deadlineTime:''}} }));
@@ -1339,7 +1341,7 @@ class Component extends DCLogic {
       primaryAction={show:true,label:pa[0],onClick:pa[1]};
     }
     else if(S.screen==='myTasks'||(isAdmin&&S.screen==='dashboard')) primaryAction={show:true,label:'New task',onClick:()=>this.setState({showNewTask:true})};
-    else if(S.screen==='projects') primaryAction={show:true,label:'New project',onClick:()=>this.setState({showNewTask:true})};
+    else if(S.screen==='projects') primaryAction={show:true,label:'New task',onClick:()=>this.setState({showNewTask:true})};
     else if(S.screen==='team') primaryAction={show:true,label:'Invite member',onClick:()=>this.setState({showInvite:true})};
     else if(S.screen==='invoices') primaryAction={show:true,label:'Upload invoice',onClick:()=>this.setState({showUpload:true})};
 
@@ -1349,7 +1351,7 @@ class Component extends DCLogic {
     const pendingTotal=pendingInv.reduce((a,i)=>a+i.amount,0);
     const ic=(p)=>'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+p+'</svg>';
     const stats=[
-      {label:'Active projects', value:String(S.projects.filter(p=>p.status==='Active').length), delta:'2 due this month', deltaColor:'var(--text-3)', iconBg:this.soft('var(--accent)'), iconColor:'var(--accent)', icon:React.createElement('span',{dangerouslySetInnerHTML:{__html:ic('<path d=\'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\'/>')}})},
+      {label:'Active projects', value:String(S.projects.filter(p=>p.status==='Active').length), delta:(S.projects.filter(p=>p.status==='Active').length>0?(S.projects.filter(p=>p.status==='Active'&&p.endRank<=30).length+' due this month'):'No active projects'), deltaColor:'var(--text-3)', iconBg:this.soft('var(--accent)'), iconColor:'var(--accent)', icon:React.createElement('span',{dangerouslySetInnerHTML:{__html:ic('<path d=\'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\'/>')}})},
       {label:'Overdue tasks', value:String(overdueAll.length), delta:'Needs attention', deltaColor:'var(--red)', iconBg:this.soft('var(--red)'), iconColor:'var(--red)', icon:React.createElement('span',{dangerouslySetInnerHTML:{__html:ic('<circle cx=\'12\' cy=\'12\' r=\'9\'/><path d=\'M12 7v5l3 2\'/>')}})},
       {label:'Pending invoices', value:this.fmt(pendingTotal), delta:pendingInv.length+' awaiting payment', deltaColor:'var(--text-3)', iconBg:this.soft('var(--amber)'), iconColor:'var(--amber)', icon:React.createElement('span',{dangerouslySetInnerHTML:{__html:ic('<path d=\'M6 3h9l4 4v14H6z\'/><path d=\'M9 13h6M9 17h4\'/>')}})},
       {label:'Team members', value:String(S.members.length), delta:S.invites.length+' invite pending', deltaColor:'var(--text-3)', iconBg:this.soft('var(--green)'), iconColor:'var(--green)', icon:React.createElement('span',{dangerouslySetInnerHTML:{__html:ic('<circle cx=\'9\' cy=\'8\' r=\'3\'/><path d=\'M3.5 19a5.5 5.5 0 0 1 11 0\'/>')}})}
@@ -1570,7 +1572,7 @@ class Component extends DCLogic {
       // modals
       showNewTask:S.showNewTask, showInvite:S.showInvite, showUpload:S.showUpload,
       showCR:S.showCR, showAgreement:S.showAgreement, showDoc:S.showDoc,
-      closeModals:()=>this.setState({showNewTask:false,showInvite:false,showUpload:false,showCR:false,showAgreement:false,showDoc:false}),
+      closeModals:()=>this.setState({showNewTask:false,showInvite:false,showUpload:false,showCR:false,showAgreement:false,showDoc:false,taskError:''}),
       crTitle:f.cr.title, onCrTitle:(e)=>this.setField('cr','title',e.target.value),
       crSummary:f.cr.summary, onCrSummary:(e)=>this.setField('cr','summary',e.target.value),
       crCost:f.cr.costDelta, onCrCost:(e)=>this.setField('cr','costDelta',e.target.value),
@@ -1596,7 +1598,7 @@ class Component extends DCLogic {
       onToggleSkip:()=>this.setField('nt','skipWeekends',!f.nt.skipWeekends),
       skipBg:f.nt.skipWeekends?'var(--accent)':'var(--border-2)', skipX:f.nt.skipWeekends?'18px':'2px',
       stop:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); },
-      addTask:()=>this.addTask(),
+      taskError:S.taskError, addTask:()=>this.addTask(),
       invEmail:f.inv.email, onInvEmail:(e)=>this.setField('inv','email',e.target.value),
       invRole:f.inv.role, onInvRole:(e)=>this.setField('inv','role',e.target.value), addInvite:()=>this.addInvite(),
       upProject:f.up.projectId, onUpProject:(e)=>this.setField('up','projectId',e.target.value),
