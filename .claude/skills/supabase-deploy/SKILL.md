@@ -8,7 +8,7 @@ description: Deploy the Quill Supabase backend — applies database migrations a
 ## Project info
 - **Project ref:** `sdfriqnsjhbqibwfdcrj`
 - **Working directory:** `/Users/alinasirpracha/development/web/Quill`
-- **Migrations:** `supabase/migrations/001–005`
+- **Migrations:** `supabase/migrations/001–006`
 - **Edge Functions:** `generate-recurring-tasks`, `send-invitation`
 
 ## Step 1 — Get access token
@@ -56,7 +56,7 @@ Read the `SUPABASE_SERVICE_ROLE_KEY` value from `/Users/alinasirpracha/developme
 ## Done
 
 Confirm to the user:
-- ✓ Migrations applied (list the 5 migration files)
+- ✓ Migrations applied (list the 6 migration files)
 - ✓ Edge Functions deployed
 - ✓ Secrets set
 

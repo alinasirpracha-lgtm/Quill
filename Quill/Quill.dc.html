@@ -1030,8 +1030,12 @@
             <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Email</div>
               <input value="{{ ncEmail }}" onInput="{{ onNcEmail }}" type="email" placeholder="jane@acme.com" style="{{ inStyle }}"></div>
           </div>
-          <div style="margin-bottom:6px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Phone</div>
-            <input value="{{ ncPhone }}" onInput="{{ onNcPhone }}" placeholder="+1 (555) 123-4567" style="{{ inStyle }}"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px;">
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Phone</div>
+              <input value="{{ ncPhone }}" onInput="{{ onNcPhone }}" placeholder="+1 (555) 123-4567" style="{{ inStyle }}"></div>
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Portal password</div>
+              <input value="{{ ncPassword }}" onInput="{{ onNcPassword }}" type="password" placeholder="Min 6 characters" style="{{ inStyle }}"></div>
+          </div>
         </div>
         <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
           <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
@@ -1137,7 +1141,7 @@ class Component extends DCLogic {
     forms: {
       nt: { title:'', projectId:null, assigneeId:null, due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
       np: { name:'', clientId:null, managerId:null, budget:'', startDate:'', endDate:'', status:'Active' },
-      nc: { name:'', contact:'', email:'', phone:'' },
+      nc: { name:'', contact:'', email:'', phone:'', password:'' },
       inv: { email:'', role:'Member' },
       up: { projectId:null, amount:'', due:'' },
       cr: { title:'', summary:'', costDelta:'', daysDelta:'' },
@@ -1367,12 +1371,28 @@ class Component extends DCLogic {
     if(this.sbReady) await window._sb.from('tasks').update({status:st}).eq('id',id); }
   async markPaid(id){ this.setState(s=>({invoices:s.invoices.map(i=>i.id===id?{...i,status:'Paid',paidAt:'Today'}:i)}));
     if(this.sbReady) await window._sb.from('invoices').update({status:'Paid', paid_at:new Date().toISOString()}).eq('id',id); }
-  async addClient(){ const f=this.state.forms.nc; if(!f.name.trim()){ this.setState({clientError:'Client name is required'}); return; } this.setState({clientError:''});
+  async addClient(){ const f=this.state.forms.nc; if(!f.name.trim()){ this.setState({clientError:'Client name is required'}); return; } if(f.email.trim() && f.password.trim() && f.password.length<6){ this.setState({clientError:'Password must be at least 6 characters'}); return; } this.setState({clientError:''});
     const tempId='CLI-'+Math.floor(Math.random()*9000+1000);
     const c={ id:tempId, name:f.name, contact:f.contact, initials:f.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(), color:'#5e5ce6', email:f.email, phone:f.phone };
-    this.setState(s=>({ clients:[c,...s.clients], showNewClient:false, forms:{...s.forms, nc:{name:'',contact:'',email:'',phone:''}} }));
-    if(this.sbReady){ const { data } = await window._sb.from('clients').insert({ name:c.name, contact_name:c.contact, initials:c.initials, color:c.color, email:f.email, phone:f.phone }).select().single();
-      if(data) this.setState(s=>({clients:s.clients.map(cl=>cl.id===tempId?{...cl,id:data.id}:cl)})); } }
+    this.setState(s=>({ clients:[c,...s.clients], showNewClient:false, forms:{...s.forms, nc:{name:'',contact:'',email:'',phone:'',password:''}} }));
+    if(this.sbReady){
+      const { data } = await window._sb.from('clients').insert({ name:c.name, contact_name:c.contact, initials:c.initials, color:c.color, email:f.email, phone:f.phone }).select().single();
+      if(data){
+        this.setState(s=>({clients:s.clients.map(cl=>cl.id===tempId?{...cl,id:data.id}:cl)}));
+        // If email and password provided, create auth user for portal access
+        if(f.email.trim() && f.password.trim()){
+          try{
+            const { data:{ session } }=await window._sb.auth.getSession();
+            const res=await fetch(window.QUILL_CONFIG.supabaseUrl+'/functions/v1/create-client-user',{
+              method:'POST',
+              headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},
+              body:JSON.stringify({email:f.email,password:f.password,full_name:f.contact||f.name,client_id:data.id})
+            });
+            if(!res.ok){ const j=await res.json(); console.error('Client user creation failed:',j.error); }
+          }catch(e){ console.error('Client user creation error:',e); }
+        }
+      }
+    } }
   setField(form,key,val){ this.setState(s=>({forms:{...s.forms,[form]:{...s.forms[form],[key]:val}}})); }
 
   async addTask(){ const f=this.state.forms.nt; if(!f.title.trim()){ this.setState({taskError:'Title is required'}); return; } this.setState({taskError:''});
@@ -1727,6 +1747,7 @@ class Component extends DCLogic {
       ncContact:f.nc.contact, onNcContact:(e)=>this.setField('nc','contact',e.target.value),
       ncEmail:f.nc.email, onNcEmail:(e)=>this.setField('nc','email',e.target.value),
       ncPhone:f.nc.phone, onNcPhone:(e)=>this.setField('nc','phone',e.target.value),
+      ncPassword:f.nc.password, onNcPassword:(e)=>this.setField('nc','password',e.target.value),
       clientError:S.clientError, addClient:()=>this.addClient(),
       invRole:f.inv.role, onInvRole:(e)=>this.setField('inv','role',e.target.value), addInvite:()=>this.addInvite(),
       upProject:f.up.projectId, onUpProject:(e)=>this.setField('up','projectId',e.target.value),
