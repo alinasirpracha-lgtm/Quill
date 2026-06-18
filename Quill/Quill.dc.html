@@ -916,6 +916,44 @@
     </div>
   </sc-if>
 
+  <!-- ===== NEW PROJECT MODAL ===== -->
+  <sc-if value="{{ showNewProject }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:520px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;font-size:16px;">New project</div>
+          <button onClick="{{ closeModals }}" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div style="padding:22px;">
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Project name</div>
+            <input value="{{ npName }}" onInput="{{ onNpName }}" placeholder="e.g. Website Redesign" style="{{ inStyle }}">
+            <sc-if value="{{ projectError }}" hint-placeholder-val="{{ false }}"><div style="color:var(--red);font-size:12px;font-weight:500;margin-top:6px;">{{ projectError }}</div></sc-if>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Client</div>
+              <select value="{{ npClient }}" onChange="{{ onNpClient }}" style="{{ selStyle }}"><sc-for list="{{ clientOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div>
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Manager</div>
+              <select value="{{ npManager }}" onChange="{{ onNpManager }}" style="{{ selStyle }}"><sc-for list="{{ managerOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div>
+          </div>
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Budget</div>
+            <input value="{{ npBudget }}" onInput="{{ onNpBudget }}" type="number" placeholder="50000" style="{{ inStyle }}"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Start date</div>
+              <input type="date" value="{{ npStartDate }}" onInput="{{ onNpStartDate }}" style="width:100%;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;color-scheme:{{ theme }};"></div>
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">End date</div>
+              <input type="date" value="{{ npEndDate }}" onInput="{{ onNpEndDate }}" style="width:100%;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;color-scheme:{{ theme }};"></div>
+          </div>
+          <div style="margin-bottom:6px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Status</div>
+            <div style="display:flex;gap:8px;"><sc-for list="{{ statusOptions }}" as="s" hint-placeholder-count="4"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ addProject }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Create project</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
   <!-- ===== INVITE MODAL ===== -->
   <sc-if value="{{ showInvite }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:80px 20px;animation:ob-overlay .18s ease;">
@@ -1054,12 +1092,13 @@ class Component extends DCLogic {
     selProject: null,
     pdTab: 'overview',
     openTaskId: null,
-    showNewTask: false, showInvite: false, showUpload: false, taskError: '',
+    showNewTask: false, showNewProject: false, showInvite: false, showUpload: false, taskError: '', projectError: '',
     showCR: false, showAgreement: false, showDoc: false,
     projFilter: 'All',
     taskFilter: 'All',
     forms: {
       nt: { title:'', projectId:null, assigneeId:null, due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
+      np: { name:'', clientId:null, managerId:null, budget:'', startDate:'', endDate:'', status:'Active' },
       inv: { email:'', role:'Member' },
       up: { projectId:null, amount:'', due:'' },
       cr: { title:'', summary:'', costDelta:'', daysDelta:'' },
@@ -1296,6 +1335,13 @@ class Component extends DCLogic {
     this.setState(s=>({ tasks:[t,...s.tasks], showNewTask:false, forms:{...s.forms, nt:{...s.forms.nt, title:'', deadlineDate:'', deadlineTime:''}} }));
     if(this.sbReady){ const { data } = await window._sb.from('tasks').insert({ project_id:f.projectId, title:f.title, assignee_id:f.assigneeId, status:'Todo', priority:f.priority, due_date:f.deadlineDate||null, recurrence:f.recurrence, recurrence_end_date:f.recurEnd||null, skip_weekends:f.skipWeekends }).select().single();
       if(data) this.setState(s=>({tasks:s.tasks.map(tk=>tk.id===tempId?{...tk,id:data.id}:tk)})); } }
+  async addProject(){ const f=this.state.forms.np; if(!f.name.trim()){ this.setState({projectError:'Project name is required'}); return; } this.setState({projectError:''});
+    const tempId='PROJ-'+Math.floor(Math.random()*9000+1000);
+    const budgetNum=Number(f.budget)||0;
+    const p={ id:tempId, name:f.name, clientId:f.clientId, managerId:f.managerId, status:f.status||'Active', budget:budgetNum, progress:0, start:f.startDate?this.fmtDate(f.startDate):'', end:f.startDate?this.fmtDate(f.endDate):'', team:[] };
+    this.setState(s=>({ projects:[p,...s.projects], showNewProject:false, forms:{...s.forms, np:{name:'',clientId:null,managerId:null,budget:'',startDate:'',endDate:'',status:'Active'}} }));
+    if(this.sbReady){ const { data } = await window._sb.from('projects').insert({ name:f.name, client_id:f.clientId, manager_id:f.managerId, status:f.status||'Active', budget:budgetNum, start_date:f.startDate||null, end_date:f.endDate||null, progress:0 }).select().single();
+      if(data) this.setState(s=>({projects:s.projects.map(pr=>pr.id===tempId?{...pr,id:data.id}:pr)})); } }
   async addInvite(){ const f=this.state.forms.inv; if(!f.email.trim())return;
     this.setState(s=>({ invites:[{email:f.email, role:f.role, sent:'just now'},...s.invites], showInvite:false, forms:{...s.forms, inv:{email:'',role:'Member'}} }));
     if(this.sbReady){ try{ const { data:{ session } }=await window._sb.auth.getSession(); const res=await fetch(window.QUILL_CONFIG.supabaseUrl+'/functions/v1/send-invitation',{ method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token}, body:JSON.stringify({email:f.email,role:f.role}) }); if(!res.ok){ const j=await res.json(); console.error('Invite failed:',j.error); } }catch(e){ console.error('Invite error:',e); } } }
@@ -1351,7 +1397,7 @@ class Component extends DCLogic {
       primaryAction={show:true,label:pa[0],onClick:pa[1]};
     }
     else if(S.screen==='myTasks'||(isAdmin&&S.screen==='dashboard')) primaryAction={show:true,label:'New task',onClick:()=>this.setState({showNewTask:true})};
-    else if(S.screen==='projects') primaryAction={show:true,label:'New task',onClick:()=>this.setState({showNewTask:true})};
+    else if(S.screen==='projects') primaryAction={show:true,label:'New project',onClick:()=>this.setState({showNewProject:true})};
     else if(S.screen==='team') primaryAction={show:true,label:'Invite member',onClick:()=>this.setState({showInvite:true})};
     else if(S.screen==='invoices') primaryAction={show:true,label:'Upload invoice',onClick:()=>this.setState({showUpload:true})};
 
@@ -1551,6 +1597,9 @@ class Component extends DCLogic {
     // ---- form options & bindings ----
     const projectOptions=S.projects.map(p=>({value:p.id,label:p.name}));
     const memberOptions=S.members.map(m=>({value:m.id,label:m.name}));
+    const clientOptions=[{value:'',label:'Select client'},...S.clients.map(c=>({value:c.id,label:c.name}))];
+    const managerOptions=[{value:'',label:'Select manager'},...S.members.filter(m=>m.role==='Admin'||m.role==='Manager').map(m=>({value:m.id,label:m.name}))];
+    const statusOptions=['Active','On Hold','Completed','Cancelled'].map(s=>{ const on=S.forms.np.status===s; return {label:s,onClick:()=>this.setField('np','status',s),style:'flex:1;display:inline-flex;align-items:center;justify-content:center;border:1px solid '+(on?'var(--accent)':'var(--border)')+';background:'+(on?'color-mix(in srgb,var(--accent) 12%,transparent)':'var(--field-2)')+';color:'+(on?'var(--accent)':'var(--text-2)')+';border-radius:9px;padding:9px;font-size:12.5px;font-weight:600;cursor:pointer;'}; });
     const f=S.forms;
     const selStyle='width:100%;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;cursor:pointer;';
     const inStyle='width:100%;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;';
@@ -1580,9 +1629,9 @@ class Component extends DCLogic {
       myProjects, myInvoices,
       drawer, drawerOpen:!!drawer, closeDrawer:()=>this.setState({openTaskId:null}),
       // modals
-      showNewTask:S.showNewTask, showInvite:S.showInvite, showUpload:S.showUpload,
+      showNewTask:S.showNewTask, showNewProject:S.showNewProject, showInvite:S.showInvite, showUpload:S.showUpload,
       showCR:S.showCR, showAgreement:S.showAgreement, showDoc:S.showDoc,
-      closeModals:()=>this.setState({showNewTask:false,showInvite:false,showUpload:false,showCR:false,showAgreement:false,showDoc:false,taskError:''}),
+      closeModals:()=>this.setState({showNewTask:false,showNewProject:false,showInvite:false,showUpload:false,showCR:false,showAgreement:false,showDoc:false,taskError:'',projectError:''}),
       crTitle:f.cr.title, onCrTitle:(e)=>this.setField('cr','title',e.target.value),
       crSummary:f.cr.summary, onCrSummary:(e)=>this.setField('cr','summary',e.target.value),
       crCost:f.cr.costDelta, onCrCost:(e)=>this.setField('cr','costDelta',e.target.value),
@@ -1594,7 +1643,7 @@ class Component extends DCLogic {
       docType:f.doc.type, onDocType:(e)=>this.setField('doc','type',e.target.value), addDoc:()=>this.addDoc(),
       docTypeOptions:['Contract','SOW','Spec','Design','Notes','Brief'].map(t=>({value:t,label:t})),
       agTypeOptions:['Contract','Amendment','Work Agreement'].map(t=>({value:t,label:t})),
-      selStyle, inStyle, projectOptions, memberOptions, recOptions, ntInstances, hasNtInstances:ntInstances.length>0, prioOptions,
+      selStyle, inStyle, projectOptions, memberOptions, clientOptions, managerOptions, statusOptions, recOptions, ntInstances, hasNtInstances:ntInstances.length>0, prioOptions,
       ntTitle:f.nt.title, onNtTitle:(e)=>this.setField('nt','title',e.target.value),
       ntProject:f.nt.projectId, onNtProject:(e)=>this.setField('nt','projectId',e.target.value),
       ntAssignee:f.nt.assigneeId, onNtAssignee:(e)=>this.setField('nt','assigneeId',e.target.value),
@@ -1609,6 +1658,13 @@ class Component extends DCLogic {
       skipBg:f.nt.skipWeekends?'var(--accent)':'var(--border-2)', skipX:f.nt.skipWeekends?'18px':'2px',
       stop:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); },
       taskError:S.taskError, addTask:()=>this.addTask(),
+      npName:f.np.name, onNpName:(e)=>this.setField('np','name',e.target.value),
+      npClient:f.np.clientId, onNpClient:(e)=>this.setField('np','clientId',e.target.value),
+      npManager:f.np.managerId, onNpManager:(e)=>this.setField('np','managerId',e.target.value),
+      npBudget:f.np.budget, onNpBudget:(e)=>this.setField('np','budget',e.target.value),
+      npStartDate:f.np.startDate, onNpStartDate:(e)=>this.setField('np','startDate',e.target.value),
+      npEndDate:f.np.endDate, onNpEndDate:(e)=>this.setField('np','endDate',e.target.value),
+      projectError:S.projectError, addProject:()=>this.addProject(),
       invEmail:f.inv.email, onInvEmail:(e)=>this.setField('inv','email',e.target.value),
       invRole:f.inv.role, onInvRole:(e)=>this.setField('inv','role',e.target.value), addInvite:()=>this.addInvite(),
       upProject:f.up.projectId, onUpProject:(e)=>this.setField('up','projectId',e.target.value),
