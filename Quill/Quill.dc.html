@@ -235,32 +235,12 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="13.5" cy="6.5" r="1.3" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1.3" fill="currentColor"/><circle cx="9.5" cy="6.5" r="1.3" fill="currentColor"/><path d="M12 3a9 9 0 1 0 0 18 2.5 2.5 0 0 0 2.2-3.7 2 2 0 0 1 1.8-3H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/></svg>
       </button>
 
-      <div style="position:relative;">
-        <button onClick="{{ toggleRoleMenu }}" style="display:flex;align-items:center;gap:9px;border:1px solid var(--border);background:var(--field-2);border-radius:9px;padding:5px 9px 5px 6px;cursor:pointer;color:var(--text);">
-          <div style="width:28px;height:28px;border-radius:7px;background:{{ meColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;">{{ meInitials }}</div>
-          <div data-collapse style="text-align:left;line-height:1.15;">
-            <div style="font-size:11px;color:var(--text-3);">Viewing as</div>
-            <div style="font-weight:600;font-size:12.5px;">{{ meRoleLabel }}</div>
-          </div>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <sc-if value="{{ roleMenuOpen }}" hint-placeholder-val="{{ false }}">
-          <div style="position:absolute;top:48px;right:0;width:236px;background:var(--raised);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow-lg);padding:6px;z-index:30;animation:ob-pop .14s ease;">
-            <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px 6px;">Switch perspective</div>
-            <sc-for list="{{ roleOptions }}" as="r" hint-placeholder-count="4">
-              <button onClick="{{ r.onClick }}" style="{{ r.style }}">
-                <div style="width:30px;height:30px;border-radius:8px;background:{{ r.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;">{{ r.initials }}</div>
-                <div style="flex:1;text-align:left;min-width:0;">
-                  <div style="font-weight:600;font-size:13px;">{{ r.label }}</div>
-                  <div style="font-size:11px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.desc }}</div>
-                </div>
-                <sc-if value="{{ r.active }}" hint-placeholder-val="{{ false }}">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg>
-                </sc-if>
-              </button>
-            </sc-for>
-          </div>
-        </sc-if>
+      <div style="display:flex;align-items:center;gap:9px;border:1px solid var(--border);background:var(--field-2);border-radius:9px;padding:5px 9px 5px 6px;color:var(--text);">
+        <div style="width:28px;height:28px;border-radius:7px;background:{{ meColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;">{{ meInitials }}</div>
+        <div data-collapse style="text-align:left;line-height:1.15;">
+          <div style="font-size:11px;color:var(--text-3);">Role</div>
+          <div style="font-weight:600;font-size:12.5px;">{{ meRoleLabel }}</div>
+        </div>
       </div>
     </header>
 
