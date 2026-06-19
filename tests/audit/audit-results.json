@@ -1,5 +1,5 @@
 {
-  "prefix": "AUDIT-1781899348796",
+  "prefix": "AUDIT-1781904768067",
   "screenshots": [
     "screenshots/Admin-landing.png",
     "screenshots/Admin-dashboard.png",
@@ -273,39 +273,11 @@
     },
     {
       "label": "Admin",
-      "text": "Access to fetch at 'https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/send-invitation' from origin 'https://7114cb4d.quil-eaq.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+      "text": "Failed to load resource: the server responded with a status of 500 ()"
     },
     {
       "label": "Admin",
-      "text": "Failed to load resource: net::ERR_FAILED"
-    },
-    {
-      "label": "Admin",
-      "text": "Invite error: TypeError: Failed to fetch\n    at Component.addInvite (eval at evalDcLogic (https://7114cb4d.quil-eaq.pages.dev/support.js:688:16), <anonymous>:310:107)"
-    },
-    {
-      "label": "Admin",
-      "text": "Access to fetch at 'https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/update-user-role' from origin 'https://7114cb4d.quil-eaq.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
-    },
-    {
-      "label": "Admin",
-      "text": "Failed to load resource: net::ERR_FAILED"
-    },
-    {
-      "label": "Admin",
-      "text": "Update role error: TypeError: Failed to fetch\n    at Component.saveEditRole (eval at evalDcLogic (https://7114cb4d.quil-eaq.pages.dev/support.js:688:16), <anonymous>:323:107)"
-    },
-    {
-      "label": "Admin",
-      "text": "Access to fetch at 'https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/update-user-role' from origin 'https://7114cb4d.quil-eaq.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
-    },
-    {
-      "label": "Admin",
-      "text": "Failed to load resource: net::ERR_FAILED"
-    },
-    {
-      "label": "Admin",
-      "text": "Update role error: TypeError: Failed to fetch\n    at Component.saveEditRole (eval at evalDcLogic (https://7114cb4d.quil-eaq.pages.dev/support.js:688:16), <anonymous>:323:107)"
+      "text": "Invite failed: Email address \"audit-invite-1781904768067@quill.test\" is invalid"
     },
     {
       "label": "Admin",
@@ -314,18 +286,6 @@
     {
       "label": "Admin",
       "text": "Failed to load resource: the server responded with a status of 400 ()"
-    },
-    {
-      "label": "Admin",
-      "text": "Access to fetch at 'https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/create-client-user' from origin 'https://7114cb4d.quil-eaq.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
-    },
-    {
-      "label": "Admin",
-      "text": "Failed to load resource: net::ERR_FAILED"
-    },
-    {
-      "label": "Admin",
-      "text": "Client user creation error: TypeError: Failed to fetch\n    at Component.addClient (eval at evalDcLogic (https://7114cb4d.quil-eaq.pages.dev/support.js:688:16), <anonymous>:264:29)"
     },
     {
       "label": "Manager",
@@ -355,12 +315,17 @@
   "networkErrors": [
     {
       "label": "Admin",
+      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/send-invitation",
+      "status": 500
+    },
+    {
+      "label": "Admin",
       "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?select=*",
       "status": 400
     },
     {
       "label": "Admin",
-      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?id=eq.INV-1781899389459",
+      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?id=eq.INV-1781904809890",
       "status": 400
     },
     {
@@ -375,7 +340,7 @@
     },
     {
       "label": "Manager",
-      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?id=eq.INV-1781899427392",
+      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?id=eq.INV-1781904847538",
       "status": 400
     }
   ]
