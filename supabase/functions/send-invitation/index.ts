@@ -4,14 +4,31 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 // Body: { email: string, role: string }
 // Called by Admin users to invite new team members.
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+}
+
+function jsonResponse(body: object, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
+  })
+}
+
 Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: CORS_HEADERS })
+  }
+
   if (req.method !== 'POST') {
-    return new Response('Method Not Allowed', { status: 405 })
+    return new Response('Method Not Allowed', { status: 405, headers: CORS_HEADERS })
   }
 
   const authHeader = req.headers.get('Authorization')
   if (!authHeader) {
-    return new Response(JSON.stringify({ error: 'Missing Authorization header' }), { status: 401 })
+    return jsonResponse({ error: 'Missing Authorization header' }, 401)
   }
 
   const supabaseUser = createClient(
@@ -28,7 +45,7 @@ Deno.serve(async (req) => {
   // Verify caller is Admin
   const { data: { user }, error: authErr } = await supabaseUser.auth.getUser()
   if (authErr || !user) {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 })
+    return jsonResponse({ error: 'Unauthorized' }, 401)
   }
 
   const { data: profile } = await supabaseAdmin
@@ -38,24 +55,24 @@ Deno.serve(async (req) => {
     .single()
 
   if (profile?.role !== 'Admin') {
-    return new Response(JSON.stringify({ error: 'Forbidden: Admin role required' }), { status: 403 })
+    return jsonResponse({ error: 'Forbidden: Admin role required' }, 403)
   }
 
   const body = await req.json()
   const { email, role } = body as { email: string; role: string }
 
   if (!email || !role) {
-    return new Response(JSON.stringify({ error: 'email and role are required' }), { status: 400 })
+    return jsonResponse({ error: 'email and role are required' }, 400)
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   if (!emailRegex.test(email)) {
-    return new Response(JSON.stringify({ error: 'invalid email address' }), { status: 400 })
+    return jsonResponse({ error: 'invalid email address' }, 400)
   }
 
   const validRoles = ['Admin', 'Manager', 'Member', 'Client']
   if (!validRoles.includes(role)) {
-    return new Response(JSON.stringify({ error: `role must be one of: ${validRoles.join(', ')}` }), { status: 400 })
+    return jsonResponse({ error: `role must be one of: ${validRoles.join(', ')}` }, 400)
   }
 
   // Insert invitation record
@@ -66,7 +83,7 @@ Deno.serve(async (req) => {
     .single()
 
   if (inviteErr) {
-    return new Response(JSON.stringify({ error: inviteErr.message }), { status: 500 })
+    return jsonResponse({ error: inviteErr.message }, 500)
   }
 
   // Send magic link via Supabase Auth admin API (user signs up with this link)
@@ -81,11 +98,8 @@ Deno.serve(async (req) => {
   if (emailErr) {
     // Roll back invitation row so it can be retried
     await supabaseAdmin.from('invitations').delete().eq('id', invite.id)
-    return new Response(JSON.stringify({ error: emailErr.message }), { status: 500 })
+    return jsonResponse({ error: emailErr.message }, 500)
   }
 
-  return new Response(
-    JSON.stringify({ success: true, invitation_id: invite.id }),
-    { headers: { 'Content-Type': 'application/json' } },
-  )
+  return jsonResponse({ success: true, invitation_id: invite.id })
 })

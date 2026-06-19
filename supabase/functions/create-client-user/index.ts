@@ -4,14 +4,31 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 // Body: { email: string, password: string, full_name: string, client_id?: string }
 // Called by Admin/Manager users to create a client auth account with a set password.
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+}
+
+function jsonResponse(body: object, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
+  })
+}
+
 Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: CORS_HEADERS })
+  }
+
   if (req.method !== 'POST') {
-    return new Response('Method Not Allowed', { status: 405 })
+    return new Response('Method Not Allowed', { status: 405, headers: CORS_HEADERS })
   }
 
   const authHeader = req.headers.get('Authorization')
   if (!authHeader) {
-    return new Response(JSON.stringify({ error: 'Missing Authorization header' }), { status: 401 })
+    return jsonResponse({ error: 'Missing Authorization header' }, 401)
   }
 
   const supabaseUser = createClient(
@@ -28,7 +45,7 @@ Deno.serve(async (req) => {
   // Verify caller is authenticated
   const { data: { user }, error: authErr } = await supabaseUser.auth.getUser()
   if (authErr || !user) {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 })
+    return jsonResponse({ error: 'Unauthorized' }, 401)
   }
 
   // Verify caller is Admin or Manager
@@ -39,7 +56,7 @@ Deno.serve(async (req) => {
     .single()
 
   if (!profile || !['Admin', 'Manager'].includes(profile.role)) {
-    return new Response(JSON.stringify({ error: 'Forbidden: Admin or Manager role required' }), { status: 403 })
+    return jsonResponse({ error: 'Forbidden: Admin or Manager role required' }, 403)
   }
 
   const body = await req.json()
@@ -51,16 +68,16 @@ Deno.serve(async (req) => {
   }
 
   if (!email || !password || !full_name) {
-    return new Response(
-      JSON.stringify({ error: 'email, password, and full_name are required' }),
-      { status: 400 },
+    return jsonResponse(
+      { error: 'email, password, and full_name are required' },
+      400,
     )
   }
 
   if (password.length < 6) {
-    return new Response(
-      JSON.stringify({ error: 'Password must be at least 6 characters' }),
-      { status: 400 },
+    return jsonResponse(
+      { error: 'Password must be at least 6 characters' },
+      400,
     )
   }
 
@@ -76,9 +93,9 @@ Deno.serve(async (req) => {
   })
 
   if (createErr || !newUser?.user) {
-    return new Response(
-      JSON.stringify({ error: createErr?.message || 'Failed to create user' }),
-      { status: 500 },
+    return jsonResponse(
+      { error: createErr?.message || 'Failed to create user' },
+      500,
     )
   }
 
@@ -113,8 +130,5 @@ Deno.serve(async (req) => {
     }
   }
 
-  return new Response(
-    JSON.stringify({ success: true, user_id: newUser.user.id }),
-    { headers: { 'Content-Type': 'application/json' } },
-  )
+  return jsonResponse({ success: true, user_id: newUser.user.id })
 })

@@ -501,7 +501,7 @@
                   <sc-for list="{{ pdDocs }}" as="d" hint-placeholder-count="5">
                     <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-bottom:1px solid var(--border);cursor:pointer;" style-hover="background:var(--panel-2)">
                       <div style="width:36px;height:36px;border-radius:9px;background:{{ d.iconBg }};color:{{ d.iconColor }};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="{{ d.iconPath }}"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 13h6M9 17h4"/></svg>
                       </div>
                       <div style="flex:1;min-width:0;">
                         <div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ d.name }}</div>
@@ -1175,6 +1175,8 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;iris&quot;,&quot;emerald&quot;,&quot;amber&quot;,&quot;rose&quot;,&quot;blue&quot;],&quot;default&quot;:&quot;iris&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;default&quot;:&quot;comfortable&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
+  pendingIds = {};
+
   state = {
     authed: false, authError: null, loading: true, userId: null,
     authView: 'signin',
@@ -1398,29 +1400,36 @@ class Component extends DCLogic {
   agStatus(s){ const m={'Signed':'var(--green)','Active':'var(--blue)','Pending':'var(--amber)','Expired':'var(--text-3)'}; return m[s]||'var(--text-2)'; }
   docMeta(t){ const m={ Contract:{c:'var(--violet)',i:'M9 12h6M9 16h6M9 8h2'}, SOW:{c:'var(--blue)',i:'M9 12h6M9 16h4'}, Spec:{c:'var(--green)',i:'M8 13l2 2 4-4'}, Design:{c:'var(--amber)',i:'M12 8v8M8 12h8'}, Notes:{c:'var(--text-2)',i:'M9 12h6M9 16h6'}, Brief:{c:'var(--red)',i:'M9 12h6'} }; return m[t]||m.Notes; }
   async addCR(){ const f=this.state.forms.cr; if(!f.title.trim())return;
-    const cr={ projectId:this.state.selProject, title:f.title, status:'Draft', costDelta:Number(f.costDelta)||0, daysDelta:Number(f.daysDelta)||0, requestedBy:this.cli(this.proj(this.state.selProject).clientId).name, date:'Today', summary:f.summary, id:'cr-'+Date.now() };
+    const tempId='cr-'+Date.now();
+    const cr={ projectId:this.state.selProject, title:f.title, status:'Draft', costDelta:Number(f.costDelta)||0, daysDelta:Number(f.daysDelta)||0, requestedBy:this.cli(this.proj(this.state.selProject).clientId).name, date:'Today', summary:f.summary, id:tempId };
     this.setState(s=>({ changeRequests:[cr,...s.changeRequests], showCR:false, forms:{...s.forms, cr:{title:'',summary:'',costDelta:'',daysDelta:''}} }));
-    if(this.sbReady){ const { data } = await window._sb.from('change_requests').insert({ project_id:cr.projectId, title:cr.title, summary:cr.summary, cost_delta:cr.costDelta, days_delta:cr.daysDelta, status:'Draft' }).select().single();
-      if(data) this.setState(s=>({changeRequests:s.changeRequests.map(c=>c.id===cr.id?{...c,id:data.id}:c)})); } }
+    if(this.sbReady){ this.pendingIds[tempId]=window._sb.from('change_requests').insert({ project_id:cr.projectId, title:cr.title, summary:cr.summary, cost_delta:cr.costDelta, days_delta:cr.daysDelta, status:'Draft' }).select().single().then(r=>r.data?.id);
+      const data=await this.pendingIds[tempId];
+      if(data) this.setState(s=>({changeRequests:s.changeRequests.map(c=>c.id===tempId?{...c,id:data}:c)})); } }
   async addAgreement(){ const f=this.state.forms.ag; if(!f.title.trim())return;
-    const ag={ id:'ag-'+Date.now(), projectId:this.state.selProject, type:f.type, title:f.title, status:'Pending', value:Number(f.value)||0, date:'Today', summary:'Awaiting signature.' };
+    const tempId='ag-'+Date.now();
+    const ag={ id:tempId, projectId:this.state.selProject, type:f.type, title:f.title, status:'Pending', value:Number(f.value)||0, date:'Today', summary:'Awaiting signature.' };
     this.setState(s=>({ agreements:[ag,...s.agreements], showAgreement:false, forms:{...s.forms, ag:{type:'Amendment',title:'',value:''}} }));
-    if(this.sbReady){ const { data } = await window._sb.from('agreements').insert({ project_id:ag.projectId, type:ag.type, title:ag.title, status:'Pending', value:ag.value }).select().single();
-      if(data) this.setState(s=>({agreements:s.agreements.map(a=>a.id===ag.id?{...a,id:data.id}:a)})); } }
+    if(this.sbReady){ this.pendingIds[tempId]=window._sb.from('agreements').insert({ project_id:ag.projectId, type:ag.type, title:ag.title, status:'Pending', value:ag.value }).select().single().then(r=>r.data?.id);
+      const data=await this.pendingIds[tempId];
+      if(data) this.setState(s=>({agreements:s.agreements.map(a=>a.id===tempId?{...a,id:data}:a)})); } }
   async addDoc(){ const f=this.state.forms.doc; if(!f.name.trim())return;
-    const d={ id:'doc-'+Date.now(), projectId:this.state.selProject, name:f.name, type:f.type, size:'— KB', updated:'Today', by:this.mem(this.state.userId||this.meId).name };
+    const tempId='doc-'+Date.now();
+    const d={ id:tempId, projectId:this.state.selProject, name:f.name, type:f.type, size:'— KB', updated:'Today', by:this.mem(this.state.userId||this.meId).name };
     this.setState(s=>({ documents:[d,...s.documents], showDoc:false, forms:{...s.forms, doc:{name:'',type:'Spec'}} }));
-    if(this.sbReady){ const { data } = await window._sb.from('documents').insert({ project_id:d.projectId, name:d.name, type:d.type, size:0, uploaded_by:this.state.userId, storage_path:'pending-upload' }).select().single();
-      if(data) this.setState(s=>({documents:s.documents.map(doc=>doc.id===d.id?{...doc,id:data.id}:doc)})); } }
+    if(this.sbReady){ this.pendingIds[tempId]=window._sb.from('documents').insert({ project_id:d.projectId, name:d.name, type:d.type, size:0, uploaded_by:this.state.userId, storage_path:'pending-upload' }).select().single().then(r=>r.data?.id);
+      const data=await this.pendingIds[tempId];
+      if(data) this.setState(s=>({documents:s.documents.map(doc=>doc.id===tempId?{...doc,id:data}:doc)})); } }
   setRole(r){ const def={Admin:'dashboard',Manager:'dashboard',Member:'myTasks',Client:'clientProjects'}[r];
     this.setState({role:r, screen:def, roleMenuOpen:false, paletteOpen:false, openTaskId:null}); }
   openTask(id){ this.setState({openTaskId:id, roleMenuOpen:false, paletteOpen:false}); }
-  async toggleTask(id){ const t=this.state.tasks.find(t=>t.id===id); if(!t)return; const ns=t.status==='Done'?'Todo':'Done';
+  async resolveId(tempId){ if(!String(tempId).match(/^(TASK|INV|PROJ|CLI|cr-|ag-|doc-|inv-)/)) return tempId; if(this.pendingIds[tempId]){ const real=await this.pendingIds[tempId]; return real||tempId; } return tempId; }
+  async toggleTask(id){ id=await this.resolveId(id); const t=this.state.tasks.find(t=>t.id===id); if(!t)return; const ns=t.status==='Done'?'Todo':'Done';
     this.setState(s=>({tasks:s.tasks.map(t=>t.id===id?{...t,status:ns}:t)}));
     if(this.sbReady) await window._sb.from('tasks').update({status:ns, completed_at:ns==='Done'?new Date().toISOString():null}).eq('id',id); }
-  async setTaskStatus(id,st){ this.setState(s=>({tasks:s.tasks.map(t=>t.id===id?{...t,status:st}:t)}));
+  async setTaskStatus(id,st){ id=await this.resolveId(id); this.setState(s=>({tasks:s.tasks.map(t=>t.id===id?{...t,status:st}:t)}));
     if(this.sbReady) await window._sb.from('tasks').update({status:st}).eq('id',id); }
-  async markPaid(id){ this.setState(s=>({invoices:s.invoices.map(i=>i.id===id?{...i,status:'Paid',paidAt:'Today'}:i)}));
+  async markPaid(id){ id=await this.resolveId(id); this.setState(s=>({invoices:s.invoices.map(i=>i.id===id?{...i,status:'Paid',paidAt:'Today'}:i)}));
     if(this.sbReady) await window._sb.from('invoices').update({status:'Paid', paid_at:new Date().toISOString()}).eq('id',id); }
   async addClient(){ const f=this.state.forms.nc; if(!f.name.trim()){ this.setState({clientError:'Client name is required'}); return; } if(f.email.trim() && f.password.trim() && f.password.length<6){ this.setState({clientError:'Password must be at least 6 characters'}); return; } this.setState({clientError:''});
     const tempId='CLI-'+Math.floor(Math.random()*9000+1000);
@@ -1450,8 +1459,9 @@ class Component extends DCLogic {
     const tempId='TASK-'+Math.floor(Math.random()*9000+1000);
     const t={ id:tempId, projectId:f.projectId, title:f.title, assignee:f.assigneeId, due:f.deadlineDate?this.relativeDate(f.deadlineDate):f.due, dueRank:f.deadlineDate?this.dueRank(f.deadlineDate):(f.due==='Today'?1:f.due==='Tomorrow'?2:5), status:'Todo', priority:f.priority, recurrence:f.recurrence, deadlineDate:f.deadlineDate, deadlineTime:f.deadlineTime, notes:'' };
     this.setState(s=>({ tasks:[t,...s.tasks], showNewTask:false, forms:{...s.forms, nt:{...s.forms.nt, title:'', deadlineDate:'', deadlineTime:''}} }));
-    if(this.sbReady){ const { data } = await window._sb.from('tasks').insert({ project_id:f.projectId, title:f.title, assignee_id:f.assigneeId, status:'Todo', priority:f.priority, due_date:f.deadlineDate||null, recurrence:f.recurrence, recurrence_end_date:f.recurEnd||null, skip_weekends:f.skipWeekends }).select().single();
-      if(data) this.setState(s=>({tasks:s.tasks.map(tk=>tk.id===tempId?{...tk,id:data.id}:tk)})); } }
+    if(this.sbReady){ this.pendingIds[tempId]=window._sb.from('tasks').insert({ project_id:f.projectId, title:f.title, assignee_id:f.assigneeId, status:'Todo', priority:f.priority, due_date:f.deadlineDate||null, recurrence:f.recurrence, recurrence_end_date:f.recurEnd||null, skip_weekends:f.skipWeekends }).select().single().then(r=>r.data?.id);
+      const data=await this.pendingIds[tempId];
+      if(data) this.setState(s=>({tasks:s.tasks.map(tk=>tk.id===tempId?{...tk,id:data}:tk)})); } }
   async addProject(){ const f=this.state.forms.np; if(!f.name.trim()){ this.setState({projectError:'Project name is required'}); return; } this.setState({projectError:''});
     const tempId='PROJ-'+Math.floor(Math.random()*9000+1000);
     const budgetNum=Number(f.budget)||0;
@@ -1462,6 +1472,16 @@ class Component extends DCLogic {
     if(this.sbReady){ const { data } = await window._sb.from('projects').insert({ name:f.name, client_id:f.clientId, manager_id:f.managerId, status:f.status||'Active', budget:budgetNum, man_days:manDaysNum, start_date:f.startDate||null, end_date:f.endDate||null, progress:0 }).select().single();
       if(data){
         this.setState(s=>({projects:s.projects.map(pr=>pr.id===tempId?{...pr,id:data.id}:pr)}));
+        // Auto-add creator and manager as project members so they can create tasks
+        const membersToAdd=[];
+        if(this.state.userId) membersToAdd.push(this.state.userId);
+        if(f.managerId && f.managerId!==this.state.userId) membersToAdd.push(f.managerId);
+        if(membersToAdd.length){
+          const rows=membersToAdd.map(uid=>({ project_id:data.id, user_id:uid }));
+          const { error:pmError }=await window._sb.from('project_members').insert(rows);
+          if(pmError) console.error('Project member insert failed:',pmError);
+          else this.setState(s=>({ projects:s.projects.map(pr=>pr.id===data.id?{...pr,team:membersToAdd}:pr) }));
+        }
         if(upfrontMilestones.length){
           const rows=upfrontMilestones.map(m=>({ project_id:data.id, title:m.title, due_date:m.dueDate, status:'Pending' }));
           const { data:msData, error:msError } = await window._sb.from('milestones').insert(rows).select('*');
@@ -1498,8 +1518,9 @@ class Component extends DCLogic {
     const tempId='INV-'+Date.now();
     const inv={ id:tempId, projectId:f.projectId, amount:Number(f.amount), status:'Sent', due:f.due||'', issued:'Today' };
     this.setState(s=>({ invoices:[inv,...s.invoices], showUpload:false, forms:{...s.forms, up:{projectId:s.forms.up.projectId,amount:'',due:''}} }));
-    if(this.sbReady){ const { data } = await window._sb.from('invoices').insert({ project_id:f.projectId, amount:Number(f.amount), status:'Sent', due_date:f.due||null, issued_date:new Date().toISOString().split('T')[0] }).select().single();
-      if(data) this.setState(s=>({invoices:s.invoices.map(i=>i.id===tempId?{...i,id:data.id}:i)})); } }
+    if(this.sbReady){ this.pendingIds[tempId]=window._sb.from('invoices').insert({ project_id:f.projectId, amount:Number(f.amount), status:'Sent', due_date:f.due||null, issued_date:new Date().toISOString().split('T')[0] }).select().single().then(r=>r.data?.id);
+      const data=await this.pendingIds[tempId];
+      if(data) this.setState(s=>({invoices:s.invoices.map(i=>i.id===tempId?{...i,id:data}:i)})); } }
 
   navBtn(active){ return 'display:flex;align-items:center;gap:11px;width:100%;border:none;border-radius:9px;padding:0 11px;height:38px;cursor:pointer;font-size:13.5px;font-weight:'+(active?'600':'500')+';text-align:left;'+(active?'background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);':'background:transparent;color:var(--text-2);'); }
 
