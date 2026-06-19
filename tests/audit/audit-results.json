@@ -1,0 +1,382 @@
+{
+  "prefix": "AUDIT-1781899348796",
+  "screenshots": [
+    "screenshots/Admin-landing.png",
+    "screenshots/Admin-dashboard.png",
+    "screenshots/Admin-projects-list.png",
+    "screenshots/Admin-project-created.png",
+    "screenshots/Admin-project-detail-overview.png",
+    "screenshots/Admin-project-detail-documents.png",
+    "screenshots/Admin-document-created.png",
+    "screenshots/Admin-project-detail-agreements.png",
+    "screenshots/Admin-agreement-created.png",
+    "screenshots/Admin-my-tasks.png",
+    "screenshots/Admin-task-created.png",
+    "screenshots/Admin-task-toggled.png",
+    "screenshots/Admin-team.png",
+    "screenshots/Admin-invite-sent.png",
+    "screenshots/Admin-invite-cancelled.png",
+    "screenshots/Admin-role-edited.png",
+    "screenshots/Admin-invoices.png",
+    "screenshots/Admin-invoice-created.png",
+    "screenshots/Admin-invoice-paid.png",
+    "screenshots/Admin-clients.png",
+    "screenshots/Admin-client-created.png",
+    "screenshots/Admin-dark-theme.png",
+    "screenshots/Manager-landing.png",
+    "screenshots/Manager-dashboard.png",
+    "screenshots/Manager-projects-list.png",
+    "screenshots/Manager-project-created.png",
+    "screenshots/Manager-project-detail-overview.png",
+    "screenshots/Manager-project-detail-documents.png",
+    "screenshots/Manager-document-created.png",
+    "screenshots/Manager-project-detail-agreements.png",
+    "screenshots/Manager-my-tasks.png",
+    "screenshots/Manager-invoices.png",
+    "screenshots/Manager-invoice-created.png",
+    "screenshots/Manager-invoice-paid.png",
+    "screenshots/Manager-dark-theme.png",
+    "screenshots/Member-landing.png",
+    "screenshots/Member-projects-list.png",
+    "screenshots/Member-my-tasks.png",
+    "screenshots/Member-dark-theme.png",
+    "screenshots/Client-landing.png",
+    "screenshots/Client-projects-list.png",
+    "screenshots/Client-dark-theme.png"
+  ],
+  "findings": [
+    {
+      "role": "Admin",
+      "screen": "sign-in",
+      "ok": true,
+      "note": "Signed in as Admin"
+    },
+    {
+      "role": "Admin",
+      "screen": "dashboard",
+      "ok": true,
+      "note": "Dashboard rendered"
+    },
+    {
+      "role": "Admin",
+      "screen": "projects-list",
+      "ok": true,
+      "note": "Projects list rendered"
+    },
+    {
+      "role": "Admin",
+      "screen": "create-project",
+      "ok": true,
+      "note": "Created audit project"
+    },
+    {
+      "role": "Admin",
+      "screen": "create-document",
+      "ok": true,
+      "note": "Created audit document"
+    },
+    {
+      "role": "Admin",
+      "screen": "create-agreement",
+      "ok": true,
+      "note": "Created audit agreement"
+    },
+    {
+      "role": "Admin",
+      "screen": "my-tasks",
+      "ok": true,
+      "note": "My Tasks rendered"
+    },
+    {
+      "role": "Admin",
+      "screen": "create-task",
+      "ok": true,
+      "note": "Created audit task"
+    },
+    {
+      "role": "Admin",
+      "screen": "toggle-task",
+      "ok": true,
+      "note": "Toggled task completion"
+    },
+    {
+      "role": "Admin",
+      "screen": "invite-member",
+      "ok": true,
+      "note": "Sent audit invitation"
+    },
+    {
+      "role": "Admin",
+      "screen": "cancel-invite",
+      "ok": true,
+      "note": "Cancelled audit invitation"
+    },
+    {
+      "role": "Admin",
+      "screen": "edit-role",
+      "ok": true,
+      "note": "Edited Manager role to Member"
+    },
+    {
+      "role": "Admin",
+      "screen": "revert-role",
+      "ok": true,
+      "note": "Reverted Manager role"
+    },
+    {
+      "role": "Admin",
+      "screen": "create-invoice",
+      "ok": true,
+      "note": "Created audit invoice"
+    },
+    {
+      "role": "Admin",
+      "screen": "mark-paid",
+      "ok": true,
+      "note": "Marked invoice as paid"
+    },
+    {
+      "role": "Admin",
+      "screen": "create-client",
+      "ok": true,
+      "note": "Created audit client"
+    },
+    {
+      "role": "Admin",
+      "screen": "theme-toggle",
+      "ok": true,
+      "note": "Theme toggled to dark"
+    },
+    {
+      "role": "Manager",
+      "screen": "sign-in",
+      "ok": true,
+      "note": "Signed in as Manager"
+    },
+    {
+      "role": "Manager",
+      "screen": "dashboard",
+      "ok": true,
+      "note": "Dashboard rendered"
+    },
+    {
+      "role": "Manager",
+      "screen": "projects-list",
+      "ok": true,
+      "note": "Projects list rendered"
+    },
+    {
+      "role": "Manager",
+      "screen": "create-project",
+      "ok": true,
+      "note": "Created audit project"
+    },
+    {
+      "role": "Manager",
+      "screen": "create-document",
+      "ok": true,
+      "note": "Created audit document"
+    },
+    {
+      "role": "Manager",
+      "screen": "my-tasks",
+      "ok": true,
+      "note": "My Tasks rendered"
+    },
+    {
+      "role": "Manager",
+      "screen": "create-task",
+      "ok": false,
+      "note": "No projects available in task modal (role cannot see projects)"
+    },
+    {
+      "role": "Manager",
+      "screen": "create-invoice",
+      "ok": true,
+      "note": "Created audit invoice"
+    },
+    {
+      "role": "Manager",
+      "screen": "mark-paid",
+      "ok": true,
+      "note": "Marked invoice as paid"
+    },
+    {
+      "role": "Manager",
+      "screen": "theme-toggle",
+      "ok": true,
+      "note": "Theme toggled to dark"
+    },
+    {
+      "role": "Member",
+      "screen": "sign-in",
+      "ok": true,
+      "note": "Signed in as Member"
+    },
+    {
+      "role": "Member",
+      "screen": "projects-list",
+      "ok": true,
+      "note": "Projects list rendered"
+    },
+    {
+      "role": "Member",
+      "screen": "my-tasks",
+      "ok": true,
+      "note": "My Tasks rendered"
+    },
+    {
+      "role": "Member",
+      "screen": "create-task",
+      "ok": false,
+      "note": "No projects available in task modal (role cannot see projects)"
+    },
+    {
+      "role": "Member",
+      "screen": "theme-toggle",
+      "ok": true,
+      "note": "Theme toggled to dark"
+    },
+    {
+      "role": "Client",
+      "screen": "sign-in",
+      "ok": true,
+      "note": "Signed in as Client"
+    },
+    {
+      "role": "Client",
+      "screen": "projects-list",
+      "ok": true,
+      "note": "Projects list rendered"
+    },
+    {
+      "role": "Client",
+      "screen": "client-rbacs",
+      "ok": true,
+      "note": "Client portal nav restricted (dashboard:true, team:true, invoices:true)"
+    },
+    {
+      "role": "Client",
+      "screen": "theme-toggle",
+      "ok": true,
+      "note": "Theme toggled to dark"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "label": "Admin",
+      "text": "Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{ d.iconPath }}\"."
+    },
+    {
+      "label": "Admin",
+      "text": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "label": "Admin",
+      "text": "Access to fetch at 'https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/send-invitation' from origin 'https://7114cb4d.quil-eaq.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "label": "Admin",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "label": "Admin",
+      "text": "Invite error: TypeError: Failed to fetch\n    at Component.addInvite (eval at evalDcLogic (https://7114cb4d.quil-eaq.pages.dev/support.js:688:16), <anonymous>:310:107)"
+    },
+    {
+      "label": "Admin",
+      "text": "Access to fetch at 'https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/update-user-role' from origin 'https://7114cb4d.quil-eaq.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "label": "Admin",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "label": "Admin",
+      "text": "Update role error: TypeError: Failed to fetch\n    at Component.saveEditRole (eval at evalDcLogic (https://7114cb4d.quil-eaq.pages.dev/support.js:688:16), <anonymous>:323:107)"
+    },
+    {
+      "label": "Admin",
+      "text": "Access to fetch at 'https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/update-user-role' from origin 'https://7114cb4d.quil-eaq.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "label": "Admin",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "label": "Admin",
+      "text": "Update role error: TypeError: Failed to fetch\n    at Component.saveEditRole (eval at evalDcLogic (https://7114cb4d.quil-eaq.pages.dev/support.js:688:16), <anonymous>:323:107)"
+    },
+    {
+      "label": "Admin",
+      "text": "Failed to load resource: the server responded with a status of 400 ()"
+    },
+    {
+      "label": "Admin",
+      "text": "Failed to load resource: the server responded with a status of 400 ()"
+    },
+    {
+      "label": "Admin",
+      "text": "Access to fetch at 'https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/create-client-user' from origin 'https://7114cb4d.quil-eaq.pages.dev' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "label": "Admin",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "label": "Admin",
+      "text": "Client user creation error: TypeError: Failed to fetch\n    at Component.addClient (eval at evalDcLogic (https://7114cb4d.quil-eaq.pages.dev/support.js:688:16), <anonymous>:264:29)"
+    },
+    {
+      "label": "Manager",
+      "text": "Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{ d.iconPath }}\"."
+    },
+    {
+      "label": "Manager",
+      "text": "Failed to load resource: the server responded with a status of 403 ()"
+    },
+    {
+      "label": "Manager",
+      "text": "Failed to load resource: the server responded with a status of 400 ()"
+    },
+    {
+      "label": "Manager",
+      "text": "Failed to load resource: the server responded with a status of 400 ()"
+    },
+    {
+      "label": "Member",
+      "text": "Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{ d.iconPath }}\"."
+    },
+    {
+      "label": "Client",
+      "text": "Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{ d.iconPath }}\"."
+    }
+  ],
+  "networkErrors": [
+    {
+      "label": "Admin",
+      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?select=*",
+      "status": 400
+    },
+    {
+      "label": "Admin",
+      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?id=eq.INV-1781899389459",
+      "status": 400
+    },
+    {
+      "label": "Manager",
+      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/projects?select=*",
+      "status": 403
+    },
+    {
+      "label": "Manager",
+      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?select=*",
+      "status": 400
+    },
+    {
+      "label": "Manager",
+      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?id=eq.INV-1781899427392",
+      "status": 400
+    }
+  ]
+}
