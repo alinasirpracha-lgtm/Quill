@@ -1791,6 +1791,7 @@ class Component extends DCLogic {
       ncPhone:f.nc.phone, onNcPhone:(e)=>this.setField('nc','phone',e.target.value),
       ncPassword:f.nc.password, onNcPassword:(e)=>this.setField('nc','password',e.target.value),
       clientError:S.clientError, addClient:()=>this.addClient(),
+      invEmail:f.inv.email, onInvEmail:(e)=>this.setField('inv','email',e.target.value),
       invRole:f.inv.role, onInvRole:(e)=>this.setField('inv','role',e.target.value), addInvite:()=>this.addInvite(),
       upProject:f.up.projectId, onUpProject:(e)=>this.setField('up','projectId',e.target.value),
       upAmount:f.up.amount, onUpAmount:(e)=>this.setField('up','amount',e.target.value),
