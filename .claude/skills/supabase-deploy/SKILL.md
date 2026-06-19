@@ -8,7 +8,7 @@ description: Deploy the Quill Supabase backend — applies database migrations a
 ## Project info
 - **Project ref:** `sdfriqnsjhbqibwfdcrj`
 - **Working directory:** `/Users/alinasirpracha/development/web/Quill`
-- **Migrations:** `supabase/migrations/001–006`
+- **Migrations:** `supabase/migrations/001–008`
 - **Edge Functions:** `generate-recurring-tasks`, `send-invitation`
 
 ## Step 1 — Get access token
