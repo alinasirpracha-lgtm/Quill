@@ -473,6 +473,7 @@
                   <div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid var(--border);"><span style="color:var(--text-2);">Manager</span><span style="font-weight:600;">{{ pd.managerName }}</span></div>
                   <div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid var(--border);"><span style="color:var(--text-2);">Timeline</span><span data-mono style="font-weight:600;">{{ pd.dateLabel }}</span></div>
                   <div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid var(--border);"><span style="color:var(--text-2);">Budget</span><span data-mono style="font-weight:600;">{{ pd.budgetLabel }}</span></div>
+                  <sc-if value="{{ pd.manDaysLabel }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid var(--border);"><span style="color:var(--text-2);">Man days</span><span data-mono style="font-weight:600;">{{ pd.manDaysLabel }}</span></div></sc-if>
                 </div>
                 <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:18px;">
                   <div style="font-size:12px;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">Team</div>
@@ -943,8 +944,25 @@
             <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Manager</div>
               <select value="{{ npManager }}" onChange="{{ onNpManager }}" style="{{ selStyle }}"><sc-for list="{{ managerOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div>
           </div>
-          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Budget</div>
-            <input value="{{ npBudget }}" onInput="{{ onNpBudget }}" type="number" placeholder="50000" style="{{ inStyle }}"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Budget</div>
+              <input value="{{ npBudget }}" onInput="{{ onNpBudget }}" type="number" placeholder="50000" style="{{ inStyle }}"></div>
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Man days</div>
+              <input value="{{ npManDays }}" onInput="{{ onNpManDays }}" type="number" placeholder="e.g. 120" style="{{ inStyle }}"></div>
+          </div>
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+              <div style="font-size:12px;font-weight:600;color:var(--text-2);">Milestones <span style="font-weight:500;color:var(--text-3);">(optional)</span></div>
+              <button onClick="{{ addNpMilestone }}" style="font-size:12px;font-weight:600;color:var(--accent);background:transparent;border:none;cursor:pointer;padding:0;">+ Add milestone</button>
+            </div>
+            <sc-for list="{{ npMilestones }}" as="m" hint-placeholder-count="2">
+              <div style="display:grid;grid-template-columns:1fr auto 140px;gap:10px;align-items:center;margin-bottom:10px;">
+                <input value="{{ m.title }}" onInput="{{ m.onTitle }}" placeholder="Milestone title" style="{{ inStyle }};margin-bottom:0;">
+                <input type="date" value="{{ m.dueDate }}" onInput="{{ m.onDue }}" style="width:100%;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;color-scheme:{{ theme }};">
+                <button onClick="{{ m.onRemove }}" style="width:30px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+              </div>
+            </sc-for>
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
             <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Start date</div>
               <input type="date" value="{{ npStartDate }}" onInput="{{ onNpStartDate }}" style="width:100%;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;color-scheme:{{ theme }};"></div>
@@ -1140,7 +1158,7 @@ class Component extends DCLogic {
     taskFilter: 'All',
     forms: {
       nt: { title:'', projectId:null, assigneeId:null, due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
-      np: { name:'', clientId:null, managerId:null, budget:'', startDate:'', endDate:'', status:'Active' },
+      np: { name:'', clientId:null, managerId:null, budget:'', manDays:'', startDate:'', endDate:'', status:'Active', milestones:[] },
       nc: { name:'', contact:'', email:'', phone:'', password:'' },
       inv: { email:'', role:'Member' },
       up: { projectId:null, amount:'', due:'' },
@@ -1258,7 +1276,7 @@ class Component extends DCLogic {
     const members=profiles.map(p=>({ id:p.id, name:p.full_name, role:p.role, title:p.title, initials:p.initials, color:p.color }));
     const mappedClients=clients.map(c=>({ id:c.id, name:c.name, contact:c.contact_name, initials:c.initials, color:c.color, email:c.email||'', phone:c.phone||'' }));
     const mappedProjects=projects.map(p=>({ id:p.id, name:p.name, clientId:p.client_id, managerId:p.manager_id, status:p.status,
-      start:this.fmtDate(p.start_date), end:this.fmtDate(p.end_date), budget:p.budget, progress:p.progress,
+      start:this.fmtDate(p.start_date), end:this.fmtDate(p.end_date), budget:p.budget, manDays:p.man_days, progress:p.progress,
       team:pm.filter(m=>m.project_id===p.id).map(m=>m.user_id) }));
     const mappedTasks=tasks.map(t=>({ id:t.id, projectId:t.project_id, title:t.title, assignee:t.assignee_id,
       status:t.status, priority:t.priority, due:this.relativeDate(t.due_date), dueRank:this.dueRank(t.due_date),
@@ -1404,10 +1422,25 @@ class Component extends DCLogic {
   async addProject(){ const f=this.state.forms.np; if(!f.name.trim()){ this.setState({projectError:'Project name is required'}); return; } this.setState({projectError:''});
     const tempId='PROJ-'+Math.floor(Math.random()*9000+1000);
     const budgetNum=Number(f.budget)||0;
-    const p={ id:tempId, name:f.name, clientId:f.clientId, managerId:f.managerId, status:f.status||'Active', budget:budgetNum, progress:0, start:f.startDate?this.fmtDate(f.startDate):'', end:f.startDate?this.fmtDate(f.endDate):'', team:[] };
-    this.setState(s=>({ projects:[p,...s.projects], showNewProject:false, forms:{...s.forms, np:{name:'',clientId:null,managerId:null,budget:'',startDate:'',endDate:'',status:'Active'}} }));
-    if(this.sbReady){ const { data } = await window._sb.from('projects').insert({ name:f.name, client_id:f.clientId, manager_id:f.managerId, status:f.status||'Active', budget:budgetNum, start_date:f.startDate||null, end_date:f.endDate||null, progress:0 }).select().single();
-      if(data) this.setState(s=>({projects:s.projects.map(pr=>pr.id===tempId?{...pr,id:data.id}:pr)})); } }
+    const manDaysNum=f.manDays?Number(f.manDays):null;
+    const upfrontMilestones=(f.milestones||[]).filter(m=>m.title.trim()).map(m=>({ title:m.title.trim(), dueDate:m.dueDate||null }));
+    const p={ id:tempId, name:f.name, clientId:f.clientId, managerId:f.managerId, status:f.status||'Active', budget:budgetNum, manDays:manDaysNum, progress:0, start:f.startDate?this.fmtDate(f.startDate):'', end:f.startDate?this.fmtDate(f.endDate):'', team:[] };
+    this.setState(s=>({ projects:[p,...s.projects], showNewProject:false, forms:{...s.forms, np:{name:'',clientId:null,managerId:null,budget:'',manDays:'',startDate:'',endDate:'',status:'Active',milestones:[]}} }));
+    if(this.sbReady){ const { data } = await window._sb.from('projects').insert({ name:f.name, client_id:f.clientId, manager_id:f.managerId, status:f.status||'Active', budget:budgetNum, man_days:manDaysNum, start_date:f.startDate||null, end_date:f.endDate||null, progress:0 }).select().single();
+      if(data){
+        this.setState(s=>({projects:s.projects.map(pr=>pr.id===tempId?{...pr,id:data.id}:pr)}));
+        if(upfrontMilestones.length){
+          const rows=upfrontMilestones.map(m=>({ project_id:data.id, title:m.title, due_date:m.dueDate, status:'Pending' }));
+          const { data:msData, error:msError } = await window._sb.from('milestones').insert(rows).select('*');
+          if(msError){ console.error('Milestone insert failed:',msError); }
+          else if(msData){
+            const mapped=msData.map(m=>({ id:m.id, projectId:m.project_id, title:m.title, due:this.fmtDate(m.due_date), status:m.status, completedAt:m.completed_at?this.fmtDate(m.completed_at):undefined }));
+            this.setState(s=>({ milestones:[...mapped,...s.milestones] }));
+          }
+        }
+      }
+    }
+  }
   async addInvite(){ const f=this.state.forms.inv; if(!f.email.trim())return;
     this.setState(s=>({ invites:[{email:f.email, role:f.role, sent:'just now'},...s.invites], showInvite:false, forms:{...s.forms, inv:{email:'',role:'Member'}} }));
     if(this.sbReady){ try{ const { data:{ session } }=await window._sb.auth.getSession(); const res=await fetch(window.QUILL_CONFIG.supabaseUrl+'/functions/v1/send-invitation',{ method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token}, body:JSON.stringify({email:f.email,role:f.role}) }); if(!res.ok){ const j=await res.json(); console.error('Invite failed:',j.error); } }catch(e){ console.error('Invite error:',e); } } }
@@ -1556,6 +1589,7 @@ class Component extends DCLogic {
       managerName:mgr.name, managerInitials:mgr.initials, managerColor:mgr.color,
       statusColor:this.projStatus(p.status), statusBg:this.soft(this.projStatus(p.status)), statusLabel:p.status,
       progressW:p.progress+'%', budgetLabel:this.fmt(p.budget),
+      manDaysLabel:p.manDays?p.manDays+' days':null,
       mileLabel:ms.filter(m=>m.status==='Completed').length+'/'+ms.length+' milestones',
       taskLabel:tk.length+' tasks', dateLabel:p.start+' – '+p.end,
       avatars:av.list, avatarsExtra:av.extra, onOpen:()=>this.openProject(p.id) };
@@ -1738,8 +1772,16 @@ class Component extends DCLogic {
       npClient:f.np.clientId, onNpClient:(e)=>this.setField('np','clientId',e.target.value),
       npManager:f.np.managerId, onNpManager:(e)=>this.setField('np','managerId',e.target.value),
       npBudget:f.np.budget, onNpBudget:(e)=>this.setField('np','budget',e.target.value),
+      npManDays:f.np.manDays, onNpManDays:(e)=>this.setField('np','manDays',e.target.value),
       npStartDate:f.np.startDate, onNpStartDate:(e)=>this.setField('np','startDate',e.target.value),
       npEndDate:f.np.endDate, onNpEndDate:(e)=>this.setField('np','endDate',e.target.value),
+      npMilestones:(f.np.milestones||[]).map((m,i)=>({
+        title:m.title, dueDate:m.dueDate,
+        onTitle:(e)=>this.setState(s=>({forms:{...s.forms,np:{...s.forms.np,milestones:s.forms.np.milestones.map((mm,idx)=>idx===i?{...mm,title:e.target.value}:mm)}}})),
+        onDue:(e)=>this.setState(s=>({forms:{...s.forms,np:{...s.forms.np,milestones:s.forms.np.milestones.map((mm,idx)=>idx===i?{...mm,dueDate:e.target.value}:mm)}}})),
+        onRemove:()=>this.setState(s=>({forms:{...s.forms,np:{...s.forms.np,milestones:s.forms.np.milestones.filter((_,idx)=>idx!==i)}}}))
+      })),
+      addNpMilestone:()=>this.setState(s=>({forms:{...s.forms,np:{...s.forms.np,milestones:[...s.forms.np.milestones,{title:'',dueDate:''}]}}})),
       projectError:S.projectError, addProject:()=>this.addProject(),
       clientCards,
       // new client modal
