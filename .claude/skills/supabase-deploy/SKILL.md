@@ -9,7 +9,7 @@ description: Deploy the Quill Supabase backend — applies database migrations a
 - **Project ref:** `sdfriqnsjhbqibwfdcrj`
 - **Working directory:** `/Users/alinasirpracha/development/web/Quill`
 - **Migrations:** `supabase/migrations/001–008`
-- **Edge Functions:** `generate-recurring-tasks`, `send-invitation`
+- **Edge Functions:** `generate-recurring-tasks`, `send-invitation`, `update-user-role`, `delete-user`
 
 ## Step 1 — Get access token
 
@@ -41,6 +41,8 @@ Show output to the user. If any migration fails, report the exact error.
 ```bash
 SUPABASE_ACCESS_TOKEN=<token> npx supabase functions deploy generate-recurring-tasks
 SUPABASE_ACCESS_TOKEN=<token> npx supabase functions deploy send-invitation
+SUPABASE_ACCESS_TOKEN=<token> npx supabase functions deploy update-user-role
+SUPABASE_ACCESS_TOKEN=<token> npx supabase functions deploy delete-user
 ```
 
 ## Step 5 — Set Edge Function secrets
@@ -48,16 +50,16 @@ SUPABASE_ACCESS_TOKEN=<token> npx supabase functions deploy send-invitation
 After deploying functions, set the service role key so functions can use the admin API:
 
 ```bash
-SUPABASE_ACCESS_TOKEN=<token> npx supabase secrets set SUPABASE_SERVICE_ROLE_KEY=<value-from-.env> SITE_URL=https://quill.pages.dev
+SUPABASE_ACCESS_TOKEN=<token> npx supabase secrets set SERVICE_ROLE_KEY=<value-from-.env> SITE_URL=https://quill.pages.dev
 ```
 
-Read the `SUPABASE_SERVICE_ROLE_KEY` value from `/Users/alinasirpracha/development/web/Quill/.env`.
+Read the `SUPABASE_SERVICE_ROLE_KEY` value from `/Users/alinasirpracha/development/web/Quill/.env` (Supabase secrets cannot start with `SUPABASE_`, so it is stored as `SERVICE_ROLE_KEY`).
 
 ## Done
 
 Confirm to the user:
-- ✓ Migrations applied (list the 6 migration files)
-- ✓ Edge Functions deployed
+- ✓ Migrations applied (list the migration files)
+- ✓ Edge Functions deployed (`generate-recurring-tasks`, `send-invitation`, `update-user-role`, `delete-user`)
 - ✓ Secrets set
 
 Next step for the user: open the Supabase Table Editor at

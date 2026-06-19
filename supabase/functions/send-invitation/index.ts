@@ -48,6 +48,11 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ error: 'email and role are required' }), { status: 400 })
   }
 
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!emailRegex.test(email)) {
+    return new Response(JSON.stringify({ error: 'invalid email address' }), { status: 400 })
+  }
+
   const validRoles = ['Admin', 'Manager', 'Member', 'Client']
   if (!validRoles.includes(role)) {
     return new Response(JSON.stringify({ error: `role must be one of: ${validRoles.join(', ')}` }), { status: 400 })

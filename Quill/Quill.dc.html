@@ -678,7 +678,13 @@
                       <div style="font-weight:700;font-size:15px;">{{ m.name }}</div>
                       <div style="font-size:12.5px;color:var(--text-3);">{{ m.title }}</div>
                     </div>
-                    <span style="font-size:11px;font-weight:600;color:{{ m.roleColor }};background:{{ m.roleBg }};padding:3px 10px;border-radius:20px;">{{ m.role }}</span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span style="font-size:11px;font-weight:600;color:{{ m.roleColor }};background:{{ m.roleBg }};padding:3px 10px;border-radius:20px;">{{ m.role }}</span>
+                      <sc-if value="{{ m.canManage }}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{ m.onEditRole }}" title="Edit role" style="width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                        <button onClick="{{ m.onDelete }}" title="Delete member" style="width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--field-2);color:var(--red);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                      </sc-if>
+                    </div>
                   </div>
                   <div style="display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--border);">
                     <div><div data-mono style="font-weight:700;font-size:16px;">{{ m.taskCount }}</div><div style="font-size:11.5px;color:var(--text-3);">open tasks</div></div>
@@ -697,7 +703,12 @@
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
                     </div>
                     <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:13.5px;">{{ v.email }}</div><div style="font-size:12px;color:var(--text-3);">Invited as {{ v.role }} · {{ v.sent }}</div></div>
-                    <span style="font-size:11px;font-weight:600;color:var(--amber);background:color-mix(in srgb,var(--amber) 15%,transparent);padding:3px 11px;border-radius:20px;">Pending</span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span style="font-size:11px;font-weight:600;color:var(--amber);background:color-mix(in srgb,var(--amber) 15%,transparent);padding:3px 11px;border-radius:20px;">Pending</span>
+                      <sc-if value="{{ isAdminOnly }}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{ v.onCancel }}" title="Cancel invitation" style="width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--field-2);color:var(--red);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                      </sc-if>
+                    </div>
                   </div>
                 </sc-for>
               </div>
@@ -990,13 +1001,35 @@
         </div>
         <div style="padding:14px 22px;">
           <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Email address</div>
-            <input value="{{ invEmail }}" onInput="{{ onInvEmail }}" placeholder="name@company.com" style="{{ inStyle }}"></div>
+            <input value="{{ invEmail }}" onInput="{{ onInvEmail }}" placeholder="name@company.com" style="{{ inStyle }}">
+            <sc-if value="{{ invError }}" hint-placeholder-val="{{ false }}"><div style="color:var(--red);font-size:12px;font-weight:500;margin-top:6px;">{{ invError }}</div></sc-if></div>
           <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Role</div>
             <select value="{{ invRole }}" onChange="{{ onInvRole }}" style="{{ selStyle }}"><option value="Manager">Manager</option><option value="Member">Team Member</option></select></div>
         </div>
         <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
           <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
           <button onClick="{{ addInvite }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Send invite</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== EDIT ROLE MODAL ===== -->
+  <sc-if value="{{ showEditRole }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:80px 20px;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:360px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="padding:22px 22px 8px;">
+          <div style="font-weight:700;font-size:17px;margin-bottom:5px;">Edit role</div>
+          <div style="font-size:13px;color:var(--text-3);">Change this team member's role.</div>
+        </div>
+        <div style="padding:14px 22px;">
+          <div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Role</div>
+          <select value="{{ editRoleValue }}" onChange="{{ onEditRoleValue }}" style="{{ selStyle }}"><option value="Admin">Admin</option><option value="Manager">Manager</option><option value="Member">Team Member</option><option value="Client">Client</option></select>
+          <sc-if value="{{ editRoleError }}" hint-placeholder-val="{{ false }}"><div style="color:var(--red);font-size:12px;font-weight:500;margin-top:6px;">{{ editRoleError }}</div></sc-if>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ saveEditRole }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Save</button>
         </div>
       </div>
     </div>
@@ -1152,8 +1185,8 @@ class Component extends DCLogic {
     selProject: null,
     pdTab: 'overview',
     openTaskId: null,
-    showNewTask: false, showNewProject: false, showInvite: false, showUpload: false, showNewClient: false, taskError: '', projectError: '', clientError: '',
-    showCR: false, showAgreement: false, showDoc: false,
+    showNewTask: false, showNewProject: false, showInvite: false, showUpload: false, showNewClient: false, taskError: '', projectError: '', clientError: '', invError: '',
+    showCR: false, showAgreement: false, showDoc: false, showEditRole: false, editRoleUserId: null, editRoleValue: 'Member', editRoleError: '',
     projFilter: 'All',
     taskFilter: 'All',
     forms: {
@@ -1292,7 +1325,7 @@ class Component extends DCLogic {
       costDelta:cr.cost_delta, daysDelta:cr.days_delta, status:cr.status, date:this.fmtDate(cr.created_at), requestedBy:'' }));
     const mappedAgs=ags.map(ag=>({ id:ag.id, projectId:ag.project_id, type:ag.type, title:ag.title,
       status:ag.status, value:ag.value, date:this.fmtDate(ag.created_at), summary:'' }));
-    const mappedInvites=invites.map(i=>({ email:i.email, role:i.role, sent:this.relativeDate(i.created_at)||'recently' }));
+    const mappedInvites=invites.map(i=>({ id:i.id, email:i.email, role:i.role, sent:this.relativeDate(i.created_at)||'recently' }));
 
     const firstProjectId = mappedProjects[0]?.id || null;
     this.setState(s => ({ members, clients:mappedClients, projects:mappedProjects, tasks:mappedTasks,
@@ -1441,9 +1474,26 @@ class Component extends DCLogic {
       }
     }
   }
-  async addInvite(){ const f=this.state.forms.inv; if(!f.email.trim())return;
-    this.setState(s=>({ invites:[{email:f.email, role:f.role, sent:'just now'},...s.invites], showInvite:false, forms:{...s.forms, inv:{email:'',role:'Member'}} }));
-    if(this.sbReady){ try{ const { data:{ session } }=await window._sb.auth.getSession(); const res=await fetch(window.QUILL_CONFIG.supabaseUrl+'/functions/v1/send-invitation',{ method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token}, body:JSON.stringify({email:f.email,role:f.role}) }); if(!res.ok){ const j=await res.json(); console.error('Invite failed:',j.error); } }catch(e){ console.error('Invite error:',e); } } }
+  async addInvite(){ const f=this.state.forms.inv; if(!f.email.trim()){ this.setState({invError:'Email is required'}); return; }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailRegex.test(f.email.trim())){ this.setState({invError:'Please enter a valid email address'}); return; }
+    this.setState({invError:''});
+    const tempId='inv-'+Date.now();
+    this.setState(s=>({ invites:[{id:tempId,email:f.email.trim(), role:f.role, sent:'just now'},...s.invites], showInvite:false, forms:{...s.forms, inv:{email:'',role:'Member'}} }));
+    if(this.sbReady){ try{ const { data:{ session } }=await window._sb.auth.getSession(); const res=await fetch(window.QUILL_CONFIG.supabaseUrl+'/functions/v1/send-invitation',{ method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token}, body:JSON.stringify({email:f.email,role:f.role}) }); if(!res.ok){ const j=await res.json(); console.error('Invite failed:',j.error); }
+      else { const j=await res.json(); if(j.invitation_id) this.setState(s=>({invites:s.invites.map(i=>i.id===tempId?{...i,id:j.invitation_id}:i)})); }
+    }catch(e){ console.error('Invite error:',e); } } }
+  async cancelInvite(id){ if(!confirm('Cancel this invitation?'))return;
+    this.setState(s=>({invites:s.invites.filter(i=>i.id!==id)}));
+    if(this.sbReady){ try{ const {error}=await window._sb.from('invitations').delete().eq('id',id); if(error) console.error('Cancel invite failed:',error); }catch(e){ console.error('Cancel invite error:',e); } } }
+  async deleteMember(id,name){ if(!confirm(`Delete ${name||'this member'}? This cannot be undone.`))return;
+    if(id===this.state.userId){ alert('You cannot delete your own account.'); return; }
+    this.setState(s=>({members:s.members.filter(m=>m.id!==id)}));
+    if(this.sbReady){ try{ const { data:{ session } }=await window._sb.auth.getSession(); const res=await fetch(window.QUILL_CONFIG.supabaseUrl+'/functions/v1/delete-user',{ method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token}, body:JSON.stringify({user_id:id}) }); if(!res.ok){ const j=await res.json(); console.error('Delete member failed:',j.error); alert(j.error||'Failed to delete member'); } }catch(e){ console.error('Delete member error:',e); alert('Failed to delete member'); } } }
+  openEditRole(id,role){ if(id===this.state.userId){ alert('You cannot change your own role.'); return; } this.setState({showEditRole:true,editRoleUserId:id,editRoleValue:role,editRoleError:''}); }
+  async saveEditRole(){ const S=this.state; if(!S.editRoleUserId)return; if(S.editRoleUserId===S.userId){ this.setState({editRoleError:'You cannot change your own role.'}); return; }
+    this.setState(s=>({members:s.members.map(m=>m.id===S.editRoleUserId?{...m,role:S.editRoleValue}:m), showEditRole:false, editRoleUserId:null, editRoleValue:'Member', editRoleError:''}));
+    if(this.sbReady){ try{ const { data:{ session } }=await window._sb.auth.getSession(); const res=await fetch(window.QUILL_CONFIG.supabaseUrl+'/functions/v1/update-user-role',{ method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token}, body:JSON.stringify({user_id:S.editRoleUserId,role:S.editRoleValue}) }); if(!res.ok){ const j=await res.json(); console.error('Update role failed:',j.error); alert(j.error||'Failed to update role'); } }catch(e){ console.error('Update role error:',e); alert('Failed to update role'); } } }
   async addInvoice(){ const f=this.state.forms.up; if(!f.amount)return;
     const tempId='INV-'+Date.now();
     const inv={ id:tempId, projectId:f.projectId, amount:Number(f.amount), status:'Sent', due:f.due||'', issued:'Today' };
@@ -1497,7 +1547,7 @@ class Component extends DCLogic {
     }
     else if(S.screen==='myTasks'||(isAdmin&&S.screen==='dashboard')) primaryAction={show:true,label:'New task',onClick:()=>this.setState({showNewTask:true})};
     else if(S.screen==='projects') primaryAction={show:true,label:'New project',onClick:()=>this.setState({showNewProject:true})};
-    else if(S.screen==='team') primaryAction={show:true,label:'Invite member',onClick:()=>this.setState({showInvite:true})};
+    else if(S.screen==='team' && R==='Admin') primaryAction={show:true,label:'Invite member',onClick:()=>this.setState({showInvite:true})};
     else if(S.screen==='invoices') primaryAction={show:true,label:'Upload invoice',onClick:()=>this.setState({showUpload:true})};
     else if(S.screen==='clients') primaryAction={show:true,label:'New client',onClick:()=>this.setState({showNewClient:true})};
 
@@ -1605,7 +1655,7 @@ class Component extends DCLogic {
   }
 
   screenVals(){
-    const S=this.state, R=S.role, isClient=R==='Client', isAdmin=R==='Admin'||R==='Manager';
+    const S=this.state, R=S.role, isClient=R==='Client', isAdmin=R==='Admin'||R==='Manager', isAdminOnly=R==='Admin';
 
     // ---- projects list ----
     const projFilters=['All','Active','On Hold','Completed','Cancelled'];
@@ -1660,9 +1710,10 @@ class Component extends DCLogic {
     // ---- team ----
     const teamMembers=S.members.map(m=>{ const cnt=S.tasks.filter(t=>t.assignee===m.id&&t.status!=='Done').length;
       const projs=S.projects.filter(p=>p.team.includes(m.id)||p.managerId===m.id).length;
-      const rc={Admin:'var(--accent)',Manager:'var(--green)',Member:'var(--text-2)'}[m.role]||'var(--text-2)';
-      return { ...m, taskCount:cnt, projCount:projs, roleColor:rc, roleBg:this.soft(rc) }; });
-    const pendingInvites=S.invites.map(v=>({ ...v }));
+      const rc={Admin:'var(--accent)',Manager:'var(--green)',Member:'var(--text-2)',Client:'var(--blue)'}[m.role]||'var(--text-2)';
+      const canManage = R==='Admin' && m.id !== S.userId;
+      return { ...m, taskCount:cnt, projCount:projs, roleColor:rc, roleBg:this.soft(rc), canManage, onEditRole:()=>this.openEditRole(m.id,m.role), onDelete:()=>this.deleteMember(m.id,m.name) }; });
+    const pendingInvites=S.invites.map(v=>({ ...v, onCancel:()=>this.cancelInvite(v.id) }));
 
     // ---- invoices ----
     const invRows=S.invoices.map(i=>({ ...i, clientName:this.cli(this.proj(i.projectId).clientId).name,
@@ -1722,6 +1773,7 @@ class Component extends DCLogic {
       style:'border:1px solid '+(f.nt.priority===p?this.prio(p):'var(--border)')+';background:'+(f.nt.priority===p?this.soft(this.prio(p)):'var(--field-2)')+';color:'+(f.nt.priority===p?this.prio(p):'var(--text-2)')+';border-radius:8px;padding:8px;font-size:12px;font-weight:600;cursor:pointer;flex:1;' }));
 
     return {
+      isAdminOnly,
       filterChips, projectCards, projectsEmpty:projectCards.length===0,
       pd, pdMilestones, pdTasks, pdReadonly, pdHasTeam:pd.teamFull.length>0,
       backToProjects:()=>this.nav(isClient?'clientProjects':'projects'),
@@ -1741,7 +1793,7 @@ class Component extends DCLogic {
       // modals
       showNewTask:S.showNewTask, showNewProject:S.showNewProject, showInvite:S.showInvite, showUpload:S.showUpload, showNewClient:S.showNewClient,
       showCR:S.showCR, showAgreement:S.showAgreement, showDoc:S.showDoc,
-      closeModals:()=>this.setState({showNewTask:false,showNewProject:false,showInvite:false,showUpload:false,showNewClient:false,showCR:false,showAgreement:false,showDoc:false,taskError:'',projectError:'',clientError:''}),
+      closeModals:()=>this.setState({showNewTask:false,showNewProject:false,showInvite:false,showUpload:false,showNewClient:false,showCR:false,showAgreement:false,showDoc:false,taskError:'',projectError:'',clientError:'',invError:'',showEditRole:false,editRoleUserId:null,editRoleValue:'Member',editRoleError:''}),
       crTitle:f.cr.title, onCrTitle:(e)=>this.setField('cr','title',e.target.value),
       crSummary:f.cr.summary, onCrSummary:(e)=>this.setField('cr','summary',e.target.value),
       crCost:f.cr.costDelta, onCrCost:(e)=>this.setField('cr','costDelta',e.target.value),
@@ -1791,8 +1843,9 @@ class Component extends DCLogic {
       ncPhone:f.nc.phone, onNcPhone:(e)=>this.setField('nc','phone',e.target.value),
       ncPassword:f.nc.password, onNcPassword:(e)=>this.setField('nc','password',e.target.value),
       clientError:S.clientError, addClient:()=>this.addClient(),
-      invEmail:f.inv.email, onInvEmail:(e)=>this.setField('inv','email',e.target.value),
+      invEmail:f.inv.email, onInvEmail:(e)=>this.setField('inv','email',e.target.value), invError:S.invError,
       invRole:f.inv.role, onInvRole:(e)=>this.setField('inv','role',e.target.value), addInvite:()=>this.addInvite(),
+      showEditRole:S.showEditRole, editRoleValue:S.editRoleValue, onEditRoleValue:(e)=>this.setState({editRoleValue:e.target.value}), editRoleError:S.editRoleError, saveEditRole:()=>this.saveEditRole(),
       upProject:f.up.projectId, onUpProject:(e)=>this.setField('up','projectId',e.target.value),
       upAmount:f.up.amount, onUpAmount:(e)=>this.setField('up','amount',e.target.value),
       upDue:f.up.due, onUpDue:(e)=>this.setField('up','due',e.target.value), addInvoice:()=>this.addInvoice()
