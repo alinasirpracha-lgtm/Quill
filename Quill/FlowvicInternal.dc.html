@@ -1873,7 +1873,7 @@ class Component extends DCLogic {
       recurLabel:t.recurrence, streak: t.recurrence==='Daily'?'12-day streak':'4 weeks running' }));
 
     // ---- team ----
-    const teamMembers=S.members.map(m=>{ const cnt=S.tasks.filter(t=>t.assignee===m.id&&t.status!=='Done').length;
+    const teamMembers=S.members.filter(m=>m.role!=='Client').map(m=>{ const cnt=S.tasks.filter(t=>t.assignee===m.id&&t.status!=='Done').length;
       const projs=S.projects.filter(p=>p.team.includes(m.id)||p.managerId===m.id).length;
       const rc={Admin:'var(--accent)',Manager:'var(--green)',Member:'var(--text-2)',Client:'var(--blue)'}[m.role]||'var(--text-2)';
       const canManage = R==='Admin' && m.id !== S.userId;
