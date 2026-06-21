@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 
-const BASE_URL = 'http://localhost:3030/Quill.dc.html';
+const BASE_URL = 'http://localhost:3030/FlowvicInternal.dc.html';
 
 const USERS = [
   { role: 'Admin',   email: 'admin@quill.test',   password: 'Test@Quill1' },
