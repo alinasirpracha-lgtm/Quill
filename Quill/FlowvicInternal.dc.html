@@ -362,35 +362,58 @@
         <!-- ===== PROJECTS LIST ===== -->
         <sc-if value="{{ isProjects }}" hint-placeholder-val="{{ false }}">
           <div style="animation:ob-fade .3s ease;">
-            <div style="display:flex;gap:9px;margin-bottom:20px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:20px;flex-wrap:wrap;">
               <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="5">
                 <button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
               </sc-for>
+              <select value="{{ projClientFilterVal }}" onChange="{{ onProjClientFilter }}" style="border:1px solid var(--border);background:var(--panel);color:var(--text-2);border-radius:8px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;height:32px;">
+                <sc-for list="{{ clientFilterOptions }}" as="o" hint-placeholder-count="3">
+                  <option value="{{ o.value }}">{{ o.label }}</option>
+                </sc-for>
+              </select>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;">
               <sc-for list="{{ projectCards }}" as="p" hint-placeholder-count="4">
                 <div onClick="{{ p.onOpen }}" style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm);cursor:pointer;" style-hover="border-color:var(--border-2);box-shadow:var(--shadow)">
-                  <div style="display:flex;align-items:flex-start;gap:11px;margin-bottom:16px;">
-                    <div style="width:38px;height:38px;border-radius:10px;background:{{ p.clientColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">{{ p.clientInitials }}</div>
-                    <div style="flex:1;min-width:0;">
-                      <div style="font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.name }}</div>
-                      <div style="font-size:12.5px;color:var(--text-3);">{{ p.clientName }}</div>
-                    </div>
-                    <span style="font-size:11px;font-weight:600;color:{{ p.statusColor }};background:{{ p.statusBg }};padding:3px 10px;border-radius:20px;white-space:nowrap;">{{ p.statusLabel }}</span>
+                  <!-- Row 1: name + status -->
+                  <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;">
+                    <div style="flex:1;min-width:0;font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.name }}</div>
+                    <span style="font-size:11px;font-weight:600;color:{{ p.statusColor }};background:{{ p.statusBg }};padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0;">{{ p.statusLabel }}</span>
                   </div>
-                  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-2);margin-bottom:7px;"><span style="font-weight:600;">{{ p.progress }}% complete</span><span data-mono style="color:var(--text-3);">{{ p.dateLabel }}</span></div>
-                  <div style="height:7px;background:var(--field-2);border-radius:6px;overflow:hidden;margin-bottom:16px;"><div style="height:100%;width:{{ p.progressW }};background:{{ p.statusColor }};border-radius:6px;"></div></div>
-                  <div style="display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--border);">
+                  <!-- Row 2: client pill + overdue badge -->
+                  <div style="display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap;">
+                    <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 5px;border-radius:20px;background:{{ p.clientPillBg }};color:{{ p.clientColor }};font-size:11.5px;font-weight:600;">
+                      <span style="width:17px;height:17px;border-radius:5px;background:{{ p.clientColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0;">{{ p.clientInitials }}</span>
+                      {{ p.clientName }}
+                    </span>
+                    <sc-if value="{{ p.hasOverdue }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-size:10.5px;font-weight:700;color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);padding:2px 8px;border-radius:20px;">⚠ {{ p.overdueCount }} overdue</span>
+                    </sc-if>
+                  </div>
+                  <!-- Row 3: progress -->
+                  <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-2);margin-bottom:6px;"><span style="font-weight:600;">{{ p.progress }}% complete</span><span data-mono style="color:var(--text-3);">{{ p.dateLabel }}</span></div>
+                  <div style="height:6px;background:var(--field-2);border-radius:6px;overflow:hidden;margin-bottom:14px;"><div style="height:100%;width:{{ p.progressW }};background:{{ p.statusColor }};border-radius:6px;"></div></div>
+                  <!-- Row 4: PM + milestones -->
+                  <div style="display:flex;align-items:center;gap:7px;margin-bottom:11px;">
+                    <span style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;">PM</span>
+                    <div style="width:22px;height:22px;border-radius:6px;background:{{ p.managerColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;">{{ p.managerInitials }}</div>
+                    <span style="font-size:12px;font-weight:600;color:var(--text);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.managerName }}</span>
+                    <span style="font-size:11px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:2px 8px;border-radius:20px;white-space:nowrap;">{{ p.mileLabel }}</span>
+                  </div>
+                  <!-- Row 5: team + budget -->
+                  <div style="display:flex;align-items:center;gap:6px;padding-top:11px;border-top:1px solid var(--border);">
+                    <span style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;">Team</span>
                     <div style="display:flex;">
                       <sc-for list="{{ p.avatars }}" as="a" hint-placeholder-count="3">
-                        <div style="width:26px;height:26px;border-radius:7px;background:{{ a.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-left:-6px;border:2px solid var(--panel);">{{ a.initials }}</div>
+                        <div style="width:24px;height:24px;border-radius:7px;background:{{ a.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;margin-left:-5px;border:2px solid var(--panel);">{{ a.initials }}</div>
                       </sc-for>
-                      <span style="font-size:11px;color:var(--text-3);align-self:center;margin-left:6px;">{{ p.avatarsExtra }}</span>
+                      <span style="font-size:11px;color:var(--text-3);align-self:center;margin-left:5px;">{{ p.avatarsExtra }}</span>
                     </div>
                     <div style="flex:1;"></div>
-                    <span data-mono style="font-size:11.5px;color:var(--text-3);">{{ p.taskLabel }}</span>
-                    <span style="font-size:11.5px;color:var(--text-2);font-weight:600;">·</span>
-                    <span data-mono style="font-size:11.5px;color:var(--text-2);font-weight:600;">{{ p.budgetLabel }}</span>
+                    <div style="text-align:right;">
+                      <div style="font-size:11px;color:var(--text-2);font-weight:600;" data-mono>{{ p.budgetUsedLabel }} / {{ p.budgetLabel }}</div>
+                      <div style="height:3px;background:var(--field-2);border-radius:4px;overflow:hidden;width:64px;margin-top:3px;margin-left:auto;"><div style="height:100%;width:{{ p.budgetUtilW }};background:{{ p.budgetUtilColor }};border-radius:4px;"></div></div>
+                    </div>
                   </div>
                 </div>
               </sc-for>
@@ -1220,6 +1243,7 @@ class Component extends DCLogic {
     showNewTask: false, showNewProject: false, showInvite: false, showUpload: false, showNewClient: false, showEditClient: false, editClientId: null, taskError: '', projectError: '', clientError: '', editClientError: '', invError: '',
     showCR: false, showAgreement: false, showDoc: false, showEditRole: false, editRoleUserId: null, editRoleValue: 'Member', editRoleError: '',
     projFilter: 'All',
+    projClientFilter: '',
     taskFilter: 'All',
     forms: {
       nt: { title:'', projectId:null, assigneeId:null, due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
@@ -1693,14 +1717,20 @@ class Component extends DCLogic {
     const ms=this.state.milestones.filter(m=>m.projectId===p.id);
     const tk=this.state.tasks.filter(t=>t.projectId===p.id);
     const av=this.avatarsFor(p.team||[]);
-    return { ...p, clientName:c.name, clientColor:c.color, clientInitials:c.initials,
-      managerName:mgr.name, managerInitials:mgr.initials, managerColor:mgr.color,
+    const overdueTk=tk.filter(t=>t.dueRank===-1&&t.status!=='Done');
+    const budgetUsed=this.state.invoices.filter(i=>i.projectId===p.id).reduce((a,i)=>a+i.amount,0);
+    const budgetPct=p.budget>0?Math.min(Math.round(budgetUsed/p.budget*100),100):0;
+    const budgetUtilColor=budgetPct>=90?'var(--red)':budgetPct>=70?'var(--amber)':'var(--accent)';
+    return { ...p, clientName:c.name, clientColor:c.color, clientInitials:c.initials, clientPillBg:this.soft(c.color),
+      managerName:mgr?.name||'', managerInitials:mgr?.initials||'?', managerColor:mgr?.color||'var(--text-3)',
       statusColor:this.projStatus(p.status), statusBg:this.soft(this.projStatus(p.status)), statusLabel:p.status,
       progressW:p.progress+'%', budgetLabel:this.fmt(p.budget),
       manDaysLabel:p.manDays?p.manDays+' days':null,
       mileLabel:ms.filter(m=>m.status==='Completed').length+'/'+ms.length+' milestones',
       taskLabel:tk.length+' tasks', dateLabel:p.start+' – '+p.end,
-      avatars:av.list, avatarsExtra:av.extra, onOpen:()=>this.openProject(p.id) };
+      avatars:av.list, avatarsExtra:av.extra, onOpen:()=>this.openProject(p.id),
+      overdueCount:overdueTk.length, hasOverdue:overdueTk.length>0,
+      budgetUsedLabel:this.fmt(budgetUsed), budgetPct, budgetUtilW:budgetPct+'%', budgetUtilColor };
   }
 
   nextInstances(rec){
@@ -1718,9 +1748,13 @@ class Component extends DCLogic {
     // ---- projects list ----
     const projFilters=['All','Active','On Hold','Completed','Cancelled'];
     const filterChips=projFilters.map(f=>({ label:f, style:this.chip(S.projFilter===f), onClick:()=>this.setState({projFilter:f}) }));
+    const clientFilterOptions=[{value:'',label:'All clients'},...S.clients.map(c=>({value:c.id,label:c.name}))];
     let plist=S.projects.slice();
     if(S.projFilter!=='All') plist=plist.filter(p=>p.status===S.projFilter);
+    if(S.projClientFilter) plist=plist.filter(p=>p.clientId===S.projClientFilter);
     const projectCards=plist.map(p=>this.decProject(p));
+    const projClientFilterVal=S.projClientFilter;
+    const onProjClientFilter=(e)=>this.setState({projClientFilter:e.target.value});
 
     // ---- project detail ----
     const _selProj=this.proj(S.selProject)||{id:null,team:[],clientId:null,managerId:null,name:'',status:'Active',progress:0,budget:0};
@@ -1863,6 +1897,7 @@ class Component extends DCLogic {
       docType:f.doc.type, onDocType:(e)=>this.setField('doc','type',e.target.value), addDoc:()=>this.addDoc(),
       docTypeOptions:['Contract','SOW','Spec','Design','Notes','Brief'].map(t=>({value:t,label:t})),
       agTypeOptions:['Contract','Amendment','Work Agreement'].map(t=>({value:t,label:t})),
+      clientFilterOptions, projClientFilterVal, onProjClientFilter,
       selStyle, inStyle, projectOptions, memberOptions, clientOptions, managerOptions, statusOptions, recOptions, ntInstances, hasNtInstances:ntInstances.length>0, prioOptions,
       ntTitle:f.nt.title, onNtTitle:(e)=>this.setField('nt','title',e.target.value),
       ntProject:f.nt.projectId, onNtProject:(e)=>this.setField('nt','projectId',e.target.value),
