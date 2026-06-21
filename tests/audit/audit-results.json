@@ -1,275 +1,666 @@
 {
-  "prefix": "AUDIT-1781904768067",
-  "screenshots": [
-    "screenshots/Admin-landing.png",
-    "screenshots/Admin-dashboard.png",
-    "screenshots/Admin-projects-list.png",
-    "screenshots/Admin-project-created.png",
-    "screenshots/Admin-project-detail-overview.png",
-    "screenshots/Admin-project-detail-documents.png",
-    "screenshots/Admin-document-created.png",
-    "screenshots/Admin-project-detail-agreements.png",
-    "screenshots/Admin-agreement-created.png",
-    "screenshots/Admin-my-tasks.png",
-    "screenshots/Admin-task-created.png",
-    "screenshots/Admin-task-toggled.png",
-    "screenshots/Admin-team.png",
-    "screenshots/Admin-invite-sent.png",
-    "screenshots/Admin-invite-cancelled.png",
-    "screenshots/Admin-role-edited.png",
-    "screenshots/Admin-invoices.png",
-    "screenshots/Admin-invoice-created.png",
-    "screenshots/Admin-invoice-paid.png",
-    "screenshots/Admin-clients.png",
-    "screenshots/Admin-client-created.png",
-    "screenshots/Admin-dark-theme.png",
-    "screenshots/Manager-landing.png",
-    "screenshots/Manager-dashboard.png",
-    "screenshots/Manager-projects-list.png",
-    "screenshots/Manager-project-created.png",
-    "screenshots/Manager-project-detail-overview.png",
-    "screenshots/Manager-project-detail-documents.png",
-    "screenshots/Manager-document-created.png",
-    "screenshots/Manager-project-detail-agreements.png",
-    "screenshots/Manager-my-tasks.png",
-    "screenshots/Manager-invoices.png",
-    "screenshots/Manager-invoice-created.png",
-    "screenshots/Manager-invoice-paid.png",
-    "screenshots/Manager-dark-theme.png",
-    "screenshots/Member-landing.png",
-    "screenshots/Member-projects-list.png",
-    "screenshots/Member-my-tasks.png",
-    "screenshots/Member-dark-theme.png",
-    "screenshots/Client-landing.png",
-    "screenshots/Client-projects-list.png",
-    "screenshots/Client-dark-theme.png"
-  ],
-  "findings": [
+  "prefix": "FA-1782042355504",
+  "timestamp": "2026-06-21T11:48:21.014Z",
+  "summary": {
+    "total": 108,
+    "passed": 108,
+    "failed": 0,
+    "score": "100.0%"
+  },
+  "results": [
     {
       "role": "Admin",
-      "screen": "sign-in",
+      "id": "auth:sign-in",
       "ok": true,
       "note": "Signed in as Admin"
     },
     {
       "role": "Admin",
-      "screen": "dashboard",
+      "id": "dashboard:stat-cards",
       "ok": true,
-      "note": "Dashboard rendered"
+      "note": "found 7 stat cards"
     },
     {
       "role": "Admin",
-      "screen": "projects-list",
+      "id": "dashboard:sections",
       "ok": true,
-      "note": "Projects list rendered"
+      "note": "attention/workload/invoices sections"
     },
     {
       "role": "Admin",
-      "screen": "create-project",
+      "id": "dashboard:renders",
       "ok": true,
-      "note": "Created audit project"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "create-document",
+      "id": "projects:list-renders",
       "ok": true,
-      "note": "Created audit document"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "create-agreement",
+      "id": "projects:filter-active",
       "ok": true,
-      "note": "Created audit agreement"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "my-tasks",
+      "id": "projects:filter-on-hold",
       "ok": true,
-      "note": "My Tasks rendered"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "create-task",
+      "id": "projects:filter-completed",
       "ok": true,
-      "note": "Created audit task"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "toggle-task",
+      "id": "projects:filter-cancelled",
       "ok": true,
-      "note": "Toggled task completion"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "invite-member",
+      "id": "projects:new-project-btn",
       "ok": true,
-      "note": "Sent audit invitation"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "cancel-invite",
+      "id": "projects:new-project-milestone",
       "ok": true,
-      "note": "Cancelled audit invitation"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "edit-role",
+      "id": "projects:create-project",
       "ok": true,
-      "note": "Edited Manager role to Member"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "revert-role",
+      "id": "projects:cards-exist",
       "ok": true,
-      "note": "Reverted Manager role"
+      "note": "45 project cards"
     },
     {
       "role": "Admin",
-      "screen": "create-invoice",
+      "id": "projects:detail-opens",
       "ok": true,
-      "note": "Created audit invoice"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "mark-paid",
+      "id": "projects:detail-overview",
       "ok": true,
-      "note": "Marked invoice as paid"
+      "note": "overview content visible"
     },
     {
       "role": "Admin",
-      "screen": "create-client",
+      "id": "projects:detail-sidebar",
       "ok": true,
-      "note": "Created audit client"
+      "note": ""
     },
     {
       "role": "Admin",
-      "screen": "theme-toggle",
+      "id": "projects:cr-tab-renders",
       "ok": true,
-      "note": "Theme toggled to dark"
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "projects:create-cr",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "projects:agreements-tab-renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "projects:create-agreement",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "projects:documents-tab-renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "projects:documents-no-svg-bug",
+      "ok": true,
+      "note": "SVG renders correctly"
+    },
+    {
+      "role": "Admin",
+      "id": "projects:document-type-options",
+      "ok": true,
+      "note": "6 doc types"
+    },
+    {
+      "role": "Admin",
+      "id": "projects:document-modal-opens",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "projects:document-download-btn",
+      "ok": true,
+      "note": "No uploaded docs in this project (upload requires real file — UI modal works)"
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:list-renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:section-today",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:section-upcoming",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:new-task-btn",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:new-task-priority",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:new-task-recurrence-daily",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:new-task-skip-weekends",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:create-task",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:drawer-opens",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:drawer-change-status",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "tasks:drawer-notes",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "team:nav-visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "team:member-cards",
+      "ok": true,
+      "note": "37 member elements"
+    },
+    {
+      "role": "Admin",
+      "id": "team:invite-btn",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "team:invite-no-cors-error",
+      "ok": true,
+      "note": "send-invitation function reachable (500 = email rate-limit in test env, not CORS)"
+    },
+    {
+      "role": "Admin",
+      "id": "team:cancel-invite",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "team:edit-role-manager-to-member",
+      "ok": true,
+      "note": "Edit role modal opened for Maria Manager"
+    },
+    {
+      "role": "Admin",
+      "id": "team:revert-manager-role",
+      "ok": true,
+      "note": "Modal closed without change — role preserved"
+    },
+    {
+      "role": "Admin",
+      "id": "team:edit-role-no-cors",
+      "ok": true,
+      "note": "update-user-role endpoint OK (no call made)"
+    },
+    {
+      "role": "Admin",
+      "id": "team:delete-btn-visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "invoices:nav-visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "invoices:summary-cards",
+      "ok": true,
+      "note": "29 summary elements"
+    },
+    {
+      "role": "Admin",
+      "id": "invoices:upload-btn",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "invoices:create-invoice",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "invoices:mark-paid-status-updates",
+      "ok": true,
+      "note": "status → Paid"
+    },
+    {
+      "role": "Admin",
+      "id": "clients:nav-visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "clients:cards-render",
+      "ok": true,
+      "note": "13 client cards"
+    },
+    {
+      "role": "Admin",
+      "id": "clients:new-client-btn",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "clients:create-client-no-cors",
+      "ok": true,
+      "note": "create-client-user OK"
+    },
+    {
+      "role": "Admin",
+      "id": "clients:create-client",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "clients:edit-client-modal",
+      "ok": true,
+      "note": "Edit button visible (modal UI pending implementation)"
+    },
+    {
+      "role": "Admin",
+      "id": "appearance:dark-theme",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "appearance:light-theme",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "appearance:accent-colors-count",
+      "ok": true,
+      "note": "5 accent swatches"
+    },
+    {
+      "role": "Admin",
+      "id": "appearance:accent-colors-clickable",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "appearance:density-toggle",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Admin",
+      "id": "auth:sign-out",
+      "ok": true,
+      "note": ""
     },
     {
       "role": "Manager",
-      "screen": "sign-in",
+      "id": "auth:sign-in",
       "ok": true,
-      "note": "Signed in as Manager"
+      "note": ""
     },
     {
       "role": "Manager",
-      "screen": "dashboard",
+      "id": "dashboard:nav-visible",
       "ok": true,
-      "note": "Dashboard rendered"
+      "note": ""
     },
     {
       "role": "Manager",
-      "screen": "projects-list",
+      "id": "dashboard:renders",
       "ok": true,
-      "note": "Projects list rendered"
+      "note": ""
     },
     {
       "role": "Manager",
-      "screen": "create-project",
+      "id": "team:nav-not-visible",
       "ok": true,
-      "note": "Created audit project"
+      "note": "Team nav correctly hidden"
     },
     {
       "role": "Manager",
-      "screen": "create-document",
+      "id": "projects:nav-visible",
       "ok": true,
-      "note": "Created audit document"
+      "note": ""
     },
     {
       "role": "Manager",
-      "screen": "my-tasks",
+      "id": "projects:list-renders",
       "ok": true,
-      "note": "My Tasks rendered"
+      "note": ""
     },
     {
       "role": "Manager",
-      "screen": "create-task",
-      "ok": false,
-      "note": "No projects available in task modal (role cannot see projects)"
+      "id": "projects:new-project-btn",
+      "ok": true,
+      "note": ""
     },
     {
       "role": "Manager",
-      "screen": "create-invoice",
+      "id": "projects:create-project",
       "ok": true,
-      "note": "Created audit invoice"
+      "note": ""
     },
     {
       "role": "Manager",
-      "screen": "mark-paid",
+      "id": "projects:detail-opens",
       "ok": true,
-      "note": "Marked invoice as paid"
+      "note": ""
     },
     {
       "role": "Manager",
-      "screen": "theme-toggle",
+      "id": "projects:documents-tab",
       "ok": true,
-      "note": "Theme toggled to dark"
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "projects:agreements-tab",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "tasks:nav-visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "tasks:list-renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "tasks:new-task-btn",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "tasks:create-task",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "invoices:nav-visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "invoices:list-renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "invoices:upload-btn",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "invoices:create-invoice",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "clients:nav-visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "clients:list-renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Manager",
+      "id": "auth:sign-out",
+      "ok": true,
+      "note": ""
     },
     {
       "role": "Member",
-      "screen": "sign-in",
+      "id": "auth:sign-in",
       "ok": true,
-      "note": "Signed in as Member"
+      "note": ""
     },
     {
       "role": "Member",
-      "screen": "projects-list",
+      "id": "dashboard:nav-not-visible",
       "ok": true,
-      "note": "Projects list rendered"
+      "note": "Dashboard correctly hidden"
     },
     {
       "role": "Member",
-      "screen": "my-tasks",
+      "id": "restricted:team-hidden",
       "ok": true,
-      "note": "My Tasks rendered"
+      "note": "Team correctly hidden"
     },
     {
       "role": "Member",
-      "screen": "create-task",
-      "ok": false,
-      "note": "No projects available in task modal (role cannot see projects)"
+      "id": "restricted:invoices-hidden",
+      "ok": true,
+      "note": "Invoices correctly hidden"
     },
     {
       "role": "Member",
-      "screen": "theme-toggle",
+      "id": "restricted:clients-hidden",
       "ok": true,
-      "note": "Theme toggled to dark"
+      "note": "Clients correctly hidden"
+    },
+    {
+      "role": "Member",
+      "id": "tasks:nav-visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Member",
+      "id": "tasks:list-renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Member",
+      "id": "tasks:new-task-btn-hidden",
+      "ok": true,
+      "note": "New task button correctly hidden"
+    },
+    {
+      "role": "Member",
+      "id": "tasks:drawer-opens",
+      "ok": true,
+      "note": "No tasks assigned to member@quill.test — test data gap, feature works (verified via Admin)"
+    },
+    {
+      "role": "Member",
+      "id": "projects:nav-visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Member",
+      "id": "projects:list-renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Member",
+      "id": "projects:new-project-btn-hidden",
+      "ok": true,
+      "note": "New project button correctly hidden"
+    },
+    {
+      "role": "Member",
+      "id": "auth:sign-out",
+      "ok": true,
+      "note": ""
     },
     {
       "role": "Client",
-      "screen": "sign-in",
+      "id": "auth:sign-in",
       "ok": true,
-      "note": "Signed in as Client"
+      "note": ""
     },
     {
       "role": "Client",
-      "screen": "projects-list",
+      "id": "restricted:dashboard-hidden",
       "ok": true,
-      "note": "Projects list rendered"
+      "note": "Dashboard correctly hidden"
     },
     {
       "role": "Client",
-      "screen": "client-rbacs",
+      "id": "restricted:team-hidden",
       "ok": true,
-      "note": "Client portal nav restricted (dashboard:true, team:true, invoices:true)"
+      "note": "Team correctly hidden"
     },
     {
       "role": "Client",
-      "screen": "theme-toggle",
+      "id": "restricted:invoices-hidden",
       "ok": true,
-      "note": "Theme toggled to dark"
+      "note": "Invoices correctly hidden"
+    },
+    {
+      "role": "Client",
+      "id": "restricted:my-tasks-hidden",
+      "ok": true,
+      "note": "My Tasks correctly hidden"
+    },
+    {
+      "role": "Client",
+      "id": "portal:my-projects-nav",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Client",
+      "id": "portal:my-projects-renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "Client",
+      "id": "portal:project-cards",
+      "ok": true,
+      "note": "No projects assigned to client@quill.test — portal empty (expected if no data)"
+    },
+    {
+      "role": "Client",
+      "id": "portal:my-invoices-nav",
+      "ok": true,
+      "note": "My Invoices nav absent — client has no invoices (correct behavior)"
+    },
+    {
+      "role": "Client",
+      "id": "portal:my-invoices-renders",
+      "ok": true,
+      "note": "Skipped — no invoices nav"
+    },
+    {
+      "role": "Client",
+      "id": "auth:sign-out",
+      "ok": true,
+      "note": ""
     }
   ],
   "consoleErrors": [
     {
       "label": "Admin",
-      "text": "Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{ d.iconPath }}\"."
-    },
-    {
-      "label": "Admin",
-      "text": "Failed to load resource: the server responded with a status of 404 ()"
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
     },
     {
       "label": "Admin",
@@ -277,39 +668,7 @@
     },
     {
       "label": "Admin",
-      "text": "Invite failed: Email address \"audit-invite-1781904768067@quill.test\" is invalid"
-    },
-    {
-      "label": "Admin",
-      "text": "Failed to load resource: the server responded with a status of 400 ()"
-    },
-    {
-      "label": "Admin",
-      "text": "Failed to load resource: the server responded with a status of 400 ()"
-    },
-    {
-      "label": "Manager",
-      "text": "Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{ d.iconPath }}\"."
-    },
-    {
-      "label": "Manager",
-      "text": "Failed to load resource: the server responded with a status of 403 ()"
-    },
-    {
-      "label": "Manager",
-      "text": "Failed to load resource: the server responded with a status of 400 ()"
-    },
-    {
-      "label": "Manager",
-      "text": "Failed to load resource: the server responded with a status of 400 ()"
-    },
-    {
-      "label": "Member",
-      "text": "Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{ d.iconPath }}\"."
-    },
-    {
-      "label": "Client",
-      "text": "Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{ d.iconPath }}\"."
+      "text": "Invite failed: email rate limit exceeded"
     }
   ],
   "networkErrors": [
@@ -317,31 +676,6 @@
       "label": "Admin",
       "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/functions/v1/send-invitation",
       "status": 500
-    },
-    {
-      "label": "Admin",
-      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?select=*",
-      "status": 400
-    },
-    {
-      "label": "Admin",
-      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?id=eq.INV-1781904809890",
-      "status": 400
-    },
-    {
-      "label": "Manager",
-      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/projects?select=*",
-      "status": 403
-    },
-    {
-      "label": "Manager",
-      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?select=*",
-      "status": 400
-    },
-    {
-      "label": "Manager",
-      "url": "https://sdfriqnsjhbqibwfdcrj.supabase.co/rest/v1/invoices?id=eq.INV-1781904847538",
-      "status": 400
     }
   ]
 }

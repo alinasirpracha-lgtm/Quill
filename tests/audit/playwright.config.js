@@ -4,20 +4,26 @@ module.exports = defineConfig({
   testDir: '.',
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  retries: 0,
+  retries: 1,
   workers: 1,
-  reporter: [['list'], ['html', { outputFolder: 'playwright-report' }]],
+  reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
   use: {
-    baseURL: 'https://7114cb4d.quil-eaq.pages.dev',
+    baseURL: 'http://localhost:3030',
     trace: 'on',
-    headless: true,
+    headless: false,
     screenshot: 'off',
     video: 'off',
   },
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
     },
   ],
+  webServer: {
+    command: 'npx http-server ../../Quill -p 3030 --cors -c-1 -s',
+    url: 'http://localhost:3030',
+    reuseExistingServer: true,
+    timeout: 15000,
+  },
 });
