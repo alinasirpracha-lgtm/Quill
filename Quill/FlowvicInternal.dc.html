@@ -1096,6 +1096,36 @@
     </div>
   </sc-if>
 
+  <!-- ===== EDIT CLIENT MODAL ===== -->
+  <sc-if value="{{ showEditClient }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;animation:ob-overlay .18s ease;">
+      <div onClick="{{ stop }}" style="width:520px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:ob-pop .18s ease;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;font-size:16px;">Edit client</div>
+          <button onClick="{{ closeModals }}" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--field-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div style="padding:22px;">
+          <div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Client name</div>
+            <input value="{{ ecName }}" onInput="{{ onEcName }}" placeholder="e.g. Acme Corporation" style="{{ inStyle }}">
+            <sc-if value="{{ editClientError }}" hint-placeholder-val="{{ false }}"><div style="color:var(--red);font-size:12px;font-weight:500;margin-top:6px;">{{ editClientError }}</div></sc-if>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Contact person</div>
+              <input value="{{ ecContact }}" onInput="{{ onEcContact }}" placeholder="Jane Smith" style="{{ inStyle }}"></div>
+            <div><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Email</div>
+              <input value="{{ ecEmail }}" onInput="{{ onEcEmail }}" type="email" placeholder="jane@acme.com" style="{{ inStyle }}"></div>
+          </div>
+          <div style="margin-bottom:6px;"><div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:7px;">Phone</div>
+            <input value="{{ ecPhone }}" onInput="{{ onEcPhone }}" placeholder="+1 (555) 123-4567" style="{{ inStyle }}"></div>
+        </div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ closeModals }}" style="border:1px solid var(--border);background:var(--field-2);color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>
+          <button onClick="{{ saveEditClient }}" style="background:var(--accent);color:var(--accent-fg);border:none;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
   <!-- ===== NEW CHANGE REQUEST MODAL ===== -->
   <sc-if value="{{ showCR }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeModals }}" style="position:absolute;inset:0;background:rgba(8,9,12,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto;animation:ob-overlay .18s ease;">
@@ -1187,7 +1217,7 @@ class Component extends DCLogic {
     selProject: null,
     pdTab: 'overview',
     openTaskId: null,
-    showNewTask: false, showNewProject: false, showInvite: false, showUpload: false, showNewClient: false, taskError: '', projectError: '', clientError: '', invError: '',
+    showNewTask: false, showNewProject: false, showInvite: false, showUpload: false, showNewClient: false, showEditClient: false, editClientId: null, taskError: '', projectError: '', clientError: '', editClientError: '', invError: '',
     showCR: false, showAgreement: false, showDoc: false, showEditRole: false, editRoleUserId: null, editRoleValue: 'Member', editRoleError: '',
     projFilter: 'All',
     taskFilter: 'All',
@@ -1195,6 +1225,7 @@ class Component extends DCLogic {
       nt: { title:'', projectId:null, assigneeId:null, due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
       np: { name:'', clientId:null, managerId:null, budget:'', manDays:'', startDate:'', endDate:'', status:'Active', milestones:[] },
       nc: { name:'', contact:'', email:'', phone:'', password:'' },
+      ec: { name:'', contact:'', email:'', phone:'' },
       inv: { email:'', role:'Member' },
       up: { projectId:null, amount:'', due:'' },
       cr: { title:'', summary:'', costDelta:'', daysDelta:'' },
@@ -1431,6 +1462,12 @@ class Component extends DCLogic {
     if(this.sbReady) await window._sb.from('tasks').update({status:st}).eq('id',id); }
   async markPaid(id){ id=await this.resolveId(id); this.setState(s=>({invoices:s.invoices.map(i=>i.id===id?{...i,status:'Paid',paidAt:'Today'}:i)}));
     if(this.sbReady) await window._sb.from('invoices').update({status:'Paid', paid_at:new Date().toISOString()}).eq('id',id); }
+  openEditClient(id){ const c=this.state.clients.find(x=>x.id===id); if(!c) return;
+    this.setState({ showEditClient:true, editClientId:id, editClientError:'', forms:{...this.state.forms, ec:{name:c.name||'',contact:c.contact||'',email:c.email||'',phone:c.phone||''}} }); }
+  async saveEditClient(){ const f=this.state.forms.ec; if(!f.name.trim()){ this.setState({editClientError:'Client name is required'}); return; }
+    const id=this.state.editClientId;
+    this.setState(s=>({ clients:s.clients.map(c=>c.id===id?{...c,name:f.name,contact:f.contact,email:f.email,phone:f.phone,initials:f.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}:c), showEditClient:false, editClientId:null, editClientError:'' }));
+    if(this.sbReady) await window._sb.from('clients').update({name:f.name,contact_name:f.contact,email:f.email,phone:f.phone}).eq('id',id); }
   async addClient(){ const f=this.state.forms.nc; if(!f.name.trim()){ this.setState({clientError:'Client name is required'}); return; } if(f.email.trim() && f.password.trim() && f.password.length<6){ this.setState({clientError:'Password must be at least 6 characters'}); return; } this.setState({clientError:''});
     const tempId='CLI-'+Math.floor(Math.random()*9000+1000);
     const c={ id:tempId, name:f.name, contact:f.contact, initials:f.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(), color:'#5e5ce6', email:f.email, phone:f.phone };
@@ -1753,7 +1790,7 @@ class Component extends DCLogic {
       const openTasks=S.tasks.filter(t=>projs.some(p=>p.id===t.projectId)&&t.status!=='Done').length;
       return { ...c, projectCount:projs.length, invoiceCount:invs.length, openTaskCount:openTasks,
         onViewProjects:()=>{ this.setState({projFilter:'All'}); this.nav('projects'); },
-        onEdit:()=>{} }; });
+        onEdit:()=>this.openEditClient(c.id) }; });
 
     // ---- client portal ----
     const myProjects=S.projects.filter(p=>p.clientId===this.meClientId).map(p=>{ const d=this.decProject(p);
@@ -1812,9 +1849,9 @@ class Component extends DCLogic {
       myProjects, myInvoices,
       drawer, drawerOpen:!!drawer, closeDrawer:()=>this.setState({openTaskId:null}),
       // modals
-      showNewTask:S.showNewTask, showNewProject:S.showNewProject, showInvite:S.showInvite, showUpload:S.showUpload, showNewClient:S.showNewClient,
+      showNewTask:S.showNewTask, showNewProject:S.showNewProject, showInvite:S.showInvite, showUpload:S.showUpload, showNewClient:S.showNewClient, showEditClient:S.showEditClient,
       showCR:S.showCR, showAgreement:S.showAgreement, showDoc:S.showDoc,
-      closeModals:()=>this.setState({showNewTask:false,showNewProject:false,showInvite:false,showUpload:false,showNewClient:false,showCR:false,showAgreement:false,showDoc:false,taskError:'',projectError:'',clientError:'',invError:'',showEditRole:false,editRoleUserId:null,editRoleValue:'Member',editRoleError:''}),
+      closeModals:()=>this.setState({showNewTask:false,showNewProject:false,showInvite:false,showUpload:false,showNewClient:false,showEditClient:false,editClientId:null,showCR:false,showAgreement:false,showDoc:false,taskError:'',projectError:'',clientError:'',editClientError:'',invError:'',showEditRole:false,editRoleUserId:null,editRoleValue:'Member',editRoleError:''}),
       crTitle:f.cr.title, onCrTitle:(e)=>this.setField('cr','title',e.target.value),
       crSummary:f.cr.summary, onCrSummary:(e)=>this.setField('cr','summary',e.target.value),
       crCost:f.cr.costDelta, onCrCost:(e)=>this.setField('cr','costDelta',e.target.value),
@@ -1864,6 +1901,11 @@ class Component extends DCLogic {
       ncPhone:f.nc.phone, onNcPhone:(e)=>this.setField('nc','phone',e.target.value),
       ncPassword:f.nc.password, onNcPassword:(e)=>this.setField('nc','password',e.target.value),
       clientError:S.clientError, addClient:()=>this.addClient(),
+      ecName:f.ec.name, onEcName:(e)=>this.setField('ec','name',e.target.value),
+      ecContact:f.ec.contact, onEcContact:(e)=>this.setField('ec','contact',e.target.value),
+      ecEmail:f.ec.email, onEcEmail:(e)=>this.setField('ec','email',e.target.value),
+      ecPhone:f.ec.phone, onEcPhone:(e)=>this.setField('ec','phone',e.target.value),
+      editClientError:S.editClientError, saveEditClient:()=>this.saveEditClient(),
       invEmail:f.inv.email, onInvEmail:(e)=>this.setField('inv','email',e.target.value), invError:S.invError,
       invRole:f.inv.role, onInvRole:(e)=>this.setField('inv','role',e.target.value), addInvite:()=>this.addInvite(),
       showEditRole:S.showEditRole, editRoleValue:S.editRoleValue, onEditRoleValue:(e)=>this.setState({editRoleValue:e.target.value}), editRoleError:S.editRoleError, saveEditRole:()=>this.saveEditRole(),
