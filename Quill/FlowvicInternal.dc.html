@@ -371,7 +371,16 @@
                   <option value="{{ o.value }}">{{ o.label }}</option>
                 </sc-for>
               </select>
+              <div style="margin-left:auto;display:flex;gap:4px;">
+                <button onClick="{{ setGridView }}" title="Grid view" style="width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:{{ isKanban ? 'var(--field-2)' : 'var(--accent)' }};color:{{ isKanban ? 'var(--text-2)' : 'var(--accent-fg)' }};cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </button>
+                <button onClick="{{ setKanbanView }}" title="Kanban view" style="width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:{{ isKanban ? 'var(--accent)' : 'var(--field-2)' }};color:{{ isKanban ? 'var(--accent-fg)' : 'var(--text-2)' }};cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="4" height="18" rx="1"/><rect x="10" y="3" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="16" rx="1"/></svg>
+                </button>
+              </div>
             </div>
+            <sc-if value="{{ !isKanban }}" hint-placeholder-val="{{ true }}">
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;">
               <sc-for list="{{ projectCards }}" as="p" hint-placeholder-count="4">
                 <div onClick="{{ p.onOpen }}" style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm);cursor:pointer;" style-hover="border-color:var(--border-2);box-shadow:var(--shadow)">
@@ -418,6 +427,64 @@
                 </div>
               </sc-for>
             </div>
+            </sc-if>
+
+            <!-- ===== KANBAN VIEW ===== -->
+            <sc-if value="{{ isKanban }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:16px;align-items:flex-start;">
+              <sc-for list="{{ kanbanCols }}" as="col" hint-placeholder-count="4">
+                <div style="flex:0 0 290px;background:var(--panel-2);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+                  <!-- Column header -->
+                  <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;">
+                    <span style="width:8px;height:8px;border-radius:50%;background:{{ col.color }};flex-shrink:0;display:inline-block;"></span>
+                    <span style="font-weight:700;font-size:13px;">{{ col.label }}</span>
+                    <span style="margin-left:auto;font-size:11px;font-weight:700;color:var(--text-3);background:var(--field-2);border:1px solid var(--border);border-radius:20px;padding:1px 8px;">{{ col.count }}</span>
+                  </div>
+                  <!-- Cards -->
+                  <div style="padding:10px;display:flex;flex-direction:column;gap:8px;min-height:120px;">
+                    <sc-for list="{{ col.cards }}" as="p" hint-placeholder-count="2">
+                      <div onClick="{{ p.onOpen }}" style="background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer;" style-hover="border-color:var(--border-2);box-shadow:var(--shadow-sm)">
+                        <!-- Name -->
+                        <div style="font-weight:700;font-size:13px;letter-spacing:-.01em;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.name }}</div>
+                        <!-- Client pill + overdue -->
+                        <div style="display:flex;align-items:center;gap:5px;margin-bottom:9px;flex-wrap:wrap;">
+                          <span style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px 2px 4px;border-radius:20px;background:{{ p.clientPillBg }};color:{{ p.clientColor }};font-size:11px;font-weight:600;">
+                            <span style="width:14px;height:14px;border-radius:4px;background:{{ p.clientColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;flex-shrink:0;">{{ p.clientInitials }}</span>
+                            {{ p.clientName }}
+                          </span>
+                          <sc-if value="{{ p.hasOverdue }}" hint-placeholder-val="{{ false }}">
+                            <span style="font-size:10px;font-weight:700;color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);padding:2px 6px;border-radius:20px;">⚠ {{ p.overdueCount }}</span>
+                          </sc-if>
+                        </div>
+                        <!-- Progress bar -->
+                        <div style="height:4px;background:var(--field-2);border-radius:4px;overflow:hidden;margin-bottom:9px;">
+                          <div style="height:100%;width:{{ p.progressW }};background:{{ p.statusColor }};border-radius:4px;"></div>
+                        </div>
+                        <!-- PM + milestones -->
+                        <div style="display:flex;align-items:center;gap:5px;margin-bottom:8px;">
+                          <div style="width:18px;height:18px;border-radius:5px;background:{{ p.managerColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0;">{{ p.managerInitials }}</div>
+                          <span style="font-size:11px;color:var(--text-2);font-weight:500;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.managerName }}</span>
+                          <span style="font-size:10px;font-weight:600;color:var(--accent);">{{ p.mileLabel }}</span>
+                        </div>
+                        <!-- Team + budget -->
+                        <div style="display:flex;align-items:center;gap:4px;padding-top:8px;border-top:1px solid var(--border);">
+                          <div style="display:flex;">
+                            <sc-for list="{{ p.avatars }}" as="a" hint-placeholder-count="3">
+                              <div style="width:20px;height:20px;border-radius:6px;background:{{ a.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;margin-left:-4px;border:2px solid var(--panel);">{{ a.initials }}</div>
+                            </sc-for>
+                            <span style="font-size:10px;color:var(--text-3);align-self:center;margin-left:4px;">{{ p.avatarsExtra }}</span>
+                          </div>
+                          <div style="flex:1;"></div>
+                          <span style="font-size:10.5px;font-weight:600;color:var(--text-2);" data-mono>{{ p.budgetLabel }}</span>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            </sc-if>
+
           </div>
         </sc-if>
 
@@ -1244,6 +1311,7 @@ class Component extends DCLogic {
     showCR: false, showAgreement: false, showDoc: false, showEditRole: false, editRoleUserId: null, editRoleValue: 'Member', editRoleError: '',
     projFilter: 'All',
     projClientFilter: '',
+    projView: 'grid',
     taskFilter: 'All',
     forms: {
       nt: { title:'', projectId:null, assigneeId:null, due:'Today', priority:'Medium', recurrence:'None', recurEnd:'', skipWeekends:true, deadlineDate:'', deadlineTime:'' },
@@ -1755,6 +1823,11 @@ class Component extends DCLogic {
     const projectCards=plist.map(p=>this.decProject(p));
     const projClientFilterVal=S.projClientFilter;
     const onProjClientFilter=(e)=>this.setState({projClientFilter:e.target.value});
+    const isKanban=S.projView==='kanban';
+    const kanbanCols=['Active','On Hold','Completed','Cancelled'].map(status=>({
+      label:status, color:this.projStatus(status), colBg:this.soft(this.projStatus(status)),
+      cards:projectCards.filter(p=>p.status===status),
+      count:projectCards.filter(p=>p.status===status).length }));
 
     // ---- project detail ----
     const _selProj=this.proj(S.selProject)||{id:null,team:[],clientId:null,managerId:null,name:'',status:'Active',progress:0,budget:0};
@@ -1898,6 +1971,7 @@ class Component extends DCLogic {
       docTypeOptions:['Contract','SOW','Spec','Design','Notes','Brief'].map(t=>({value:t,label:t})),
       agTypeOptions:['Contract','Amendment','Work Agreement'].map(t=>({value:t,label:t})),
       clientFilterOptions, projClientFilterVal, onProjClientFilter,
+      isKanban, kanbanCols, setGridView:()=>this.setState({projView:'grid'}), setKanbanView:()=>this.setState({projView:'kanban'}),
       selStyle, inStyle, projectOptions, memberOptions, clientOptions, managerOptions, statusOptions, recOptions, ntInstances, hasNtInstances:ntInstances.length>0, prioOptions,
       ntTitle:f.nt.title, onNtTitle:(e)=>this.setField('nt','title',e.target.value),
       ntProject:f.nt.projectId, onNtProject:(e)=>this.setField('nt','projectId',e.target.value),
